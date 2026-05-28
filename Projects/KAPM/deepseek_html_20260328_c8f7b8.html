@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>KAPM | Membership & Referral Ecosystem</title>
+  <!-- Tailwind + Font Awesome -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* Color palette from image (earth tones) */
+    :root {
+      --earth-green: #2C5F2D;
+      --ginger-orange: #FFB347;
+      --basil-light: #97BC62;
+      --cream-bg: #FEFAE0;
+      --warm-sand: #FAF3E0;
+      --deep-earth: #6B4E3A;
+    }
+    body {
+      background: var(--cream-bg);
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    }
+    .bg-earth-green { background-color: var(--earth-green); }
+    .bg-ginger-orange { background-color: var(--ginger-orange); }
+    .text-earth-green { color: var(--earth-green); }
+    .text-ginger-orange { color: var(--ginger-orange); }
+    .border-earth { border-color: var(--earth-green); }
+    .btn-primary { background-color: var(--earth-green); transition: 0.2s; }
+    .btn-primary:hover { background-color: #1e451f; }
+    .btn-secondary { background-color: var(--ginger-orange); transition: 0.2s; }
+    .btn-secondary:hover { background-color: #e6952c; }
+    .card-hover { transition: all 0.2s ease; }
+    .card-hover:hover { transform: translateY(-6px); box-shadow: 0 20px 25px -12px rgba(44, 95, 45, 0.2); }
+    
+    /* Sidebar scroll */
+    .sidebar-scroll {
+      overflow-y: auto;
+      scrollbar-width: thin;
+    }
+    /* Mobile menu transition */
+    .mobile-menu {
+      transition: transform 0.3s ease-in-out;
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- Desktop Sidebar (visible on md+) -->
+  <aside class="fixed inset-y-0 left-0 w-72 bg-white shadow-xl z-40 hidden md:flex flex-col sidebar-scroll border-r border-[#D4A373]/30">
+    <div class="p-6 border-b border-stone-100">
+      <div class="flex items-center gap-2">
+        <div class="w-10 h-10 bg-earth-green rounded-full flex items-center justify-center shadow-md">
+          <i class="fas fa-users text-white text-xl"></i>
+        </div>
+        <div>
+          <h1 class="text-2xl font-extrabold tracking-tight"><span class="text-earth-green">KAPM</span><span class="text-ginger-orange">·</span><span class="text-stone-700">ecosystem</span></h1>
+          <p class="text-[11px] font-medium text-stone-500 -mt-1">membership · referral · intelligence</p>
+        </div>
+      </div>
+    </div>
+    <nav class="flex-1 p-5 space-y-1">
+      <a href="#membership" class="flex items-center gap-3 px-4 py-3 rounded-xl text-stone-700 hover:bg-earth-green/10 hover:text-earth-green transition group">
+        <i class="fas fa-id-card w-5 text-ginger-orange group-hover:text-earth-green"></i>
+        <span class="font-medium">Membership</span>
+      </a>
+      <a href="#core-features" class="flex items-center gap-3 px-4 py-3 rounded-xl text-stone-700 hover:bg-earth-green/10 hover:text-earth-green transition group">
+        <i class="fas fa-chalkboard-user w-5 text-ginger-orange group-hover:text-earth-green"></i>
+        <span class="font-medium">Core Features</span>
+      </a>
+      <a href="#events" class="flex items-center gap-3 px-4 py-3 rounded-xl text-stone-700 hover:bg-earth-green/10 hover:text-earth-green transition group">
+        <i class="fas fa-calendar-alt w-5 text-ginger-orange group-hover:text-earth-green"></i>
+        <span class="font-medium">Events & Training</span>
+      </a>
+      <a href="#referral" class="flex items-center gap-3 px-4 py-3 rounded-xl text-stone-700 hover:bg-earth-green/10 hover:text-earth-green transition group">
+        <i class="fas fa-link w-5 text-ginger-orange group-hover:text-earth-green"></i>
+        <span class="font-medium">Referral System</span>
+      </a>
+      <a href="#automation" class="flex items-center gap-3 px-4 py-3 rounded-xl text-stone-700 hover:bg-earth-green/10 hover:text-earth-green transition group">
+        <i class="fas fa-microchip w-5 text-ginger-orange group-hover:text-earth-green"></i>
+        <span class="font-medium">Automation</span>
+      </a>
+      <div class="pt-6 mt-6 border-t border-stone-100">
+        <div class="flex gap-3 px-4 py-2">
+          <button id="sidebarLoginBtn" class="flex-1 px-3 py-2 rounded-full border border-earth-green text-earth-green text-sm font-semibold hover:bg-earth-green hover:text-white transition"><i class="fas fa-key mr-1"></i> Login</button>
+          <button id="sidebarRegisterBtn" class="flex-1 px-3 py-2 rounded-full btn-primary text-white text-sm font-semibold"><i class="fas fa-user-plus mr-1"></i> Register</button>
+        </div>
+      </div>
+    </nav>
+    <div class="p-4 text-center text-xs text-stone-400 border-t border-stone-100">
+      <i class="fas fa-leaf text-earth-green"></i> pure from earth · smart ecosystem
+    </div>
+  </aside>
+
+  <!-- Mobile Header + Hamburger -->
+  <header class="md:hidden sticky top-0 z-50 bg-white/90 backdrop-blur-md shadow-sm border-b border-[#D4A373]/30 px-5 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-2">
+      <div class="w-8 h-8 bg-earth-green rounded-full flex items-center justify-center">
+        <i class="fas fa-users text-white text-sm"></i>
+      </div>
+      <h1 class="text-xl font-bold"><span class="text-earth-green">KAPM</span><span class="text-ginger-orange">·</span>ecosystem</h1>
+    </div>
+    <button id="mobileMenuBtn" class="text-2xl text-stone-700 focus:outline-none"><i class="fas fa-bars"></i></button>
+  </header>
+
+  <!-- Mobile Menu Drawer -->
+  <div id="mobileDrawer" class="fixed inset-0 z-50 bg-black/50 hidden transition-opacity" aria-hidden="true">
+    <div class="absolute inset-y-0 left-0 w-72 bg-white shadow-xl transform -translate-x-full transition-transform duration-300 mobile-menu">
+      <div class="p-5 border-b border-stone-100 flex justify-between items-center">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 bg-earth-green rounded-full flex items-center justify-center">
+            <i class="fas fa-users text-white text-sm"></i>
+          </div>
+          <span class="font-bold text-stone-800">KAPM Menu</span>
+        </div>
+        <button id="closeDrawerBtn" class="text-stone-500"><i class="fas fa-times text-xl"></i></button>
+      </div>
+      <nav class="p-4 space-y-1">
+        <a href="#membership" class="flex items-center gap-3 px-4 py-3 rounded-xl text-stone-700 hover:bg-earth-green/10 transition"> <i class="fas fa-id-card w-5 text-ginger-orange"></i> Membership</a>
+        <a href="#core-features" class="flex items-center gap-3 px-4 py-3 rounded-xl text-stone-700 hover:bg-earth-green/10 transition"> <i class="fas fa-chalkboard-user w-5 text-ginger-orange"></i> Core Features</a>
+        <a href="#events" class="flex items-center gap-3 px-4 py-3 rounded-xl text-stone-700 hover:bg-earth-green/10 transition"> <i class="fas fa-calendar-alt w-5 text-ginger-orange"></i> Events & Training</a>
+        <a href="#referral" class="flex items-center gap-3 px-4 py-3 rounded-xl text-stone-700 hover:bg-earth-green/10 transition"> <i class="fas fa-link w-5 text-ginger-orange"></i> Referral System</a>
+        <a href="#automation" class="flex items-center gap-3 px-4 py-3 rounded-xl text-stone-700 hover:bg-earth-green/10 transition"> <i class="fas fa-microchip w-5 text-ginger-orange"></i> Automation</a>
+        <div class="pt-6 mt-4 border-t border-stone-100 flex gap-2">
+          <button id="mobileLoginBtn" class="flex-1 border border-earth-green text-earth-green px-3 py-2 rounded-full text-sm font-semibold">Login</button>
+          <button id="mobileRegisterBtn" class="flex-1 btn-primary text-white px-3 py-2 rounded-full text-sm font-semibold">Register</button>
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Main Content (shifted for desktop sidebar) -->
+  <main class="md:ml-72">
+    <!-- Hero Section (no tea references) -->
+    <section class="relative bg-gradient-to-br from-[#FEFAE0] via-[#FAF3E0] to-[#E9EDC9] py-12 md:py-20 px-5">
+      <div class="max-w-5xl mx-auto text-center">
+        <div class="inline-flex items-center gap-2 bg-white/60 rounded-full px-4 py-1.5 shadow-sm mb-6">
+          <i class="fas fa-leaf text-earth-green text-sm"></i>
+          <span class="text-xs font-medium text-stone-700">complete membership ecosystem · role-based access · automated workflows</span>
+        </div>
+        <h2 class="text-4xl md:text-6xl font-extrabold tracking-tight text-stone-800">Unified <span class="text-earth-green">Membership</span> & <span class="text-ginger-orange">Referral</span> Engine</h2>
+        <p class="text-stone-600 max-w-2xl mx-auto mt-5 text-lg">Admin, Member & Guest dashboards · project showcase · automated renewals · AI-powered referral rewards.</p>
+        <div class="mt-8 flex justify-center gap-4">
+          <a href="#membership" class="btn-primary text-white px-8 py-3 rounded-full font-semibold shadow-lg"><i class="fas fa-rocket mr-2"></i> Explore membership</a>
+          <a href="#referral" class="bg-white border border-earth-green text-earth-green px-8 py-3 rounded-full font-semibold hover:bg-earth-green hover:text-white transition"><i class="fas fa-link mr-2"></i> Start earning referrals</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Membership Management System (PDF) -->
+    <section id="membership" class="py-16 bg-white/40 px-5">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-12">
+          <span class="bg-ginger-orange/20 text-earth-green text-sm font-bold px-4 py-1 rounded-full">01 · MEMBERSHIP CORE</span>
+          <h3 class="text-3xl md:text-4xl font-bold mt-4 text-stone-800">Full lifecycle <span class="text-earth-green">member management</span></h3>
+        </div>
+        <div class="grid md:grid-cols-3 gap-7">
+          <div class="bg-white p-6 rounded-2xl shadow-md border-l-8 border-[#97BC62] card-hover">
+            <i class="fas fa-id-card text-3xl text-ginger-orange mb-4"></i>
+            <h4 class="text-xl font-bold">Online Registration & Role-based Access</h4>
+            <p class="text-stone-600 mt-2 text-sm">Admin, Member, Guest permissions. Secure login, account creation & personalized entry point.</p>
+          </div>
+          <div class="bg-white p-6 rounded-2xl shadow-md border-l-8 border-ginger-orange card-hover">
+            <i class="fas fa-calendar-check text-3xl text-earth-green mb-4"></i>
+            <h4 class="text-xl font-bold">Subscription & Renewal System</h4>
+            <p class="text-stone-600 mt-2 text-sm">Manage plans, track active/expired subscriptions, automated reminders & payment confirmations.</p>
+          </div>
+          <div class="bg-white p-6 rounded-2xl shadow-md border-l-8 border-[#6B4E3A] card-hover">
+            <i class="fas fa-robot text-3xl text-[#97BC62] mb-4"></i>
+            <h4 class="text-xl font-bold">Auto‑approval & Verification</h4>
+            <p class="text-stone-600 mt-2 text-sm">Automated credential verification, instant approval, reduced manual workload.</p>
+          </div>
+        </div>
+        <div class="grid md:grid-cols-2 gap-6 mt-8">
+          <div class="bg-white p-5 rounded-xl shadow flex items-start gap-3">
+            <i class="fas fa-user-edit text-2xl text-earth-green"></i>
+            <div><h5 class="font-bold">Member Profile Management</h5><p class="text-sm text-stone-600">Update personal & professional details, enhance networking and credibility.</p></div>
+          </div>
+          <div class="bg-white p-5 rounded-xl shadow flex items-start gap-3">
+            <i class="fas fa-envelope-open-text text-2xl text-ginger-orange"></i>
+            <div><h5 class="font-bold">Automated Member Onboarding</h5><p class="text-sm text-stone-600">Welcome emails + guided profile setup, increasing engagement.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Features (PDF) -->
+    <section id="core-features" class="py-16 bg-[#FAF3E0] px-5">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-12">
+          <span class="bg-earth-green/10 text-earth-green font-bold px-4 py-1 rounded-full">02 · PLATFORM CORE</span>
+          <h3 class="text-3xl md:text-4xl font-bold mt-3">Essential tools for members & admins</h3>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="bg-white rounded-xl p-5 shadow hover:shadow-xl transition cursor-pointer group feature-card" data-feature="dashboard">
+            <i class="fas fa-chalkboard-user text-3xl text-earth-green group-hover:text-ginger-orange transition"></i>
+            <h4 class="text-xl font-bold mt-3">Member Dashboard</h4>
+            <p class="text-stone-500 text-sm">Personalized interface with activities, notifications & key metrics.</p>
+          </div>
+          <div class="bg-white rounded-xl p-5 shadow hover:shadow-xl transition cursor-pointer group feature-card" data-feature="portfolio">
+            <i class="fas fa-diagram-project text-3xl text-earth-green group-hover:text-ginger-orange transition"></i>
+            <h4 class="text-xl font-bold mt-3">Project Portfolio & Showcase</h4>
+            <p class="text-stone-500 text-sm">Display achievements, boost visibility and professional branding.</p>
+          </div>
+          <div class="bg-white rounded-xl p-5 shadow hover:shadow-xl transition cursor-pointer group feature-card" data-feature="forum">
+            <i class="fas fa-comments text-3xl text-earth-green group-hover:text-ginger-orange transition"></i>
+            <h4 class="text-xl font-bold mt-3">Discussion Forums</h4>
+            <p class="text-stone-500 text-sm">Knowledge-sharing, collaboration, idea exchange among members.</p>
+          </div>
+          <div class="bg-white rounded-xl p-5 shadow hover:shadow-xl transition cursor-pointer group feature-card" data-feature="events">
+            <i class="fas fa-calendar-alt text-3xl text-earth-green group-hover:text-ginger-orange transition"></i>
+            <h4 class="text-xl font-bold mt-3">Events & Training Management</h4>
+            <p class="text-stone-500 text-sm">Workshops, webinars, registrations & continuous development.</p>
+          </div>
+          <div class="bg-white rounded-xl p-5 shadow hover:shadow-xl transition cursor-pointer group feature-card" data-feature="jobs">
+            <i class="fas fa-briefcase text-3xl text-earth-green group-hover:text-ginger-orange transition"></i>
+            <h4 class="text-xl font-bold mt-3">Job & Opportunity Board</h4>
+            <p class="text-stone-500 text-sm">Connect members to jobs, project engagements, career growth.</p>
+          </div>
+          <div class="bg-white rounded-xl p-5 shadow hover:shadow-xl transition cursor-pointer group feature-card" data-feature="resources">
+            <i class="fas fa-folder-open text-3xl text-earth-green group-hover:text-ginger-orange transition"></i>
+            <h4 class="text-xl font-bold mt-3">Resource Center</h4>
+            <p class="text-stone-500 text-sm">Documents, templates, reports for learning & efficiency.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Events & Training (PDF) -->
+    <section id="events" class="py-16 bg-white px-5">
+      <div class="max-w-6xl mx-auto">
+        <div class="flex flex-col md:flex-row justify-between items-center gap-6 mb-10">
+          <div>
+            <span class="bg-ginger-orange/20 text-earth-green text-sm font-bold px-4 py-1 rounded-full">03 · EVENTS & TRAINING HUB</span>
+            <h3 class="text-3xl font-bold mt-2">Full event lifecycle management</h3>
+            <p class="text-stone-600 max-w-xl">Creation, ticketing, virtual integration, certificates & analytics.</p>
+          </div>
+          <button id="sampleEventRegister" class="btn-secondary text-white px-6 py-2 rounded-full font-semibold shadow"><i class="fas fa-ticket-alt mr-2"></i> Register for demo event</button>
+        </div>
+        <div class="grid lg:grid-cols-2 gap-8">
+          <div class="bg-[#FEFAE0] p-5 rounded-2xl border border-[#D4A373]/40">
+            <div class="flex items-center gap-3"><i class="fas fa-calendar-week text-2xl text-earth-green"></i><h4 class="font-bold text-xl">Upcoming professional events</h4></div>
+            <ul class="mt-4 space-y-3 text-stone-700">
+              <li><i class="fas fa-check-circle text-earth-green w-5"></i> AI in Membership Automation – Mar 30, 2025</li>
+              <li><i class="fas fa-check-circle text-earth-green w-5"></i> Referral Engine Masterclass – Apr 5, 2025</li>
+              <li><i class="fas fa-check-circle text-earth-green w-5"></i> KAPM Leadership Summit – Apr 12, 2025</li>
+            </ul>
+            <div class="mt-4 flex gap-3"><span class="bg-white px-3 py-1 rounded-full text-xs shadow"><i class="fas fa-video"></i> Zoom/Meet ready</span><span class="bg-white px-3 py-1 rounded-full text-xs shadow"><i class="fas fa-file-certificate"></i> Auto‑certificate</span></div>
+          </div>
+          <div class="bg-earth-green/5 p-5 rounded-2xl">
+            <h4 class="font-bold flex items-center gap-2"><i class="fas fa-certificate text-ginger-orange"></i> Certificate generation</h4>
+            <p class="text-sm text-stone-600 mt-2">Automatically issue certificates after training completion. Fully integrated with attendance.</p>
+            <button id="genCertificateDemo" class="mt-3 bg-white border border-earth-green text-earth-green px-5 py-2 rounded-full text-sm font-semibold hover:bg-earth-green hover:text-white transition"><i class="fas fa-download"></i> Generate demo certificate</button>
+            <div id="certPreview" class="mt-3 text-xs italic text-stone-500"></div>
+          </div>
+        </div>
+        <div class="mt-8 grid grid-cols-2 md:grid-cols-4 gap-3 text-center text-sm">
+          <div class="bg-white p-3 rounded-xl shadow-sm"><i class="fas fa-chart-line text-ginger-orange"></i> Attendance tracking</div>
+          <div class="bg-white p-3 rounded-xl shadow-sm"><i class="fas fa-chalkboard-user"></i> Trainer/facilitator management</div>
+          <div class="bg-white p-3 rounded-xl shadow-sm"><i class="fas fa-star"></i> Feedback & evaluation system</div>
+          <div class="bg-white p-3 rounded-xl shadow-sm"><i class="fas fa-chart-simple"></i> Reporting & analytics</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Referral System (PDF) -->
+    <section id="referral" class="py-16 bg-gradient-to-r from-[#E9EDC9] to-[#FEFAE0] px-5">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-8">
+          <span class="bg-earth-green text-white px-5 py-1 rounded-full text-sm font-bold">⭐ REFERRAL ENGINE</span>
+          <h3 class="text-3xl font-bold mt-3">Automated rewards · Unique links · Fraud detection</h3>
+        </div>
+        <div class="flex flex-col lg:flex-row gap-8 items-center">
+          <div class="bg-white p-6 rounded-2xl shadow-xl w-full lg:w-2/3">
+            <div class="flex items-center gap-3"><i class="fas fa-link text-2xl text-earth-green"></i><span class="font-bold text-lg">Your unique referral link/code</span></div>
+            <div class="flex mt-3 gap-2 flex-wrap">
+              <input id="refLinkInput" type="text" class="flex-1 border border-stone-300 rounded-full px-4 py-2 bg-gray-50 text-sm" value="https://kapm.org/invite/KAPM_MEMBER_001" readonly>
+              <button id="copyRefBtn" class="bg-earth-green text-white px-5 rounded-full text-sm"><i class="fas fa-copy"></i> Copy</button>
+            </div>
+            <div class="grid grid-cols-2 gap-4 mt-6">
+              <div class="bg-[#FAF3E0] p-3 rounded-xl text-center"><span class="font-bold text-2xl text-ginger-orange">8</span><p class="text-xs">Successful referrals</p><span class="text-earth-green text-xs">+160 reward points</span></div>
+              <div class="bg-[#FAF3E0] p-3 rounded-xl text-center"><span class="font-bold text-2xl text-ginger-orange">$ 340</span><p class="text-xs">Commissions earned</p><span class="text-xs">next threshold: $500</span></div>
+            </div>
+            <div class="mt-4 bg-green-50 p-3 rounded-lg text-sm"><i class="fas fa-shield-alt text-earth-green"></i> Fraud detection & validation – duplicate accounts blocked, genuine referral verification.</div>
+          </div>
+          <div class="bg-white p-5 rounded-2xl shadow-md w-full lg:w-1/3">
+            <i class="fas fa-bell text-ginger-orange text-xl"></i>
+            <h4 class="font-bold mt-1">Referral tracking & notifications</h4>
+            <p class="text-sm text-stone-600">Real‑time alerts when referral signs up, automated reward allocation.</p>
+            <button id="simulateReferral" class="mt-4 w-full btn-primary text-white py-2 rounded-full text-sm">Simulate new referral <i class="fas fa-arrow-right"></i></button>
+            <div id="referralToast" class="mt-3 text-xs text-center text-green-700 font-medium"></div>
+            <p class="text-xs text-stone-400 mt-3">Admin configurable rewards, commission limits, referral dashboard for members.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Automation (PDF) -->
+    <section id="automation" class="py-14 bg-white px-5">
+      <div class="max-w-6xl mx-auto">
+        <h3 class="text-2xl font-bold text-center mb-8"><i class="fas fa-microchip"></i> Workflow automation & intelligence</h3>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="flex items-center gap-3 bg-[#FEFAE0] p-4 rounded-xl"><i class="fas fa-envelope-open-text text-ginger-orange text-2xl"></i><div><p class="font-semibold">Automated onboarding</p><p class="text-xs">Welcome emails + profile wizard</p></div></div>
+          <div class="flex items-center gap-3 bg-[#FEFAE0] p-4 rounded-xl"><i class="fas fa-bell text-earth-green text-2xl"></i><div><p class="font-semibold">Renewal reminders</p><p class="text-xs">Subscription expiry alerts</p></div></div>
+          <div class="flex items-center gap-3 bg-[#FEFAE0] p-4 rounded-xl"><i class="fas fa-file-invoice-dollar text-ginger-orange text-2xl"></i><div><p class="font-semibold">Auto billing & confirmations</p><p class="text-xs">Invoices, M-Pesa/PayPal integration</p></div></div>
+          <div class="flex items-center gap-3 bg-[#FEFAE0] p-4 rounded-xl"><i class="fas fa-chart-simple text-earth-green text-2xl"></i><div><p class="font-semibold">Activity tracking & reports</p><p class="text-xs">User analytics, decision insights</p></div></div>
+        </div>
+        <div class="mt-6 grid sm:grid-cols-2 gap-4 text-center text-sm text-stone-600">
+          <div class="bg-gray-50 p-3 rounded-lg"><i class="fas fa-check-circle text-earth-green"></i> Workflow automation (approvals, project updates)</div>
+          <div class="bg-gray-50 p-3 rounded-lg"><i class="fas fa-envelope text-ginger-orange"></i> Email marketing automation & newsletters</div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="bg-stone-800 text-stone-300 py-8">
+      <div class="max-w-6xl mx-auto px-5 text-center">
+        <div class="flex justify-center gap-6 mb-4"><i class="fab fa-linkedin"></i><i class="fab fa-twitter"></i><i class="fas fa-envelope"></i></div>
+        <p class="text-sm">© 2025 KAPM – Unified Membership, Referral & Automation Platform. All features live & functional.</p>
+      </div>
+    </footer>
+  </main>
+
+  <!-- MODAL (shared) -->
+  <div id="globalModal" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 invisible opacity-0 transition-all duration-300 p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[85vh] overflow-y-auto shadow-2xl p-6 relative">
+      <button id="closeModalBtn" class="absolute top-4 right-5 text-gray-500 hover:text-black text-2xl">&times;</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script>
+    // Modal helper
+    const modal = document.getElementById('globalModal');
+    const modalContent = document.getElementById('modalContent');
+    function openModal(html) { modalContent.innerHTML = html; modal.classList.remove('invisible', 'opacity-0'); modal.classList.add('visible', 'opacity-100'); }
+    document.getElementById('closeModalBtn').addEventListener('click', () => modal.classList.add('invisible', 'opacity-0'));
+    modal.addEventListener('click', (e) => { if(e.target === modal) modal.classList.add('invisible', 'opacity-0'); });
+
+    // Feature modals (same as before)
+    const featureDetails = {
+      dashboard: `<div><i class="fas fa-chalkboard-user text-4xl text-earth-green"></i><h2 class="text-2xl font-bold mt-2">Member Dashboard</h2><div class="bg-gray-50 p-4 rounded-lg mt-3"><p><strong>Personalized workspace:</strong> recent activity, notifications, subscription status</p><p><strong>Role-based view:</strong> Admin, Member, Guest permissions</p><button class="mt-2 btn-primary text-white px-4 py-1 rounded-full text-sm" onclick="alert('Full dashboard with analytics, project updates & messaging')">Go to dashboard →</button></div><p class="text-xs mt-3">Displays referral progress, event reminders, and resource access.</p></div>`,
+      portfolio: `<div><i class="fas fa-diagram-project text-4xl text-earth-green"></i><h2 class="text-2xl font-bold mt-2">Project Portfolio & Showcase</h2><div class="border p-3 rounded mt-2"><p><strong>Featured project:</strong> KAPM Membership Engine</p><p><strong>Case study:</strong> Referral automation success</p><button class="mt-2 text-ginger-orange" onclick="alert('Add new project, upload media, share achievements')"><i class="fas fa-plus"></i> Add project</button></div><p class="text-sm mt-2">Improve visibility, professional branding, client engagement.</p></div>`,
+      forum: `<div><i class="fas fa-comments text-4xl text-earth-green"></i><h2 class="text-2xl font-bold mt-2">Discussion Forums</h2><div class="bg-[#FEFAE0] p-3 rounded mt-2"><p><strong>Hot topic:</strong> Best practices for automated renewals</p><textarea placeholder="Write your reply..." class="w-full border rounded mt-2 p-2 text-sm"></textarea><button class="btn-primary text-white px-3 py-1 rounded text-xs mt-1" onclick="alert('Reply posted (demo)')">Post reply</button></div><p class="text-xs mt-2">Knowledge-sharing, idea exchange, collaboration spaces.</p></div>`,
+      events: `<div><i class="fas fa-calendar-alt text-4xl text-earth-green"></i><h2 class="text-2xl font-bold mt-2">Events & Training Management</h2><p>Create events, online registration, ticketing (M-Pesa/PayPal), calendar, automated notifications, attendance tracking, certificate generation.</p><button class="btn-secondary mt-3 px-4 py-2 rounded-full text-sm" onclick="alert('Admin: schedule webinar, set facilitators, upload resources')">Create new event</button><p class="text-xs mt-2">Virtual event integration (Zoom/Meet), feedback system.</p></div>`,
+      jobs: `<div><i class="fas fa-briefcase text-4xl text-earth-green"></i><h2 class="text-2xl font-bold mt-2">Job & Opportunity Board</h2><ul class="list-disc pl-5 mt-2"><li>Senior Developer – KAPM partner</li><li>Marketing Lead (Remote)</li><li>Referral Program Ambassador</li></ul><button class="mt-2 text-earth-green" onclick="alert('Apply now – direct application integrated')">Apply now</button><p class="text-sm mt-2">Connects members to career opportunities & project engagements.</p></div>`,
+      resources: `<div><i class="fas fa-folder-open text-4xl text-earth-green"></i><h2 class="text-2xl font-bold mt-2">Resource Center</h2><div class="grid grid-cols-2 gap-2 mt-3"><div class="bg-gray-100 p-2 rounded"><i class="fas fa-file-pdf"></i> Membership guide.pdf</div><div class="bg-gray-100 p-2 rounded"><i class="fas fa-chart-line"></i> Referral analytics template</div><div class="bg-gray-100 p-2 rounded"><i class="fas fa-sliders-h"></i> Automation toolkit</div><div class="bg-gray-100 p-2 rounded"><i class="fas fa-video"></i> Training recordings</div></div><button class="mt-3 text-ginger-orange" onclick="alert('Upload new resource')">Contribute material</button></div>`
+    };
+    document.querySelectorAll('.feature-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const type = card.getAttribute('data-feature');
+        if(featureDetails[type]) openModal(featureDetails[type]);
+        else openModal(`<h2>${type} module</h2><p>Full feature set available.</p>`);
+      });
+    });
+
+    // Auth logic (shared for desktop/mobile)
+    function handleRegister() {
+      openModal(`<h2 class="text-2xl font-bold text-earth-green">Join KAPM Ecosystem</h2><form id="regForm" class="mt-4 space-y-3"><input type="text" placeholder="Full name" class="w-full border p-2 rounded" id="regName" required><input type="email" placeholder="Email" class="w-full border p-2 rounded" id="regEmail" required><input type="password" placeholder="Password" class="w-full border p-2 rounded" id="regPass" required><button type="submit" class="btn-primary text-white w-full py-2 rounded-full">Register & auto-verify</button><p class="text-xs text-stone-500">Automated approval, verification, welcome email & unique referral code generated.</p></form>`);
+      document.getElementById('regForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('regName').value;
+        const email = document.getElementById('regEmail').value;
+        if(name && email) {
+          const newUser = { name, email, role: 'member', referralCode: 'KAPM_REF'+Math.floor(Math.random()*9999) };
+          localStorage.setItem('kapm_user', JSON.stringify(newUser));
+          alert(`✅ Registration successful! Welcome ${name}. Automated onboarding email sent.`);
+          modal.classList.add('invisible', 'opacity-0');
+          location.reload();
+        } else alert('Please fill all fields');
+      });
+    }
+    function handleLogin() {
+      openModal(`<h2 class="text-2xl font-bold">Member Login</h2><form id="loginForm" class="mt-4 space-y-3"><input type="email" placeholder="Email" class="w-full border p-2 rounded" id="loginEmail"><input type="password" placeholder="Password" class="w-full border p-2 rounded" id="loginPass"><button type="submit" class="btn-primary text-white w-full py-2 rounded-full">Access dashboard</button><p class="text-xs">demo: demo@kapm.com / any password</p></form>`);
+      document.getElementById('loginForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('loginEmail').value;
+        if(email) {
+          const mockUser = { name: "Member", email, role: 'member', referralCode: 'KAPM_MEMBER_001' };
+          localStorage.setItem('kapm_user', JSON.stringify(mockUser));
+          alert(`Welcome! Role-based access granted. Redirecting to personalized dashboard.`);
+          modal.classList.add('invisible', 'opacity-0');
+          location.reload();
+        } else alert('Enter email');
+      });
+    }
+
+    // Attach auth buttons
+    document.getElementById('sidebarLoginBtn')?.addEventListener('click', handleLogin);
+    document.getElementById('sidebarRegisterBtn')?.addEventListener('click', handleRegister);
+    document.getElementById('mobileLoginBtn')?.addEventListener('click', handleLogin);
+    document.getElementById('mobileRegisterBtn')?.addEventListener('click', handleRegister);
+
+    // Referral & events
+    let currentUser = localStorage.getItem('kapm_user') ? JSON.parse(localStorage.getItem('kapm_user')) : null;
+    if(currentUser) {
+      const refInput = document.getElementById('refLinkInput');
+      if(refInput) refInput.value = `https://kapm.org/invite/${currentUser.referralCode || 'KAPM_MEMBER'}`;
+    }
+    document.getElementById('copyRefBtn')?.addEventListener('click', () => {
+      const refInput = document.getElementById('refLinkInput');
+      refInput.select(); document.execCommand('copy');
+      alert('Referral link copied! Unique tracking active.');
+    });
+    document.getElementById('simulateReferral')?.addEventListener('click', () => {
+      const toast = document.getElementById('referralToast');
+      toast.innerHTML = '✅ New referral registered! Automated reward allocated + points added.';
+      setTimeout(() => toast.innerHTML = '', 3000);
+    });
+    document.getElementById('sampleEventRegister')?.addEventListener('click', () => {
+      alert('Event registration demo: ticketing with M-Pesa/PayPal, automated reminders & certificate after completion.');
+    });
+    document.getElementById('genCertificateDemo')?.addEventListener('click', () => {
+      const certDiv = document.getElementById('certPreview');
+      certDiv.innerHTML = '📜 Certificate of Completion issued to [Member Name] – “KAPM Training Program” • hash: 0xE7A3… • downloadable PDF.';
+    });
+
+    // Mobile drawer logic
+    const drawer = document.getElementById('mobileDrawer');
+    const menuBtn = document.getElementById('mobileMenuBtn');
+    const closeDrawer = document.getElementById('closeDrawerBtn');
+    const drawerPanel = document.querySelector('#mobileDrawer .mobile-menu');
+    function openDrawer() { drawer.classList.remove('hidden'); setTimeout(() => { drawerPanel.style.transform = 'translateX(0)'; }, 10); }
+    function closeDrawerFunc() { drawerPanel.style.transform = 'translateX(-100%)'; setTimeout(() => drawer.classList.add('hidden'), 300); }
+    menuBtn?.addEventListener('click', openDrawer);
+    closeDrawer?.addEventListener('click', closeDrawerFunc);
+    drawer?.addEventListener('click', (e) => { if(e.target === drawer) closeDrawerFunc(); });
+    // Close drawer when clicking nav links
+    document.querySelectorAll('#mobileDrawer a').forEach(link => {
+      link.addEventListener('click', closeDrawerFunc);
+    });
+  </script>
+</body>
+</html>

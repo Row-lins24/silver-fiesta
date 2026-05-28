@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KAPM — Kenya Association of Project Managers</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-deep: #0D3B2E;
+    --green-mid:  #155C42;
+    --green-soft: #1E7A55;
+    --green-pale: #EAF4EE;
+    --gold:       #C8992A;
+    --gold-light: #F0D68A;
+    --cream:      #FAF7F2;
+    --ink:        #111810;
+    --ink-mid:    #3A4038;
+    --ink-soft:   #6B7169;
+    --border:     rgba(21,92,66,0.12);
+    --white:      #FFFFFF;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5vw;
+    height: 68px;
+    background: rgba(13,59,46,0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(200,153,42,0.2);
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none;
+  }
+  .logo-mark {
+    width: 36px; height: 36px; border-radius: 6px;
+    background: var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700; font-size: 15px;
+    color: var(--green-deep);
+    letter-spacing: -0.5px;
+    flex-shrink: 0;
+  }
+  .logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px; font-weight: 600;
+    color: var(--white); line-height: 1.25;
+    letter-spacing: 0.02em;
+  }
+  .logo-sub { font-family: 'DM Sans', sans-serif; font-weight: 300; font-size: 10px; color: rgba(255,255,255,0.6); letter-spacing: 0.08em; text-transform: uppercase; display: block; }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    text-decoration: none; font-size: 13px; font-weight: 400;
+    color: rgba(255,255,255,0.75); letter-spacing: 0.04em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold-light); }
+  .nav-cta {
+    background: var(--gold); color: var(--green-deep);
+    padding: 9px 22px; border-radius: 4px;
+    font-size: 13px; font-weight: 600; text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    letter-spacing: 0.02em;
+  }
+  .nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    background: var(--green-deep);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+    position: relative;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 120px 6vw 80px 8vw;
+    position: relative; z-index: 2;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 11px; font-weight: 500; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 28px;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: block; width: 28px; height: 1px; background: var(--gold);
+  }
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 4.8vw, 64px);
+    font-weight: 700; line-height: 1.1;
+    color: var(--white);
+    margin-bottom: 28px;
+    letter-spacing: -0.02em;
+  }
+  h1 em { font-style: italic; color: var(--gold-light); }
+  .hero-desc {
+    font-size: 16px; font-weight: 300;
+    color: rgba(255,255,255,0.72);
+    max-width: 420px; margin-bottom: 48px;
+    line-height: 1.8;
+  }
+  .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--gold); color: var(--green-deep);
+    padding: 14px 32px; border-radius: 4px;
+    font-weight: 600; font-size: 14px; text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    letter-spacing: 0.02em;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-outline {
+    border: 1px solid rgba(255,255,255,0.3); color: rgba(255,255,255,0.85);
+    padding: 14px 32px; border-radius: 4px;
+    font-weight: 400; font-size: 14px; text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold-light); }
+
+  .hero-stats {
+    margin-top: 64px;
+    display: flex; gap: 40px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(255,255,255,0.12);
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px; font-weight: 600; color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 12px; font-weight: 400;
+    color: rgba(255,255,255,0.5); letter-spacing: 0.04em;
+    margin-top: 4px;
+  }
+
+  .hero-right {
+    position: relative; overflow: hidden;
+  }
+  .hero-pattern {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 60% 40%, rgba(30,122,85,0.5) 0%, transparent 70%),
+      linear-gradient(135deg, rgba(13,59,46,0) 0%, rgba(200,153,42,0.08) 100%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(200,153,42,0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(200,153,42,0.08) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .hero-card-group {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex; flex-direction: column; gap: 16px;
+    width: 320px;
+  }
+  .hcard {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(200,153,42,0.2);
+    border-radius: 10px;
+    padding: 20px 24px;
+    backdrop-filter: blur(8px);
+  }
+  .hcard-icon {
+    width: 32px; height: 32px; border-radius: 6px;
+    background: rgba(200,153,42,0.15);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 10px;
+  }
+  .hcard-icon svg { width: 16px; height: 16px; }
+  .hcard h3 {
+    font-size: 14px; font-weight: 600; color: var(--white);
+    margin-bottom: 4px;
+  }
+  .hcard p { font-size: 12px; color: rgba(255,255,255,0.5); line-height: 1.5; }
+
+  /* ── SECTION BASE ── */
+  section { padding: 100px 5vw; }
+  .section-label {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--green-soft);
+    display: flex; align-items: center; gap: 8px;
+    margin-bottom: 16px;
+  }
+  .section-label::before {
+    content: ''; width: 24px; height: 1px; background: var(--green-soft);
+  }
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 3.4vw, 46px);
+    font-weight: 600; line-height: 1.15;
+    color: var(--green-deep);
+    letter-spacing: -0.01em;
+    margin-bottom: 20px;
+  }
+  .lead {
+    font-size: 17px; font-weight: 300; color: var(--ink-mid);
+    line-height: 1.75; max-width: 600px;
+  }
+
+  /* ── ABOUT ── */
+  #about {
+    background: var(--white);
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+  }
+  .about-visual {
+    position: relative;
+  }
+  .about-img-frame {
+    width: 100%; aspect-ratio: 4/3;
+    background: var(--green-deep);
+    border-radius: 12px; overflow: hidden;
+    position: relative;
+  }
+  .about-img-inner {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(135deg, var(--green-deep) 0%, var(--green-mid) 60%, rgba(30,122,85,0.8) 100%);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .about-seal {
+    text-align: center; color: var(--white);
+  }
+  .seal-ring {
+    width: 140px; height: 140px; border-radius: 50%;
+    border: 2px solid rgba(200,153,42,0.5);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 16px;
+    position: relative;
+  }
+  .seal-ring::before {
+    content: ''; position: absolute; inset: 8px;
+    border-radius: 50%; border: 1px solid rgba(200,153,42,0.25);
+  }
+  .seal-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px; font-weight: 700; color: var(--gold);
+  }
+  .seal-subtitle { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.5); }
+  .about-badge {
+    position: absolute; bottom: -20px; right: -20px;
+    background: var(--gold); border-radius: 10px;
+    padding: 18px 24px;
+    box-shadow: 0 8px 32px rgba(200,153,42,0.3);
+  }
+  .badge-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px; font-weight: 700; color: var(--green-deep);
+    line-height: 1;
+  }
+  .badge-label { font-size: 11px; font-weight: 600; color: var(--green-deep); opacity: 0.7; }
+
+  .about-content { padding-right: 2vw; }
+  .about-content p { color: var(--ink-mid); margin-bottom: 20px; }
+  .mission-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 36px; }
+  .mission-card {
+    border: 1px solid var(--border);
+    border-radius: 8px; padding: 20px;
+    border-top: 3px solid var(--green-soft);
+  }
+  .mission-card h4 {
+    font-size: 11px; text-transform: uppercase;
+    letter-spacing: 0.1em; color: var(--green-soft);
+    font-weight: 600; margin-bottom: 8px;
+  }
+  .mission-card p {
+    font-size: 14px; color: var(--ink-mid); margin: 0; line-height: 1.6;
+  }
+
+  /* ── DISCIPLINES ── */
+  #disciplines { background: var(--green-deep); }
+  #disciplines .section-label { color: var(--gold); }
+  #disciplines .section-label::before { background: var(--gold); }
+  #disciplines h2 { color: var(--white); }
+  #disciplines .lead { color: rgba(255,255,255,0.65); max-width: 560px; margin-bottom: 64px; }
+  .disc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; margin-top: 0; }
+  .disc-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(200,153,42,0.12);
+    padding: 40px 32px;
+    transition: background 0.25s, border-color 0.25s;
+    cursor: default;
+  }
+  .disc-card:hover { background: rgba(200,153,42,0.08); border-color: rgba(200,153,42,0.3); }
+  .disc-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 56px; font-weight: 700;
+    color: rgba(200,153,42,0.15); line-height: 1;
+    margin-bottom: 32px;
+  }
+  .disc-card h3 {
+    font-size: 17px; font-weight: 600; color: var(--white);
+    margin-bottom: 12px; line-height: 1.35;
+  }
+  .disc-card p { font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.65; }
+  .disc-line {
+    width: 32px; height: 2px; background: var(--gold);
+    margin-bottom: 24px;
+  }
+
+  /* ── MEMBERSHIP ── */
+  #membership { background: var(--cream); }
+  .mem-header {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 60px; margin-bottom: 64px; align-items: end;
+  }
+  .mem-tiers {
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+  }
+  .tier-card {
+    border: 1px solid var(--border);
+    border-radius: 10px; padding: 28px 20px;
+    background: var(--white);
+    transition: box-shadow 0.2s, transform 0.2s;
+    position: relative;
+  }
+  .tier-card:hover { box-shadow: 0 8px 32px rgba(21,92,66,0.1); transform: translateY(-3px); }
+  .tier-card.featured {
+    border-color: var(--green-soft);
+    background: var(--green-deep);
+  }
+  .featured-tag {
+    position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+    background: var(--gold); color: var(--green-deep);
+    font-size: 10px; font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase; padding: 4px 12px; border-radius: 20px;
+    white-space: nowrap;
+  }
+  .tier-icon {
+    width: 40px; height: 40px; border-radius: 8px;
+    background: var(--green-pale); display: flex; align-items: center;
+    justify-content: center; margin-bottom: 16px;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700; font-size: 16px; color: var(--green-soft);
+  }
+  .tier-card.featured .tier-icon {
+    background: rgba(200,153,42,0.15); color: var(--gold);
+  }
+  .tier-card h3 { font-size: 15px; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
+  .tier-card.featured h3 { color: var(--white); }
+  .tier-card p { font-size: 12px; color: var(--ink-soft); line-height: 1.6; }
+  .tier-card.featured p { color: rgba(255,255,255,0.55); }
+  .tier-fee {
+    margin-top: 20px; padding-top: 16px;
+    border-top: 1px solid var(--border);
+    font-size: 11px; font-weight: 500; color: var(--green-soft);
+    letter-spacing: 0.04em;
+  }
+  .tier-card.featured .tier-fee { border-top-color: rgba(255,255,255,0.1); color: var(--gold); }
+  .mem-note {
+    margin-top: 48px; padding: 28px 36px;
+    background: var(--green-pale);
+    border-left: 4px solid var(--green-soft);
+    border-radius: 0 8px 8px 0;
+    display: flex; align-items: flex-start; gap: 20px;
+  }
+  .mem-note-icon {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--green-soft); color: white;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; font-size: 16px; font-weight: 700;
+  }
+  .mem-note p { font-size: 14px; color: var(--ink-mid); line-height: 1.7; }
+  .mem-note strong { color: var(--green-deep); }
+
+  /* ── SERVICES ── */
+  #services { background: var(--white); }
+  .services-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; margin-top: 56px; }
+  .svc-card {
+    border: 1px solid var(--border);
+    border-radius: 12px; overflow: hidden;
+  }
+  .svc-top {
+    padding: 36px 32px;
+    background: var(--green-deep);
+    position: relative; overflow: hidden;
+  }
+  .svc-top::after {
+    content: ''; position: absolute;
+    width: 120px; height: 120px; border-radius: 50%;
+    background: rgba(200,153,42,0.08);
+    right: -30px; top: -30px;
+  }
+  .svc-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px; font-weight: 700;
+    color: rgba(200,153,42,0.2); line-height: 1;
+    margin-bottom: 8px;
+  }
+  .svc-top h3 {
+    font-size: 20px; font-weight: 600; color: var(--white); line-height: 1.3;
+  }
+  .svc-body { padding: 28px 32px; }
+  .svc-body p { font-size: 14px; color: var(--ink-mid); line-height: 1.7; margin-bottom: 20px; }
+  .svc-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.04em;
+    padding: 5px 12px; border-radius: 20px;
+    border: 1px solid var(--border); color: var(--green-soft);
+    background: var(--green-pale);
+  }
+
+  /* ── CTA ── */
+  #cta {
+    background: var(--gold);
+    display: grid; grid-template-columns: 1fr auto;
+    align-items: center; gap: 60px;
+    padding: 80px 8vw;
+  }
+  #cta h2 { color: var(--green-deep); margin-bottom: 12px; }
+  #cta .lead { color: var(--green-deep); opacity: 0.75; max-width: none; font-size: 16px; }
+  .cta-actions { display: flex; gap: 16px; flex-shrink: 0; }
+  .btn-dark {
+    background: var(--green-deep); color: var(--white);
+    padding: 14px 32px; border-radius: 4px;
+    font-weight: 600; font-size: 14px; text-decoration: none;
+    transition: background 0.2s;
+    white-space: nowrap;
+  }
+  .btn-dark:hover { background: var(--green-mid); }
+  .btn-ghost {
+    background: transparent; color: var(--green-deep);
+    padding: 14px 32px; border-radius: 4px;
+    font-weight: 500; font-size: 14px; text-decoration: none;
+    border: 2px solid var(--green-deep);
+    transition: background 0.2s;
+    white-space: nowrap;
+  }
+  .btn-ghost:hover { background: rgba(13,59,46,0.08); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    padding: 64px 8vw 36px;
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+  .footer-brand p {
+    font-size: 14px; color: rgba(255,255,255,0.45);
+    margin-top: 16px; max-width: 260px; line-height: 1.7;
+  }
+  .footer-col h4 {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: rgba(255,255,255,0.35);
+    margin-bottom: 20px;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 10px; }
+  .footer-col a {
+    font-size: 14px; color: rgba(255,255,255,0.6);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .footer-col a:hover { color: var(--gold-light); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 28px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-bottom p { font-size: 13px; color: rgba(255,255,255,0.3); }
+  .footer-logo-mark {
+    width: 32px; height: 32px; border-radius: 6px;
+    background: var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700; font-size: 13px; color: var(--green-deep);
+  }
+
+  /* ── ANIMATIONS ── */
+  .fade-up { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+  .fade-up:nth-child(2) { transition-delay: 0.1s; }
+  .fade-up:nth-child(3) { transition-delay: 0.2s; }
+  .fade-up:nth-child(4) { transition-delay: 0.3s; }
+
+  @media (max-width: 1024px) {
+    #hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    #about { grid-template-columns: 1fr; }
+    .about-visual { order: -1; }
+    .disc-grid { grid-template-columns: 1fr 1fr; }
+    .mem-tiers { grid-template-columns: repeat(3, 1fr); }
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .mem-header { grid-template-columns: 1fr; gap: 32px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    #cta { grid-template-columns: 1fr; }
+    .cta-actions { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="logo-mark">K</div>
+    <div class="logo-text">
+      KAPM
+      <span class="logo-sub">Kenya Association of Project Managers</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#disciplines">Disciplines</a></li>
+    <li><a href="#membership">Membership</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#membership" class="nav-cta">Join KAPM</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Est. 14 October 2011 · Nairobi, Kenya</div>
+    <h1>Empowering <em>Project Managers</em> to the Next Level</h1>
+    <p class="hero-desc">Kenya's leading professional body for project planning and management — setting the standards, shaping careers, and driving sustainable development across East Africa.</p>
+    <div class="hero-actions">
+      <a href="#membership" class="btn-primary">Become a Member</a>
+      <a href="#about" class="btn-outline">Learn More</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">2011</div>
+        <div class="stat-label">Year Founded</div>
+      </div>
+      <div>
+        <div class="stat-num">4</div>
+        <div class="stat-label">Knowledge Disciplines</div>
+      </div>
+      <div>
+        <div class="stat-num">5</div>
+        <div class="stat-label">Membership Tiers</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-pattern"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-card-group">
+      <div class="hcard">
+        <div class="hcard-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#C8992A" stroke-width="2" stroke-linecap="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <h3>Professional Certification</h3>
+        <p>Globally recognised credentials in project planning and management</p>
+      </div>
+      <div class="hcard">
+        <div class="hcard-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#C8992A" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 10-16 0"/>
+          </svg>
+        </div>
+        <h3>Active Member Network</h3>
+        <p>Connect with certified project managers across Kenya and beyond</p>
+      </div>
+      <div class="hcard">
+        <div class="hcard-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#C8992A" stroke-width="2" stroke-linecap="round">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+          </svg>
+        </div>
+        <h3>Quarterly Journal</h3>
+        <p>Research publications on PM practices, trends and innovations</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-visual fade-up">
+    <div class="about-img-frame">
+      <div class="about-img-inner">
+        <div class="about-seal">
+          <div class="seal-ring">
+            <div>
+              <div class="seal-text">KAPM</div>
+              <div class="seal-subtitle">Kenya</div>
+            </div>
+          </div>
+          <div style="font-family:'Playfair Display',serif;font-size:14px;color:rgba(255,255,255,0.6);">Since 2011</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-badge">
+      <div class="badge-num">14+</div>
+      <div class="badge-label">Years of Leadership</div>
+    </div>
+  </div>
+
+  <div class="about-content fade-up">
+    <div class="section-label">About KAPM</div>
+    <h2>A Professional Body Built for Kenya's Future</h2>
+    <p>The Kenya Association of Project Managers (KAPM) came into existence on 14 October 2011 as a professional body responsible for monitoring and evaluating the conduct of project managers and project management firms in Kenya.</p>
+    <p>Managed by a board of trustees through a secretariat at our offices in Nairobi, KAPM is committed to providing professional services in project planning and management across both the public and private sectors — in pursuit of sustainable socio-economic development in Kenya and beyond.</p>
+    <div class="mission-grid">
+      <div class="mission-card">
+        <h4>Vision</h4>
+        <p>To be the market leader in the practice of project management in Africa.</p>
+      </div>
+      <div class="mission-card">
+        <h4>Mission</h4>
+        <p>To facilitate quality PM training, research, and certification of competent project managers.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DISCIPLINES -->
+<section id="disciplines">
+  <div class="section-label">Our Focus</div>
+  <h2 style="color:var(--white)">Four Knowledge Disciplines</h2>
+  <p class="lead">Project Planning and Management professions span four major areas that form the pillars of KAPM's standards, training, and certification framework.</p>
+  <div class="disc-grid">
+    <div class="disc-card fade-up">
+      <div class="disc-num">01</div>
+      <div class="disc-line"></div>
+      <h3>Project Finance</h3>
+      <p>Mastering budgeting, cost management, and financial accountability across public and private sector projects of all scales.</p>
+    </div>
+    <div class="disc-card fade-up">
+      <div class="disc-num">02</div>
+      <div class="disc-line"></div>
+      <h3>Project Monitoring &amp; Evaluation</h3>
+      <p>Ensuring measurable outcomes through rigorous tracking, reporting, and evidence-based assessment of project performance.</p>
+    </div>
+    <div class="disc-card fade-up">
+      <div class="disc-num">03</div>
+      <div class="disc-line"></div>
+      <h3>Project Management Information Systems</h3>
+      <p>Leveraging technology and data systems to drive transparency, communication, and efficient project delivery.</p>
+    </div>
+    <div class="disc-card fade-up">
+      <div class="disc-num">04</div>
+      <div class="disc-line"></div>
+      <h3>Project Design, Planning &amp; Implementation</h3>
+      <p>End-to-end project lifecycle management — from needs assessment and scoping to successful delivery and closeout.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MEMBERSHIP -->
+<section id="membership">
+  <div class="mem-header">
+    <div>
+      <div class="section-label">Membership</div>
+      <h2>Find Your Place in KAPM</h2>
+    </div>
+    <p class="lead">Open to individual professionals at every career stage and to organisations across all sectors — from students to seasoned executives.</p>
+  </div>
+
+  <div class="mem-tiers">
+    <div class="tier-card fade-up">
+      <div class="tier-icon">A</div>
+      <h3>Associate</h3>
+      <p>Certificate/diploma holders and undergraduate students in Project Planning & Management.</p>
+      <div class="tier-fee">KES 1,000 application</div>
+    </div>
+    <div class="tier-card fade-up">
+      <div class="tier-icon">F</div>
+      <h3>Full Member</h3>
+      <p>Graduates in Project Planning & Management or equivalent as recognised by the KAPM board.</p>
+      <div class="tier-fee">Annual subscription</div>
+    </div>
+    <div class="tier-card featured fade-up">
+      <div class="featured-tag">Prestigious</div>
+      <div class="tier-icon">Fe</div>
+      <h3>Fellow</h3>
+      <p>Master's degree holders with 5+ years of professional practice and 3+ years as an active KAPM member.</p>
+      <div class="tier-fee">By board approval</div>
+    </div>
+    <div class="tier-card fade-up">
+      <div class="tier-icon">H</div>
+      <h3>Honorary</h3>
+      <p>Individuals who have rendered conspicuous service to KAPM or the Republic of Kenya.</p>
+      <div class="tier-fee">Board elected</div>
+    </div>
+    <div class="tier-card fade-up">
+      <div class="tier-icon">C</div>
+      <h3>Corporate</h3>
+      <p>Organisations with at least 3 qualified PM staff and evidence of active project management work.</p>
+      <div class="tier-fee">KES 20,000 application</div>
+    </div>
+  </div>
+
+  <div class="mem-note">
+    <div class="mem-note-icon">i</div>
+    <p>Upon admission, members are bound by the KAPM Constitution, Rules, and General Standing Orders. Your membership certificate is issued within <strong>10 working days</strong> of application fee verification. Corporate members must demonstrate active project management work and maintain at least 3 qualified PM professionals on staff.</p>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-label">What We Offer</div>
+  <h2>Services &amp; Programmes</h2>
+
+  <div class="services-grid">
+    <div class="svc-card fade-up">
+      <div class="svc-top">
+        <div class="svc-num">01</div>
+        <h3>Training &amp; Certification</h3>
+      </div>
+      <div class="svc-body">
+        <p>KAPM offers comprehensive training and certification in project management. Our programmes open doors to diverse career opportunities across industries, with globally competitive credentials that employers recognise.</p>
+        <div class="svc-tags">
+          <span class="tag">Professional Certification</span>
+          <span class="tag">Workshops</span>
+          <span class="tag">Capacity Building</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="svc-card fade-up">
+      <div class="svc-top">
+        <div class="svc-num">02</div>
+        <h3>PM Consultancy</h3>
+      </div>
+      <div class="svc-body">
+        <p>Our highly qualified team of consultants supports organisations in successfully managing complex projects across public, private, and NGO sectors. We specialise in organisational development, M&amp;E, and strategic implementation.</p>
+        <div class="svc-tags">
+          <span class="tag">Project Design</span>
+          <span class="tag">M&amp;E Frameworks</span>
+          <span class="tag">Donor Programmes</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="svc-card fade-up">
+      <div class="svc-top">
+        <div class="svc-num">03</div>
+        <h3>Publications &amp; Research</h3>
+      </div>
+      <div class="svc-body">
+        <p>KAPM publishes a quarterly journal on project management practices and emerging trends in East Africa, alongside regular online publications, research documents, and professional development resources for members.</p>
+        <div class="svc-tags">
+          <span class="tag">Quarterly Journal</span>
+          <span class="tag">Research Papers</span>
+          <span class="tag">Online Publications</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div>
+    <h2>Ready to Join KAPM?</h2>
+    <p class="lead">Take the next step in your project management career. Individual membership starts at KES 1,000 — your certificate arrives within 10 working days.</p>
+  </div>
+  <div class="cta-actions">
+    <a href="#" class="btn-dark">Apply Now</a>
+    <a href="#" class="btn-ghost">Contact Us</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div style="display:flex;align-items:center;gap:10px">
+        <div class="footer-logo-mark">K</div>
+        <span style="font-family:'Playfair Display',serif;font-weight:600;color:rgba(255,255,255,0.85);font-size:14px;">KAPM</span>
+      </div>
+      <p>Kenya Association of Project Managers — Empowering professionals to lead with excellence across East Africa and beyond.</p>
+      <p style="margin-top:8px;font-size:12px;color:rgba(255,255,255,0.3);">Buruburu Business Complex, 2nd Floor<br>Mumias South Road, Nairobi, Kenya</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Organisation</h4>
+      <ul>
+        <li><a href="#about">About KAPM</a></li>
+        <li><a href="#disciplines">Disciplines</a></li>
+        <li><a href="#membership">Membership</a></li>
+        <li><a href="#">Board of Trustees</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#">Training &amp; Certification</a></li>
+        <li><a href="#">PM Consultancy</a></li>
+        <li><a href="#">Quarterly Journal</a></li>
+        <li><a href="#">Member Directory</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Connect</h4>
+      <ul>
+        <li><a href="#">Apply for Membership</a></li>
+        <li><a href="#">Contact Secretariat</a></li>
+        <li><a href="#">Annual General Meeting</a></li>
+        <li><a href="#">KAPM Constitution</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 Kenya Association of Project Managers. All rights reserved.</p>
+    <p>Registered in Kenya — 14 October 2011</p>
+  </div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

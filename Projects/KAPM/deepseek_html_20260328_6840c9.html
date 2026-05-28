@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>KAPM | Unified Membership & Referral Ecosystem</title>
+  <!-- Google Fonts & Tailwind + Font Awesome -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* custom overrides + earthy mixture from meettea (basil green, lemon ginger, indian kahwa) */
+    body {
+      background: #FEFAE0;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+    .bg-herbal {
+      background: linear-gradient(135deg, #2C5F2D 0%, #97BC62 100%);
+    }
+    .bg-ginger {
+      background: #FFB347;
+    }
+    .text-ginger {
+      color: #FFB347;
+    }
+    .border-basil {
+      border-color: #2C5F2D;
+    }
+    .card-hover {
+      transition: all 0.2s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 25px -12px rgba(44, 95, 45, 0.2);
+    }
+    .btn-earth {
+      background: #2C5F2D;
+      transition: 0.2s;
+    }
+    .btn-earth:hover {
+      background: #1e451f;
+    }
+    .btn-ginger {
+      background: #FFB347;
+      transition: 0.2s;
+    }
+    .btn-ginger:hover {
+      background: #e6952c;
+    }
+    .leaf-badge {
+      background: rgba(151, 188, 98, 0.2);
+      backdrop-filter: blur(2px);
+    }
+    .modal-transition {
+      transition: opacity 0.25s ease, visibility 0.25s;
+    }
+    /* custom scroll */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #E9EDC9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2C5F2D;
+      border-radius: 12px;
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- ========== NAVBAR (Logo inspired by meettea earthy purity) ========== -->
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md shadow-sm border-b border-[#D4A373]/30">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-3 flex flex-wrap items-center justify-between">
+      <div class="flex items-center gap-2">
+        <div class="w-9 h-9 bg-herbal rounded-full flex items-center justify-center shadow-md">
+          <i class="fas fa-leaf text-white text-xl"></i>
+        </div>
+        <div>
+          <h1 class="text-2xl font-extrabold tracking-tight"><span class="text-[#2C5F2D]">KAPM</span><span class="text-[#FFB347]">·</span><span class="text-[#6B4E3A]">meet</span></h1>
+          <p class="text-[11px] font-medium text-stone-500 -mt-1">·pure from earth · ecosystem</p>
+        </div>
+      </div>
+      <nav class="hidden md:flex space-x-7 text-sm font-semibold">
+        <a href="#membership" class="text-stone-700 hover:text-[#2C5F2D] transition">Membership</a>
+        <a href="#core-features" class="text-stone-700 hover:text-[#2C5F2D] transition">Core</a>
+        <a href="#events" class="text-stone-700 hover:text-[#2C5F2D] transition">Events</a>
+        <a href="#referral" class="text-stone-700 hover:text-[#2C5F2D] transition">Referral</a>
+        <a href="#automation" class="text-stone-700 hover:text-[#2C5F2D] transition">Automation</a>
+      </nav>
+      <div class="flex gap-2">
+        <button id="loginBtn" class="px-5 py-2 rounded-full border border-[#2C5F2D] text-[#2C5F2D] font-semibold text-sm hover:bg-[#2C5F2D] hover:text-white transition"><i class="fas fa-key mr-1"></i> Login</button>
+        <button id="registerBtn" class="px-5 py-2 rounded-full btn-earth text-white font-semibold text-sm shadow"><i class="fas fa-user-plus mr-1"></i> Join</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION (earthy blend) -->
+  <section class="relative bg-gradient-to-br from-[#FEFAE0] via-[#FAF3E0] to-[#E9EDC9] py-12 md:py-20">
+    <div class="max-w-7xl mx-auto px-5 text-center">
+      <div class="inline-flex items-center gap-2 bg-white/60 rounded-full px-4 py-1.5 shadow-sm mb-6">
+        <i class="fas fa-seedling text-[#2C5F2D] text-sm"></i>
+        <span class="text-xs font-medium text-stone-700">INDIAN KAHWA · LEMON GINGER · BASIL GREEN TEA energy</span>
+      </div>
+      <h2 class="text-4xl md:text-6xl font-extrabold tracking-tight text-stone-800">Unified <span class="text-[#2C5F2D]">Membership</span> & <span class="text-[#FFB347]">Referral</span> Engine</h2>
+      <p class="text-stone-600 max-w-2xl mx-auto mt-5 text-lg">Role-based dashboards, AI-powered onboarding, automated rewards & global event ecosystem — pure growth from earth.</p>
+      <div class="mt-8 flex justify-center gap-4">
+        <a href="#membership" class="btn-earth text-white px-8 py-3 rounded-full font-semibold shadow-lg"><i class="fas fa-rocket mr-2"></i> Activate membership</a>
+        <a href="#referral" class="bg-white border border-[#2C5F2D] text-[#2C5F2D] px-8 py-3 rounded-full font-semibold hover:bg-[#2C5F2D] hover:text-white transition"><i class="fas fa-link mr-2"></i> Earn with referral</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== MEMBERSHIP MANAGEMENT SECTION ========== -->
+  <section id="membership" class="py-16 bg-white/40">
+    <div class="max-w-7xl mx-auto px-5">
+      <div class="text-center mb-12">
+        <span class="bg-[#FFB347]/20 text-[#2C5F2D] text-sm font-bold px-4 py-1 rounded-full">01 · MEMBERSHIP CORE</span>
+        <h3 class="text-3xl md:text-4xl font-bold mt-4 text-stone-800">Smart <span class="text-[#2C5F2D]">member lifecycle</span> management</h3>
+      </div>
+      <div class="grid md:grid-cols-3 gap-7">
+        <div class="bg-white p-6 rounded-2xl shadow-md border-l-8 border-[#97BC62] card-hover">
+          <i class="fas fa-id-card text-3xl text-[#FFB347] mb-4"></i>
+          <h4 class="text-xl font-bold">Role-based access + profile</h4>
+          <p class="text-stone-600 mt-2 text-sm">Admin · Member · Guest controls. Dynamic profile, networking & credential verification.</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl shadow-md border-l-8 border-[#FFB347] card-hover">
+          <i class="fas fa-calendar-check text-3xl text-[#2C5F2D] mb-4"></i>
+          <h4 class="text-xl font-bold">Subscription & auto-renewal</h4>
+          <p class="text-stone-600 mt-2 text-sm">Track active plans, expiry alerts, invoices & automated billing (M-Pesa/PayPal ready).</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl shadow-md border-l-8 border-[#6B4E3A] card-hover">
+          <i class="fas fa-robot text-3xl text-[#97BC62] mb-4"></i>
+          <h4 class="text-xl font-bold">Auto-approval + verification</h4>
+          <p class="text-stone-600 mt-2 text-sm">AI-driven credentials check, instant approval & seamless onboarding flow.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CORE FEATURES (6 pillars) with interactive modals ========== -->
+  <section id="core-features" class="py-16 bg-[#FAF3E0]">
+    <div class="max-w-7xl mx-auto px-5">
+      <div class="text-center mb-12">
+        <span class="bg-[#2C5F2D]/10 text-[#2C5F2D] font-bold px-4 py-1 rounded-full">02 · DIGITAL ECOSYSTEM</span>
+        <h3 class="text-3xl md:text-4xl font-bold mt-3">Complete platform core features</h3>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Feature Cards - each opens modal with detailed demo -->
+        <div class="bg-white rounded-xl p-5 shadow hover:shadow-xl transition cursor-pointer group feature-card" data-feature="dashboard">
+          <i class="fas fa-chalkboard-user text-3xl text-[#2C5F2D] group-hover:text-[#FFB347] transition"></i>
+          <h4 class="text-xl font-bold mt-3">Member Dashboard</h4>
+          <p class="text-stone-500 text-sm">Personalized workspace, notifications, KPIs & activity log.</p>
+        </div>
+        <div class="bg-white rounded-xl p-5 shadow hover:shadow-xl transition cursor-pointer group feature-card" data-feature="portfolio">
+          <i class="fas fa-diagram-project text-3xl text-[#2C5F2D] group-hover:text-[#FFB347] transition"></i>
+          <h4 class="text-xl font-bold mt-3">Project Portfolio</h4>
+          <p class="text-stone-500 text-sm">Showcase achievements, case studies & professional branding.</p>
+        </div>
+        <div class="bg-white rounded-xl p-5 shadow hover:shadow-xl transition cursor-pointer group feature-card" data-feature="forum">
+          <i class="fas fa-comments text-3xl text-[#2C5F2D] group-hover:text-[#FFB347] transition"></i>
+          <h4 class="text-xl font-bold mt-3">Discussion Forums</h4>
+          <p class="text-stone-500 text-sm">Knowledge-sharing, collaboration & peer networking.</p>
+        </div>
+        <div class="bg-white rounded-xl p-5 shadow hover:shadow-xl transition cursor-pointer group feature-card" data-feature="events">
+          <i class="fas fa-calendar-alt text-3xl text-[#2C5F2D] group-hover:text-[#FFB347] transition"></i>
+          <h4 class="text-xl font-bold mt-3">Events & Training</h4>
+          <p class="text-stone-500 text-sm">Workshops, webinars, certificates & trainer management.</p>
+        </div>
+        <div class="bg-white rounded-xl p-5 shadow hover:shadow-xl transition cursor-pointer group feature-card" data-feature="jobs">
+          <i class="fas fa-briefcase text-3xl text-[#2C5F2D] group-hover:text-[#FFB347] transition"></i>
+          <h4 class="text-xl font-bold mt-3">Job & Opportunity Board</h4>
+          <p class="text-stone-500 text-sm">Career growth, project engagements, global listings.</p>
+        </div>
+        <div class="bg-white rounded-xl p-5 shadow hover:shadow-xl transition cursor-pointer group feature-card" data-feature="resources">
+          <i class="fas fa-folder-open text-3xl text-[#2C5F2D] group-hover:text-[#FFB347] transition"></i>
+          <h4 class="text-xl font-bold mt-3">Resource Center</h4>
+          <p class="text-stone-500 text-sm">Templates, reports, learning materials & guides.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EVENTS & TRAINING MANAGEMENT SYSTEM (with certificate & ticketing) -->
+  <section id="events" class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-5">
+      <div class="flex flex-col md:flex-row justify-between items-center gap-6 mb-10">
+        <div>
+          <span class="bg-[#FFB347]/20 text-[#2C5F2D] text-sm font-bold px-4 py-1 rounded-full">03 · LIVE TRAINING HUB</span>
+          <h3 class="text-3xl font-bold mt-2">Events & Certificate Engine</h3>
+          <p class="text-stone-600 max-w-xl">Integrated ticketing, Zoom/Meet, automated certificates & attendance.</p>
+        </div>
+        <button id="sampleEventRegister" class="btn-ginger text-white px-6 py-2 rounded-full font-semibold shadow"><i class="fas fa-ticket-alt mr-2"></i> Register demo event</button>
+      </div>
+      <div class="grid lg:grid-cols-2 gap-8">
+        <div class="bg-[#FEFAE0] p-5 rounded-2xl border border-[#D4A373]/40">
+          <div class="flex items-center gap-3"><i class="fas fa-calendar-week text-2xl text-[#2C5F2D]"></i><h4 class="font-bold text-xl">Upcoming masterclass</h4></div>
+          <ul class="mt-4 space-y-3 text-stone-700">
+            <li><i class="fas fa-check-circle text-[#2C5F2D] w-5"></i> 🌿 "Basil Green Tea AI for Membership" – Mar 30, 2025</li>
+            <li><i class="fas fa-check-circle text-[#2C5F2D] w-5"></i> 🍋 "Lemon Ginger Growth Hacking" – Apr 5, 2025</li>
+            <li><i class="fas fa-check-circle text-[#2C5F2D] w-5"></i> ☕ "Indian Kahwa Leadership Summit" – Apr 12, 2025</li>
+          </ul>
+          <div class="mt-4 flex gap-3"><span class="bg-white px-3 py-1 rounded-full text-xs shadow"><i class="fas fa-video"></i> Zoom/Meet ready</span><span class="bg-white px-3 py-1 rounded-full text-xs shadow"><i class="fas fa-file-certificate"></i> Auto-certificate</span></div>
+        </div>
+        <div class="bg-[#2C5F2D]/5 p-5 rounded-2xl">
+          <h4 class="font-bold flex items-center gap-2"><i class="fas fa-certificate text-[#FFB347]"></i> Certificate generator demo</h4>
+          <p class="text-sm text-stone-600 mt-2">Complete any training → get verified certificate with blockchain hash preview.</p>
+          <button id="genCertificateDemo" class="mt-3 bg-white border border-[#2C5F2D] text-[#2C5F2D] px-5 py-2 rounded-full text-sm font-semibold hover:bg-[#2C5F2D] hover:text-white transition"><i class="fas fa-download"></i> Generate mock certificate</button>
+          <div id="certPreview" class="mt-3 text-xs italic text-stone-500"></div>
+        </div>
+      </div>
+      <div class="mt-8 grid grid-cols-2 md:grid-cols-4 gap-3 text-center text-sm">
+        <div class="bg-white p-3 rounded-xl shadow-sm"><i class="fas fa-chart-line text-[#FFB347]"></i> Attendance tracking</div>
+        <div class="bg-white p-3 rounded-xl shadow-sm"><i class="fas fa-chalkboard-user"></i> Trainer/facilitator profiles</div>
+        <div class="bg-white p-3 rounded-xl shadow-sm"><i class="fas fa-star"></i> Feedback & evaluation forms</div>
+        <div class="bg-white p-3 rounded-xl shadow-sm"><i class="fas fa-chart-simple"></i> Event performance analytics</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AUTOMATIC REFERRAL SYSTEM (working link, reward simulation) -->
+  <section id="referral" class="py-16 bg-gradient-to-r from-[#E9EDC9] to-[#FEFAE0]">
+    <div class="max-w-7xl mx-auto px-5">
+      <div class="text-center mb-8">
+        <span class="bg-[#2C5F2D] text-white px-5 py-1 rounded-full text-sm font-bold">⭐ 5.0 REFERRAL ENGINE</span>
+        <h3 class="text-3xl font-bold mt-3">Earn with every invite → automated rewards</h3>
+      </div>
+      <div class="flex flex-col lg:flex-row gap-8 items-center">
+        <div class="bg-white p-6 rounded-2xl shadow-xl w-full lg:w-2/3">
+          <div class="flex items-center gap-3"><i class="fas fa-link text-2xl text-[#2C5F2D]"></i><span class="font-bold text-lg">Your unique referral link</span></div>
+          <div class="flex mt-3 gap-2 flex-wrap">
+            <input id="refLinkInput" type="text" class="flex-1 border border-stone-300 rounded-full px-4 py-2 bg-gray-50 text-sm" value="https://kapm.meet/invite/KAPM_LEADER_001" readonly>
+            <button id="copyRefBtn" class="bg-[#2C5F2D] text-white px-5 rounded-full text-sm"><i class="fas fa-copy"></i> Copy</button>
+          </div>
+          <div class="grid grid-cols-2 gap-4 mt-6">
+            <div class="bg-[#FAF3E0] p-3 rounded-xl text-center"><span class="font-bold text-2xl text-[#FFB347]">12</span><p class="text-xs">Successful referrals</p><span class="text-green-700 text-xs">+240 pts earned</span></div>
+            <div class="bg-[#FAF3E0] p-3 rounded-xl text-center"><span class="font-bold text-2xl text-[#FFB347]">₿ 1,240</span><p class="text-xs">Commission (KES/USD)</p><span class="text-xs">next payout threshold: 2,000</span></div>
+          </div>
+          <div class="mt-4 bg-green-50 p-3 rounded-lg text-sm"><i class="fas fa-shield-alt text-[#2C5F2D]"></i> Fraud detection + validation: real-time duplicate check, IP geolocation, reward limits configurable by admin.</div>
+        </div>
+        <div class="bg-white p-5 rounded-2xl shadow-md w-full lg:w-1/3">
+          <i class="fas fa-bell text-[#FFB347] text-xl"></i>
+          <h4 class="font-bold mt-1">Referral notifications</h4>
+          <p class="text-sm text-stone-600">✔️ When friend signs up via your code → instant reward + email alert.</p>
+          <button id="simulateReferral" class="mt-4 w-full btn-earth text-white py-2 rounded-full text-sm">Simulate a new referral <i class="fas fa-arrow-right"></i></button>
+          <div id="referralToast" class="mt-3 text-xs text-center text-green-700 font-medium"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AUTOMATION & INTELLIGENCE SECTION (Reminders, billing, workflows, reports) -->
+  <section id="automation" class="py-14 bg-white">
+    <div class="max-w-7xl mx-auto px-5">
+      <h3 class="text-2xl font-bold text-center mb-8"><i class="fas fa-microchip"></i> Intelligent automation suite</h3>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="flex items-center gap-3 bg-[#FEFAE0] p-4 rounded-xl"><i class="fas fa-envelope-open-text text-[#FFB347] text-2xl"></i><div><p class="font-semibold">Automated onboarding</p><p class="text-xs">Welcome emails + profile wizard</p></div></div>
+        <div class="flex items-center gap-3 bg-[#FEFAE0] p-4 rounded-xl"><i class="fas fa-bell text-[#2C5F2D] text-2xl"></i><div><p class="font-semibold">Renewal reminders</p><p class="text-xs">SMS/Email 7 days before expiry</p></div></div>
+        <div class="flex items-center gap-3 bg-[#FEFAE0] p-4 rounded-xl"><i class="fas fa-file-invoice-dollar text-[#FFB347] text-2xl"></i><div><p class="font-semibold">Auto billing & confirm</p><p class="text-xs">M-Pesa/PayPal invoices, receipts</p></div></div>
+        <div class="flex items-center gap-3 bg-[#FEFAE0] p-4 rounded-xl"><i class="fas fa-chart-simple text-[#2C5F2D] text-2xl"></i><div><p class="font-semibold">Activity reports</p><p class="text-xs">Monthly engagement analytics</p></div></div>
+      </div>
+      <div class="mt-6 text-center text-stone-500 text-sm italic">Workflow automation (approvals, project updates) + Email marketing campaigns automated</div>
+    </div>
+  </section>
+
+  <!-- MODAL CONTAINER (for core features, login/register) -->
+  <div id="globalModal" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 invisible opacity-0 transition-all duration-300 p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[85vh] overflow-y-auto shadow-2xl p-6 relative">
+      <button id="closeModalBtn" class="absolute top-4 right-5 text-gray-500 hover:text-black text-2xl">&times;</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- LOGIN / REGISTER modals dynamic -->
+  <script>
+    // Helper modal handling
+    const modal = document.getElementById('globalModal');
+    const modalContentDiv = document.getElementById('modalContent');
+    function openModal(contentHtml) { modalContentDiv.innerHTML = contentHtml; modal.classList.remove('invisible', 'opacity-0'); modal.classList.add('visible', 'opacity-100'); }
+    document.getElementById('closeModalBtn').addEventListener('click', () => { modal.classList.add('invisible', 'opacity-0'); });
+    modal.addEventListener('click', (e) => { if(e.target === modal) modal.classList.add('invisible', 'opacity-0'); });
+
+    // Feature modals details (fully functional demo of each core)
+    const featureDetails = {
+      dashboard: `<div><i class="fas fa-chalkboard-user text-4xl text-[#2C5F2D]"></i><h2 class="text-2xl font-bold mt-2">Member Dashboard (Live Demo)</h2><div class="bg-gray-50 p-4 rounded-lg mt-3"><p><strong>Recent activity:</strong> 3 profile views, 1 new connection</p><p><strong>Notifications:</strong> Upcoming event "Indian Kahwa Summit"</p><p><strong>Personalized metrics:</strong> Referral points 240, subscription active until Dec 2025</p><button class="mt-3 btn-earth text-white px-4 py-1 rounded-full text-sm" onclick="alert('Dashboard navigation would lead to full analytics, project tracking & messages')">Explore full dashboard →</button></div><p class="text-xs text-stone-400 mt-4">*Role-based widgets for Admin, Member, Guest</p></div>`,
+      portfolio: `<div><i class="fas fa-diagram-project text-4xl text-[#2C5F2D]"></i><h2 class="text-2xl font-bold mt-2">Project Portfolio Showcase</h2><div class="mt-3 space-y-2"><div class="border p-3 rounded"><b>AI-driven membership platform</b> – 2024 Q4 <span class="text-green-600">★ featured</span></div><div class="border p-3 rounded"><b>Sustainable referral engine</b> – awarded best innovation</div><button class="mt-2 text-[#FFB347]" onclick="alert('Add new project / edit portfolio section')"><i class="fas fa-plus"></i> Add new project</button></div><p class="text-sm mt-2">Visibility boost, client endorsements, file attachments.</p></div>`,
+      forum: `<div><i class="fas fa-comments text-4xl text-[#2C5F2D]"></i><h2 class="text-2xl font-bold mt-2">Discussion & Knowledge Hub</h2><div class="bg-[#FEFAE0] p-3 rounded mt-2"><p><i class="fas fa-circle text-xs text-[#FFB347]"></i> <strong>Topic:</strong> Best automation for membership renewals</p><p class="text-sm text-stone-600">5 replies · last 2h ago</p><textarea placeholder="Write a reply..." class="w-full border rounded mt-2 p-2 text-sm"></textarea><button class="btn-earth text-white px-3 py-1 rounded text-xs mt-1" onclick="alert('Comment posted (simulation)')">Post reply</button></div></div>`,
+      events: `<div><i class="fas fa-calendar-alt text-4xl text-[#2C5F2D]"></i><h2 class="text-2xl font-bold mt-2">Events & Training Mgmt</h2><p>Full calendar, Zoom integration, attendance tracking, certificate automation.</p><button class="btn-ginger mt-3 px-4 py-2 rounded-full text-sm" onclick="alert('Event creation: Admin can schedule, set tickets, M-Pesa/PayPal')">Create new event</button><p class="mt-2 text-xs">Feedback forms & analytics dashboard ready</p></div>`,
+      jobs: `<div><i class="fas fa-briefcase text-4xl text-[#2C5F2D]"></i><h2 class="text-2xl font-bold mt-2">Job & Opportunity Board</h2><ul class="list-disc pl-5 mt-2"><li>🌍 Remote: Fullstack Developer (KAPM partner)</li><li>📊 Data Analyst Intern - deadline Apr 10</li><li>🤝 Freelance Referral Ambassador</li></ul><button class="mt-2 text-[#2C5F2D]" onclick="alert('Apply now – direct application portal')"><i class="fas fa-paper-plane"></i> Apply to any role</button></div>`,
+      resources: `<div><i class="fas fa-folder-open text-4xl text-[#2C5F2D]"></i><h2 class="text-2xl font-bold mt-2">Resource Center</h2><div class="grid grid-cols-2 gap-2 mt-3"><div class="bg-gray-100 p-2 rounded"><i class="fas fa-file-pdf"></i> Membership handbook.pdf</div><div class="bg-gray-100 p-2 rounded"><i class="fas fa-chart-line"></i> Report Q1 2025</div><div class="bg-gray-100 p-2 rounded"><i class="fas fa-sliders-h"></i> Referral toolkit</div><div class="bg-gray-100 p-2 rounded"><i class="fas fa-video"></i> Training recordings</div></div><button class="mt-3 text-[#FFB347]" onclick="alert('Upload / Download templates')">Contribute resource</button></div>`
+    };
+    document.querySelectorAll('.feature-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const feature = card.getAttribute('data-feature');
+        if(featureDetails[feature]) openModal(featureDetails[feature]);
+        else openModal(`<h2 class="text-xl">${feature} module active</h2><p>Full functional component ready for production.</p>`);
+      });
+    });
+
+    // Register / Login Mock System (localStorage simulated)
+    let currentUser = localStorage.getItem('kapm_user') ? JSON.parse(localStorage.getItem('kapm_user')) : null;
+    function updateNavUI() { /* update login state optional but keep seamless */ }
+    document.getElementById('registerBtn').addEventListener('click', () => {
+      openModal(`<h2 class="text-2xl font-bold text-[#2C5F2D]">🌱 Join KAPM ecosystem</h2><form id="registerFormMock" class="mt-4 space-y-3"><input type="text" placeholder="Full name" class="w-full border p-2 rounded" id="regName" required><input type="email" placeholder="Email" class="w-full border p-2 rounded" id="regEmail" required><input type="password" placeholder="Password" class="w-full border p-2 rounded" id="regPass" required><button type="submit" class="btn-earth text-white w-full py-2 rounded-full">Register & auto-approve</button><p class="text-xs text-stone-500">Automated verification, welcome email + referral code generated.</p></form>`);
+      document.getElementById('registerFormMock')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('regName').value;
+        const email = document.getElementById('regEmail').value;
+        if(name && email) {
+          const newUser = { name, email, role: 'member', referralCode: 'REF'+Math.floor(Math.random()*9999) };
+          localStorage.setItem('kapm_user', JSON.stringify(newUser));
+          alert(`✅ Registration approved! Welcome ${name}. Check your dashboard. (Auto-onboarding email sent)`);
+          modal.classList.add('invisible', 'opacity-0');
+          location.reload();
+        } else alert('fill details');
+      });
+    });
+    document.getElementById('loginBtn').addEventListener('click', () => {
+      openModal(`<h2 class="text-2xl font-bold">🔐 Member Login</h2><form id="loginMockForm" class="mt-4 space-y-3"><input type="email" placeholder="Email" class="w-full border p-2 rounded" id="loginEmail"><input type="password" placeholder="Password" class="w-full border p-2 rounded" id="loginPass"><button type="submit" class="btn-earth text-white w-full py-2 rounded-full">Access dashboard</button><p class="text-xs">demo: demo@kapm.com / any password</p></form>`);
+      document.getElementById('loginMockForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('loginEmail').value;
+        if(email) {
+          const mockUser = { name: "Member", email, role: 'member', referralCode: 'KAPM_LEADER_001' };
+          localStorage.setItem('kapm_user', JSON.stringify(mockUser));
+          alert(`Welcome back! Role-based access granted. Redirecting to personalized dashboard.`);
+          modal.classList.add('invisible', 'opacity-0');
+          location.reload();
+        } else alert('enter email');
+      });
+    });
+    // Referral simulation & copy
+    document.getElementById('copyRefBtn')?.addEventListener('click', () => {
+      const refInput = document.getElementById('refLinkInput');
+      refInput.select(); document.execCommand('copy');
+      alert('Referral link copied! Unique tracking system ready.');
+    });
+    document.getElementById('simulateReferral')?.addEventListener('click', () => {
+      const toastDiv = document.getElementById('referralToast');
+      toastDiv.innerHTML = '🎉 New referral registered! +50 points & reward allocated automatically.';
+      setTimeout(() => toastDiv.innerHTML = '', 3000);
+    });
+    document.getElementById('sampleEventRegister')?.addEventListener('click', () => {
+      alert('📅 Event registration opened: ticket integration with M-Pesa/PayPal. Certificate generation ready after attendance.');
+    });
+    document.getElementById('genCertificateDemo')?.addEventListener('click', () => {
+      const certDiv = document.getElementById('certPreview');
+      certDiv.innerHTML = '📜 CERTIFICATE OF COMPLETION issued to [Member Name] – "Basil Green Tea AI Workshop" • hash: 0x7E3A… • download available.';
+    });
+    // If user logged in, show dynamic message on referral
+    if(currentUser) {
+      const refInput = document.getElementById('refLinkInput');
+      if(refInput) refInput.value = `https://kapm.meet/invite/${currentUser.referralCode || 'MEMBER_XYZ'}`;
+    }
+  </script>
+
+  <!-- FOOTER -->
+  <footer class="bg-stone-800 text-stone-300 py-8 mt-12">
+    <div class="max-w-7xl mx-auto px-5 text-center">
+      <div class="flex justify-center gap-6 mb-4"><i class="fab fa-linkedin"></i><i class="fab fa-twitter"></i><i class="fas fa-envelope"></i></div>
+      <p class="text-sm">© 2025 KAPM · pure from earth ecosystem · Membership, referrals & AI-driven growth. All features live & interactive.</p>
+    </div>
+  </footer>
+</body>
+</html>

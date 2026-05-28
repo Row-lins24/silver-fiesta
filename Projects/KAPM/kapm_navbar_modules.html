@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>KAPM – Training & Development Centre</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+<style>
+/* ═══════════════════ THEME TOKENS ═══════════════════ */
+:root {
+  --kapm-teal:       #4DB5BC;
+  --kapm-teal-dim:   #2d8a91;
+  --kapm-orange:     #FF876F;
+  --kapm-orange-dim: #e06550;
+  --nav-height: 68px;
+  --bg-page:         #F0F2F4;
+  --bg-nav:          #002C34;
+  --bg-hero-start:   #002C34;
+  --bg-hero-mid:     #003f4d;
+  --bg-hero-end:     #005c6e;
+  --bg-surface:      #FFFFFF;
+  --bg-card:         #FFFFFF;
+  --bg-input:        #fafafa;
+  --bg-dark-block:   #002C34;
+  --text-primary:    #002C34;
+  --text-body:       #333333;
+  --text-muted:      #777777;
+  --text-faint:      #aaaaaa;
+  --border:          #e4e4e4;
+  --border-input:    #e8e8e8;
+  --hover-row:       #f5f5f5;
+  --shadow-sm:       0 2px 12px rgba(0,0,0,.07);
+  --shadow-lg:       0 8px 28px rgba(0,0,0,.12);
+  --divider:         #e8e8e8;
+  --toggle-border:   rgba(255,255,255,.25);
+  --toggle-bg:       rgba(255,255,255,.1);
+  --dropdown-bg:     #FFFFFF;
+  --dropdown-border: #e4e4e4;
+  --event-month-color: rgba(255,255,255,.45);
+}
+[data-theme="dark"] {
+  --bg-page:         #090f12;
+  --bg-nav:          #040d10;
+  --bg-hero-start:   #040d10;
+  --bg-hero-mid:     #002028;
+  --bg-hero-end:     #003040;
+  --bg-surface:      #0d1f26;
+  --bg-card:         #112830;
+  --bg-input:        #0d1f26;
+  --bg-dark-block:   #040d10;
+  --text-primary:    #d8eff2;
+  --text-body:       #9ac8ce;
+  --text-muted:      #5e9ca4;
+  --text-faint:      #3d717a;
+  --border:          #1a3d47;
+  --border-input:    #1a3d47;
+  --hover-row:       #152f38;
+  --shadow-sm:       0 2px 16px rgba(0,0,0,.4);
+  --shadow-lg:       0 8px 32px rgba(0,0,0,.6);
+  --divider:         #1a3d47;
+  --toggle-border:   rgba(77,181,188,.4);
+  --toggle-bg:       rgba(77,181,188,.1);
+  --dropdown-bg:     #0d1f26;
+  --dropdown-border: #1a3d47;
+  --event-month-color: rgba(255,255,255,.35);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg-page);
+  color: var(--text-body);
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: background .35s, color .35s;
+}
+
+/* ═══════════════════ NAVBAR ═══════════════════ */
+nav {
+  position: sticky; top: 0; z-index: 200;
+  height: var(--nav-height);
+  background: var(--bg-nav);
+  display: flex; align-items: center;
+  padding: 0 32px; gap: 4px;
+  box-shadow: 0 2px 24px rgba(0,0,0,.45);
+  transition: background .35s;
+}
+
+.nav-logo {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800; font-size: 1.25rem;
+  color: #fff; letter-spacing: .04em;
+  display: flex; align-items: center; gap: 10px;
+  flex-shrink: 0; margin-right: 12px;
+}
+.nav-logo span { color: var(--kapm-teal); }
+.nav-pill {
+  background: var(--kapm-teal); color: #002C34;
+  font-size: .65rem; font-weight: 700;
+  padding: 2px 9px; border-radius: 20px;
+  letter-spacing: .07em; text-transform: uppercase;
+}
+
+/* ── Nav items wrapper ── */
+.nav-items {
+  display: flex; align-items: stretch;
+  list-style: none; height: 100%; flex: 1;
+}
+
+/* ── Individual nav item (with potential dropdown) ── */
+.nav-item {
+  position: relative; display: flex; align-items: stretch;
+}
+.nav-link {
+  display: flex; align-items: center; gap: 5px;
+  padding: 0 14px;
+  color: rgba(255,255,255,.48);
+  text-decoration: none; font-size: .86rem; font-weight: 400;
+  white-space: nowrap;
+  transition: color .2s, background .2s;
+  cursor: pointer; border: none; background: none;
+  font-family: 'DM Sans', sans-serif;
+  border-bottom: 2px solid transparent;
+  transition: color .2s, border-color .2s;
+}
+.nav-link:hover,
+.nav-link.active { color: var(--kapm-teal); }
+.nav-link.active { border-bottom-color: var(--kapm-teal); font-weight: 500; }
+.nav-link .caret {
+  font-size: .55rem; opacity: .5;
+  transition: transform .2s;
+  display: inline-block;
+}
+.nav-item:hover .caret { transform: rotate(180deg); opacity: 1; }
+
+/* ── RIGHT SIDE CONTROLS ── */
+.nav-right {
+  display: flex; align-items: center; gap: 10px;
+  margin-left: auto; flex-shrink: 0;
+}
+
+.toggle-wrap { display: flex; align-items: center; gap: 7px; }
+.toggle-lbl {
+  font-size: .7rem; color: rgba(255,255,255,.38);
+  font-weight: 500; letter-spacing: .04em;
+  min-width: 28px; text-align: right;
+}
+.theme-btn {
+  width: 46px; height: 24px; border-radius: 12px;
+  background: var(--toggle-bg);
+  border: 1.5px solid var(--toggle-border);
+  cursor: pointer; position: relative;
+  flex-shrink: 0; padding: 0; outline: none;
+  transition: background .3s, border-color .3s;
+}
+.theme-btn-thumb {
+  position: absolute; top: 2px; left: 2px;
+  width: 18px; height: 18px; border-radius: 50%;
+  background: var(--kapm-teal);
+  display: flex; align-items: center; justify-content: center;
+  font-size: .6rem; line-height: 1;
+  transition: transform .32s cubic-bezier(.4,0,.2,1), background .3s;
+  box-shadow: 0 1px 4px rgba(0,0,0,.25);
+}
+[data-theme="dark"] .theme-btn-thumb { transform: translateX(22px); }
+
+.nav-avatar {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--kapm-teal), var(--kapm-orange));
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; color: #002C34; font-size: .8rem;
+  cursor: pointer; flex-shrink: 0;
+}
+.nav-notif {
+  position: relative; width: 34px; height: 34px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 8px; cursor: pointer;
+  color: rgba(255,255,255,.4); font-size: 1.1rem;
+  transition: background .2s, color .2s;
+}
+.nav-notif:hover { background: rgba(255,255,255,.06); color: rgba(255,255,255,.85); }
+.nav-notif-dot {
+  position: absolute; top: 5px; right: 5px;
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--kapm-orange);
+  border: 2px solid var(--bg-nav);
+}
+
+/* ═══════════════════ MEGA DROPDOWN ═══════════════════ */
+.dropdown {
+  position: absolute; top: calc(100% + 1px); left: 50%;
+  transform: translateX(-50%) translateY(8px);
+  background: var(--dropdown-bg);
+  border: 1px solid var(--dropdown-border);
+  border-radius: 16px;
+  box-shadow: 0 16px 48px rgba(0,0,0,.18);
+  opacity: 0; pointer-events: none;
+  transition: opacity .2s, transform .2s;
+  z-index: 300;
+  min-width: 260px;
+}
+.nav-item:hover .dropdown,
+.nav-item:focus-within .dropdown {
+  opacity: 1; pointer-events: all;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Training mega dropdown */
+.mega-dropdown {
+  width: 720px;
+  left: 0; transform: translateX(0) translateY(8px);
+  padding: 20px;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.nav-item:hover .mega-dropdown,
+.nav-item:focus-within .mega-dropdown {
+  transform: translateX(0) translateY(0);
+}
+.mega-col-header {
+  font-family: 'Syne', sans-serif;
+  font-size: .65rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .12em;
+  color: var(--text-faint);
+  padding: 0 4px 8px;
+  border-bottom: 1px solid var(--divider);
+  margin-bottom: 4px;
+  grid-column: 1 / -1;
+}
+.mega-col { display: flex; flex-direction: column; gap: 2px; }
+.mega-col-title {
+  font-family: 'Syne', sans-serif;
+  font-size: .63rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .1em;
+  color: var(--text-faint); padding: 4px 12px 8px;
+}
+
+/* Module rows in dropdown */
+.dd-module {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px; border-radius: 10px;
+  cursor: pointer; text-decoration: none;
+  transition: background .15s;
+}
+.dd-module:hover { background: var(--hover-row); }
+.dd-mod-icon {
+  width: 34px; height: 34px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: .95rem; flex-shrink: 0;
+}
+.mi-1 { background: rgba(77,181,188,.15); }
+.mi-2 { background: rgba(255,135,111,.15); }
+.mi-3 { background: rgba(77,181,188,.08); }
+.mi-4 { background: rgba(77,181,188,.10); }
+.mi-5 { background: rgba(255,135,111,.10); }
+.mi-q { background: rgba(77,181,188,.12); }
+
+.dd-mod-info { flex: 1; min-width: 0; }
+.dd-mod-name {
+  font-size: .84rem; font-weight: 500;
+  color: var(--text-primary);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  transition: color .35s;
+}
+.dd-mod-sub { font-size: .7rem; color: var(--text-faint); margin-top: 1px; }
+.dd-mod-bar {
+  height: 3px; background: var(--border); border-radius: 2px;
+  overflow: hidden; margin-top: 4px;
+  transition: background .35s;
+}
+.dd-mod-fill {
+  height: 100%; border-radius: 2px;
+  background: linear-gradient(90deg, var(--kapm-teal), var(--kapm-orange));
+}
+.dd-badge {
+  font-size: .6rem; font-weight: 700;
+  padding: 2px 7px; border-radius: 20px;
+  text-transform: uppercase; letter-spacing: .05em;
+  flex-shrink: 0;
+}
+.badge-done { background: rgba(0,170,0,.14); color: #2a9a2a; }
+.badge-new  { background: rgba(77,181,188,.18); color: var(--kapm-teal-dim); }
+.badge-live { background: rgba(255,135,111,.18); color: var(--kapm-orange-dim); }
+[data-theme="dark"] .badge-done { color: #52d252; }
+
+/* Quick links column */
+.dd-qlink {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 12px; border-radius: 10px;
+  cursor: pointer; text-decoration: none;
+  transition: background .15s;
+}
+.dd-qlink:hover { background: var(--hover-row); }
+.dd-qlink-icon {
+  width: 30px; height: 30px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: .85rem; flex-shrink: 0;
+}
+.dd-qlink-label {
+  font-size: .83rem; font-weight: 500;
+  color: var(--text-primary); transition: color .35s;
+}
+.dd-qlink-sub { font-size: .7rem; color: var(--text-faint); }
+
+/* Divider line between cols */
+.mega-divider {
+  grid-column: 1 / -1; height: 1px;
+  background: var(--divider); margin: 4px 0;
+}
+
+/* small simple dropdowns */
+.simple-dropdown {
+  width: 200px; padding: 8px;
+}
+.simple-dropdown a {
+  display: flex; align-items: center; gap: 8px;
+  padding: 9px 12px; border-radius: 8px;
+  font-size: .84rem; color: var(--text-primary);
+  text-decoration: none; transition: background .15s;
+}
+.simple-dropdown a:hover { background: var(--hover-row); }
+
+/* ═══════════════════ QUICK ACCESS BAR ═══════════════════ */
+.qa-bar {
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0 32px;
+  display: flex; align-items: center; gap: 4px;
+  overflow-x: auto;
+  transition: background .35s, border-color .35s;
+}
+.qa-bar::-webkit-scrollbar { display: none; }
+
+.qa-chip {
+  display: flex; align-items: center; gap: 6px;
+  padding: 10px 14px; border-radius: 0;
+  font-size: .8rem; font-weight: 500;
+  color: var(--text-muted);
+  white-space: nowrap; cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: color .2s, border-color .2s;
+  background: none; border-top: none; border-left: none; border-right: none;
+  font-family: 'DM Sans', sans-serif;
+}
+.qa-chip:hover { color: var(--text-primary); border-bottom-color: var(--border); }
+.qa-chip.qa-active { color: var(--kapm-teal); border-bottom-color: var(--kapm-teal); font-weight: 600; }
+.qa-chip-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ═══════════════════ HERO ═══════════════════ */
+.hero {
+  background: linear-gradient(135deg,
+    var(--bg-hero-start) 0%,
+    var(--bg-hero-mid) 55%,
+    var(--bg-hero-end) 100%);
+  padding: 52px 40px 44px;
+  position: relative; overflow: hidden;
+  transition: background .35s;
+}
+.hero::before {
+  content: '';
+  position: absolute; top: -80px; right: -80px;
+  width: 380px; height: 380px; border-radius: 50%;
+  border: 60px solid rgba(77,181,188,.09);
+}
+.hero::after {
+  content: '';
+  position: absolute; bottom: -60px; left: 35%;
+  width: 220px; height: 220px; border-radius: 50%;
+  border: 36px solid rgba(255,135,111,.06);
+}
+.hero-label {
+  font-size: .7rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .14em;
+  color: var(--kapm-teal); margin-bottom: 12px;
+  display: flex; align-items: center; gap: 8px;
+}
+.hero-label::before {
+  content: ''; display: block;
+  width: 24px; height: 2px; background: var(--kapm-teal);
+}
+.hero h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(1.9rem,3.8vw,2.75rem);
+  font-weight: 800; color: #fff;
+  line-height: 1.15; max-width: 600px; margin-bottom: 12px;
+}
+.hero h1 em { font-style: normal; color: var(--kapm-orange); }
+.hero p {
+  color: rgba(255,255,255,.5);
+  font-size: .94rem; max-width: 480px;
+  line-height: 1.65; margin-bottom: 28px;
+}
+.hero-stats { display: flex; gap: 28px; flex-wrap: wrap; }
+.stat { display: flex; flex-direction: column; gap: 2px; }
+.stat-num { font-family: 'Syne', sans-serif; font-size: 1.55rem; font-weight: 800; color: #fff; }
+.stat-lbl { font-size: .72rem; color: rgba(255,255,255,.35); letter-spacing: .04em; }
+
+/* ═══════════════════ CONTENT ═══════════════════ */
+.page-content { padding: 36px 40px 60px; max-width: 1100px; }
+
+.section-header {
+  display: flex; align-items: flex-start;
+  justify-content: space-between; margin-bottom: 28px; gap: 16px;
+}
+.section-eyebrow {
+  font-size: .7rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .12em;
+  color: var(--kapm-teal-dim); margin-bottom: 5px;
+}
+.section-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.65rem; font-weight: 800;
+  color: var(--text-primary); line-height: 1.2;
+  transition: color .35s;
+}
+
+.btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 10px 20px; border-radius: 8px;
+  font-family: 'DM Sans', sans-serif; font-size: .86rem; font-weight: 500;
+  cursor: pointer; text-decoration: none; border: none;
+  transition: transform .15s, box-shadow .15s;
+}
+.btn:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(0,0,0,.18); }
+.btn:active { transform: none; }
+.btn-primary  { background: var(--kapm-teal);   color: #002C34; font-weight: 700; }
+.btn-orange   { background: var(--kapm-orange);  color: #fff;    font-weight: 700; }
+.btn-outline {
+  background: transparent;
+  border: 1.5px solid var(--border);
+  color: var(--text-primary);
+  transition: border-color .35s, color .35s;
+}
+
+/* ── Progress card ── */
+.progress-card {
+  background: var(--bg-dark-block);
+  border-radius: 16px; padding: 22px 26px;
+  display: flex; align-items: center; gap: 24px;
+  margin-bottom: 32px; position: relative; overflow: hidden;
+  transition: background .35s;
+}
+.progress-card::after {
+  content: ''; position: absolute; right: -30px; top: -30px;
+  width: 150px; height: 150px; border-radius: 50%;
+  border: 28px solid rgba(77,181,188,.09);
+}
+.progress-icon {
+  width: 50px; height: 50px; border-radius: 14px;
+  background: rgba(77,181,188,.2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem; flex-shrink: 0;
+}
+.progress-info { flex: 1; }
+.progress-info h3 {
+  font-family: 'Syne', sans-serif; font-weight: 700;
+  font-size: 1rem; color: #fff; margin-bottom: 5px;
+}
+.progress-info p { font-size: .78rem; color: rgba(255,255,255,.42); margin-bottom: 10px; }
+.progress-bar { height: 5px; background: rgba(255,255,255,.12); border-radius: 3px; overflow: hidden; }
+.progress-fill {
+  height: 100%; width: 65%;
+  background: linear-gradient(90deg, var(--kapm-teal), var(--kapm-orange));
+  border-radius: 3px; animation: progressIn .8s ease forwards;
+}
+@keyframes progressIn { from { width: 0; } to { width: 65%; } }
+.progress-pct {
+  font-family: 'Syne', sans-serif; font-size: 1.9rem; font-weight: 800;
+  color: var(--kapm-teal); flex-shrink: 0;
+}
+
+/* ── Cert banner ── */
+.cert-banner {
+  background: linear-gradient(135deg, var(--kapm-orange) 0%, #ff6b4a 100%);
+  border-radius: 16px; padding: 24px 28px;
+  display: flex; align-items: center; gap: 20px;
+  margin-bottom: 32px; position: relative; overflow: hidden;
+}
+.cert-banner::before {
+  content: '🏅'; font-size: 5rem; opacity: .10;
+  position: absolute; right: 20px; top: 50%;
+  transform: translateY(-50%);
+}
+.cert-info h3 { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.1rem; color: #fff; margin-bottom: 5px; }
+.cert-info p { font-size: .8rem; color: rgba(255,255,255,.72); }
+.cert-icon { font-size: 2.2rem; flex-shrink: 0; filter: drop-shadow(0 2px 8px rgba(0,0,0,.2)); }
+
+/* ── Course grid ── */
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+  gap: 18px; margin-bottom: 36px;
+}
+.course-card {
+  background: var(--bg-card);
+  border-radius: 14px; overflow: hidden;
+  box-shadow: var(--shadow-sm); border: 1px solid var(--border);
+  transition: transform .2s, box-shadow .2s, background .35s, border-color .35s;
+  cursor: pointer; display: flex; flex-direction: column;
+}
+.course-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+.course-thumb {
+  height: 100px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2.2rem;
+}
+.thumb-1 { background: linear-gradient(135deg,#002C34,#004a5a); }
+.thumb-2 { background: linear-gradient(135deg,#1a0a00,#4a2000); }
+.thumb-3 { background: linear-gradient(135deg,#001a0d,#00401a); }
+.thumb-4 { background: linear-gradient(135deg,#0a001a,#1a0040); }
+.course-card-body { padding: 16px; flex: 1; display: flex; flex-direction: column; }
+.course-tag {
+  font-size: .65rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: .08em; color: var(--kapm-teal-dim); margin-bottom: 6px;
+}
+.course-card-title {
+  font-family: 'Syne', sans-serif; font-weight: 700; font-size: .92rem;
+  color: var(--text-primary); line-height: 1.35;
+  margin-bottom: 8px; flex: 1; transition: color .35s;
+}
+.course-desc {
+  font-size: .78rem; color: var(--text-muted); line-height: 1.55;
+  margin-bottom: 12px;
+}
+.course-footer {
+  display: flex; align-items: center;
+  justify-content: space-between; gap: 8px;
+}
+.course-meta-row { display: flex; gap: 10px; }
+.course-meta-item { font-size: .72rem; color: var(--text-faint); }
+
+/* inline badge */
+.ibadge {
+  font-size: .62rem; font-weight: 700;
+  padding: 2px 8px; border-radius: 20px;
+  text-transform: uppercase; letter-spacing: .05em;
+}
+
+/* ── Events ── */
+.events-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 36px; }
+.event-item {
+  background: var(--bg-card);
+  border-radius: 14px; padding: 18px 22px;
+  display: flex; align-items: center; gap: 18px;
+  border: 1px solid var(--border); box-shadow: var(--shadow-sm);
+  transition: transform .2s, background .35s, border-color .35s;
+  cursor: pointer;
+}
+.event-item:hover { transform: translateX(4px); }
+.event-date-block {
+  width: 50px; height: 50px; border-radius: 12px;
+  background: var(--bg-dark-block);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  flex-shrink: 0; transition: background .35s;
+}
+.event-day  { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.15rem; color: var(--kapm-teal); line-height: 1; }
+.event-month{ font-size: .58rem; text-transform: uppercase; letter-spacing: .08em; color: var(--event-month-color); }
+.event-info { flex: 1; }
+.event-title{ font-family: 'Syne', sans-serif; font-weight: 700; font-size: .93rem; color: var(--text-primary); margin-bottom: 4px; transition: color .35s; }
+.event-detail{ font-size: .76rem; color: var(--text-muted); display: flex; gap: 12px; flex-wrap: wrap; }
+
+/* ── Resources ── */
+.resource-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 12px; margin-bottom: 36px; }
+.resource-card {
+  background: var(--bg-card);
+  border-radius: 12px; padding: 16px;
+  display: flex; flex-direction: column; gap: 8px;
+  box-shadow: var(--shadow-sm); border: 1px solid var(--border);
+  transition: transform .15s, box-shadow .15s, background .35s, border-color .35s;
+  cursor: pointer;
+}
+.resource-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+.resource-icon { width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.15rem; }
+.ri-pdf { background: rgba(255,135,111,.15); }
+.ri-ppt { background: rgba(77,181,188,.15); }
+.ri-vid { background: rgba(77,181,188,.08); }
+.ri-doc { background: rgba(77,181,188,.10); }
+.resource-name { font-size: .82rem; font-weight: 600; color: var(--text-primary); line-height: 1.3; transition: color .35s; }
+.resource-size { font-size: .7rem; color: var(--text-faint); }
+
+/* ── Feedback ── */
+.feedback-card {
+  background: var(--bg-card);
+  border-radius: 16px; padding: 26px;
+  box-shadow: var(--shadow-sm); border: 1px solid var(--border);
+  margin-bottom: 36px; transition: background .35s, border-color .35s;
+}
+.feedback-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.05rem; color: var(--text-primary); margin-bottom: 16px; transition: color .35s; }
+.stars { display: flex; gap: 7px; margin-bottom: 14px; }
+.star { font-size: 1.5rem; cursor: pointer; transition: transform .15s; filter: grayscale(1) opacity(.3); }
+.feedback-textarea {
+  width: 100%; padding: 12px 14px;
+  border: 1.5px solid var(--border-input);
+  border-radius: 10px;
+  font-family: 'DM Sans', sans-serif; font-size: .86rem;
+  color: var(--text-body); background: var(--bg-input);
+  resize: none; outline: none;
+  transition: border-color .2s, background .35s, color .35s;
+  margin-bottom: 12px;
+}
+.feedback-textarea:focus { border-color: var(--kapm-teal); }
+.feedback-textarea::placeholder { color: var(--text-faint); }
+
+/* ── Divider ── */
+.divider { height: 1px; background: var(--divider); margin: 32px 0; transition: background .35s; }
+
+/* ── Animations ── */
+@keyframes fadeUp { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
+.fade-up { animation: fadeUp .45s ease forwards; opacity: 0; }
+.fade-up:nth-child(1) { animation-delay: .04s; }
+.fade-up:nth-child(2) { animation-delay: .1s; }
+.fade-up:nth-child(3) { animation-delay: .16s; }
+.fade-up:nth-child(4) { animation-delay: .22s; }
+
+/* ── Responsive ── */
+@media (max-width: 860px) {
+  .page-content { padding: 24px 20px 48px; }
+  .hero { padding: 36px 20px 32px; }
+  nav { padding: 0 16px; gap: 2px; }
+  .nav-items { display: none; }
+  .mega-dropdown { width: calc(100vw - 32px); grid-template-columns: 1fr; }
+  .qa-bar { padding: 0 16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════ NAVBAR ═══════════════════ -->
+<nav>
+  <div class="nav-logo"><span>KAPM</span><div class="nav-pill">Portal</div></div>
+
+  <ul class="nav-items">
+
+    <!-- Dashboard -->
+    <li class="nav-item">
+      <a href="#" class="nav-link">Dashboard</a>
+    </li>
+
+    <!-- Training — mega dropdown -->
+    <li class="nav-item">
+      <button class="nav-link active" aria-haspopup="true">
+        Training <span class="caret">▼</span>
+      </button>
+      <div class="dropdown mega-dropdown">
+        <div class="mega-col-header">Training Centre</div>
+
+        <!-- LEFT: My Learning Path -->
+        <div class="mega-col">
+          <div class="mega-col-title">My Learning Path</div>
+
+          <a href="#" class="dd-module">
+            <div class="dd-mod-icon mi-1">📚</div>
+            <div class="dd-mod-info">
+              <div class="dd-mod-name">Introduction to Project Management</div>
+              <div class="dd-mod-sub">6 lessons · 2h 30m</div>
+              <div class="dd-mod-bar"><div class="dd-mod-fill" style="width:65%"></div></div>
+            </div>
+            <span class="dd-badge badge-done">65%</span>
+          </a>
+
+          <a href="#" class="dd-module">
+            <div class="dd-mod-icon mi-2">🏗️</div>
+            <div class="dd-mod-info">
+              <div class="dd-mod-name">Construction Law &amp; Contracts</div>
+              <div class="dd-mod-sub">8 lessons · 4h 00m</div>
+              <div class="dd-mod-bar"><div class="dd-mod-fill" style="width:30%"></div></div>
+            </div>
+            <span class="dd-badge badge-new">30%</span>
+          </a>
+
+          <a href="#" class="dd-module">
+            <div class="dd-mod-icon mi-3">📊</div>
+            <div class="dd-mod-info">
+              <div class="dd-mod-name">Cost Estimation &amp; Tendering</div>
+              <div class="dd-mod-sub">5 lessons · 3h 15m</div>
+              <div class="dd-mod-bar"><div class="dd-mod-fill" style="width:0%"></div></div>
+            </div>
+            <span class="dd-badge badge-new">New</span>
+          </a>
+
+          <a href="#" class="dd-module">
+            <div class="dd-mod-icon mi-4">🌿</div>
+            <div class="dd-mod-info">
+              <div class="dd-mod-name">Sustainable Building Practices</div>
+              <div class="dd-mod-sub">4 lessons · 2h 00m</div>
+              <div class="dd-mod-bar"><div class="dd-mod-fill" style="width:100%"></div></div>
+            </div>
+            <span class="dd-badge badge-done">Done</span>
+          </a>
+
+          <a href="#" class="dd-module">
+            <div class="dd-mod-icon mi-5">📐</div>
+            <div class="dd-mod-info">
+              <div class="dd-mod-name">BIM Fundamentals</div>
+              <div class="dd-mod-sub">7 lessons · 5h 00m</div>
+              <div class="dd-mod-bar"><div class="dd-mod-fill" style="width:0%"></div></div>
+            </div>
+            <span class="dd-badge badge-live">Live</span>
+          </a>
+        </div>
+
+        <!-- RIGHT: Quick Links -->
+        <div class="mega-col">
+          <div class="mega-col-title">Quick Access</div>
+
+          <a href="#" class="dd-qlink">
+            <div class="dd-qlink-icon mi-q">🗓️</div>
+            <div>
+              <div class="dd-qlink-label">Event Calendar</div>
+              <div class="dd-qlink-sub">6 upcoming events</div>
+            </div>
+          </a>
+
+          <a href="#" class="dd-qlink">
+            <div class="dd-qlink-icon mi-2">🎓</div>
+            <div>
+              <div class="dd-qlink-label">My Certificates</div>
+              <div class="dd-qlink-sub">3 earned</div>
+            </div>
+          </a>
+
+          <a href="#" class="dd-qlink">
+            <div class="dd-qlink-icon mi-1">📂</div>
+            <div>
+              <div class="dd-qlink-label">Resource Centre</div>
+              <div class="dd-qlink-sub">Templates &amp; Reports</div>
+            </div>
+          </a>
+
+          <a href="#" class="dd-qlink">
+            <div class="dd-qlink-icon mi-3">📈</div>
+            <div>
+              <div class="dd-qlink-label">My Progress</div>
+              <div class="dd-qlink-sub">2 active courses</div>
+            </div>
+          </a>
+
+          <a href="#" class="dd-qlink">
+            <div class="dd-qlink-icon mi-5">🏅</div>
+            <div>
+              <div class="dd-qlink-label">CPD Points</div>
+              <div class="dd-qlink-sub">48 pts this year</div>
+            </div>
+          </a>
+
+          <a href="#" class="dd-qlink">
+            <div class="dd-qlink-icon mi-4">📝</div>
+            <div>
+              <div class="dd-qlink-label">Browse All Courses</div>
+              <div class="dd-qlink-sub">24 available</div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </li>
+
+    <!-- Events dropdown -->
+    <li class="nav-item">
+      <a href="#" class="nav-link">Events <span class="caret">▼</span></a>
+      <div class="dropdown simple-dropdown">
+        <a href="#">📅 Upcoming Events</a>
+        <a href="#">🎤 Webinars</a>
+        <a href="#">🏛 Workshops</a>
+        <a href="#">📋 Register</a>
+      </div>
+    </li>
+
+    <!-- Resources dropdown -->
+    <li class="nav-item">
+      <a href="#" class="nav-link">Resources <span class="caret">▼</span></a>
+      <div class="dropdown simple-dropdown">
+        <a href="#">📄 Documents</a>
+        <a href="#">📊 Templates</a>
+        <a href="#">🎬 Video Library</a>
+        <a href="#">📰 Publications</a>
+      </div>
+    </li>
+
+    <!-- Community -->
+    <li class="nav-item">
+      <a href="#" class="nav-link">Community</a>
+    </li>
+
+  </ul>
+
+  <!-- RIGHT CONTROLS -->
+  <div class="nav-right">
+    <div class="nav-notif">🔔<div class="nav-notif-dot"></div></div>
+    <div class="toggle-wrap">
+      <span class="toggle-lbl" id="toggleLabel">Light</span>
+      <button class="theme-btn" id="themeBtn" aria-label="Toggle dark/light mode">
+        <div class="theme-btn-thumb" id="toggleThumb">☀️</div>
+      </button>
+    </div>
+    <div class="nav-avatar">JM</div>
+  </div>
+</nav>
+
+<!-- ═══════════════════ QUICK ACCESS BAR ═══════════════════ -->
+<div class="qa-bar">
+  <button class="qa-chip">🏠 Dashboard</button>
+  <button class="qa-chip qa-active">📚 My Courses</button>
+  <button class="qa-chip">
+    <span class="qa-chip-dot" style="background:var(--kapm-orange)"></span>In Progress
+  </button>
+  <button class="qa-chip">
+    <span class="qa-chip-dot" style="background:#2a9a2a"></span>Completed
+  </button>
+  <button class="qa-chip">🎓 Certificates</button>
+  <button class="qa-chip">🗓 Events</button>
+  <button class="qa-chip">📂 Resources</button>
+  <button class="qa-chip">📈 My Progress</button>
+  <button class="qa-chip">🏅 CPD Points</button>
+</div>
+
+<!-- ═══════════════════ HERO ═══════════════════ -->
+<section class="hero">
+  <div class="hero-label">Training &amp; Development Centre</div>
+  <h1>Elevate Your <em>Professional</em><br/>Skills Today</h1>
+  <p>Access curated training programmes, live workshops, and certification pathways designed for Kenya's built environment professionals.</p>
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-num">24</span><span class="stat-lbl">Active Courses</span></div>
+    <div class="stat"><span class="stat-num">6</span><span class="stat-lbl">Upcoming Events</span></div>
+    <div class="stat"><span class="stat-num">12</span><span class="stat-lbl">Certificates Earned</span></div>
+    <div class="stat"><span class="stat-num">98%</span><span class="stat-lbl">Completion Rate</span></div>
+  </div>
+</section>
+
+<!-- ═══════════════════ PAGE CONTENT ═══════════════════ -->
+<div class="page-content">
+
+  <!-- Continue Banner -->
+  <div class="progress-card fade-up">
+    <div class="progress-icon">📈</div>
+    <div class="progress-info">
+      <h3>Continue: Introduction to Project Management</h3>
+      <p>Lesson 4 of 6 — Risk Management Frameworks</p>
+      <div class="progress-bar"><div class="progress-fill"></div></div>
+    </div>
+    <div class="progress-pct">65%</div>
+    <a href="#" class="btn btn-primary" style="flex-shrink:0;">Resume →</a>
+  </div>
+
+  <!-- Cert Banner -->
+  <div class="cert-banner fade-up">
+    <div class="cert-icon">🏅</div>
+    <div class="cert-info">
+      <h3>You're 1 module away from your certificate!</h3>
+      <p>Complete "Introduction to Project Management" to receive your CPD-accredited certificate.</p>
+    </div>
+    <a href="#" class="btn" style="background:#fff;color:var(--kapm-orange);font-weight:700;flex-shrink:0;">View Certificates</a>
+  </div>
+
+  <!-- Courses -->
+  <div class="section-header fade-up">
+    <div>
+      <div class="section-eyebrow">Recommended For You</div>
+      <h2 class="section-title">Continue Learning</h2>
+    </div>
+    <a href="#" class="btn btn-outline">Browse All →</a>
+  </div>
+  <div class="course-grid">
+    <div class="course-card fade-up">
+      <div class="course-thumb thumb-1">🏗️</div>
+      <div class="course-card-body">
+        <div class="course-tag">Construction Law</div>
+        <div class="course-card-title">Procurement &amp; Tendering Law in Kenya</div>
+        <p class="course-desc">Understand the Public Procurement Act, contract clauses, and dispute resolution mechanisms.</p>
+        <div class="course-footer">
+          <div class="course-meta-row"><span class="course-meta-item">⏱ 4h</span><span class="course-meta-item">📋 8 lessons</span></div>
+          <span class="ibadge badge-new">New</span>
+        </div>
+      </div>
+    </div>
+    <div class="course-card fade-up">
+      <div class="course-thumb thumb-2">💰</div>
+      <div class="course-card-body">
+        <div class="course-tag">Quantity Surveying</div>
+        <div class="course-card-title">Advanced Cost Estimation Methods</div>
+        <p class="course-desc">Master elemental cost planning, bills of quantities, and life-cycle costing techniques.</p>
+        <div class="course-footer">
+          <div class="course-meta-row"><span class="course-meta-item">⏱ 3h 15m</span><span class="course-meta-item">📋 5 lessons</span></div>
+          <span class="ibadge badge-live">Live</span>
+        </div>
+      </div>
+    </div>
+    <div class="course-card fade-up">
+      <div class="course-thumb thumb-3">🌿</div>
+      <div class="course-card-body">
+        <div class="course-tag">Sustainability</div>
+        <div class="course-card-title">Green Building &amp; LEED Certification</div>
+        <p class="course-desc">Explore sustainable design strategies, energy efficiency, and LEED accreditation pathways.</p>
+        <div class="course-footer">
+          <div class="course-meta-row"><span class="course-meta-item">⏱ 6h</span><span class="course-meta-item">📋 10 lessons</span></div>
+          <span class="ibadge badge-new">New</span>
+        </div>
+      </div>
+    </div>
+    <div class="course-card fade-up">
+      <div class="course-thumb thumb-4">🖥️</div>
+      <div class="course-card-body">
+        <div class="course-tag">Technology</div>
+        <div class="course-card-title">BIM Fundamentals with Revit</div>
+        <p class="course-desc">Build your BIM competency from scratch using Autodesk Revit for architectural projects.</p>
+        <div class="course-footer">
+          <div class="course-meta-row"><span class="course-meta-item">⏱ 5h</span><span class="course-meta-item">📋 7 lessons</span></div>
+          <span class="ibadge badge-live">Live Now</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Events -->
+  <div class="section-header fade-up">
+    <div>
+      <div class="section-eyebrow">Scheduled Events</div>
+      <h2 class="section-title">Upcoming Training Events</h2>
+    </div>
+    <a href="#" class="btn btn-outline">Full Calendar →</a>
+  </div>
+  <div class="events-list">
+    <div class="event-item fade-up">
+      <div class="event-date-block"><div class="event-day">02</div><div class="event-month">Apr</div></div>
+      <div class="event-info">
+        <div class="event-title">Annual KAPM Professional Development Workshop</div>
+        <div class="event-detail"><span>📍 Nairobi, KICC</span><span>⏱ 09:00 – 17:00</span><span>👥 120 attendees</span></div>
+      </div>
+      <a href="#" class="btn btn-primary" style="padding:8px 14px;font-size:.78rem;flex-shrink:0;">Register</a>
+    </div>
+    <div class="event-item fade-up">
+      <div class="event-date-block"><div class="event-day">10</div><div class="event-month">Apr</div></div>
+      <div class="event-info">
+        <div class="event-title">Webinar: NCA Regulations Update 2026</div>
+        <div class="event-detail"><span>🖥 Online · Zoom</span><span>⏱ 14:00 – 16:00</span><span>👥 85 registered</span></div>
+      </div>
+      <a href="#" class="btn btn-primary" style="padding:8px 14px;font-size:.78rem;flex-shrink:0;">Join</a>
+    </div>
+    <div class="event-item fade-up">
+      <div class="event-date-block"><div class="event-day">18</div><div class="event-month">Apr</div></div>
+      <div class="event-info">
+        <div class="event-title">Masterclass: Contract Administration in Practice</div>
+        <div class="event-detail"><span>📍 Mombasa, Pride Inn</span><span>⏱ 08:30 – 16:30</span><span>👥 40 seats left</span></div>
+      </div>
+      <a href="#" class="btn btn-orange" style="padding:8px 14px;font-size:.78rem;flex-shrink:0;">Book Seat</a>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Resources -->
+  <div class="section-header fade-up">
+    <div>
+      <div class="section-eyebrow">Resource Centre</div>
+      <h2 class="section-title">Training Materials</h2>
+    </div>
+  </div>
+  <div class="resource-grid">
+    <div class="resource-card fade-up">
+      <div class="resource-icon ri-pdf">📄</div>
+      <div class="resource-name">Contract Administration Guide 2025</div>
+      <div class="resource-size">PDF · 3.2 MB</div>
+    </div>
+    <div class="resource-card fade-up">
+      <div class="resource-icon ri-ppt">📊</div>
+      <div class="resource-name">BIM Introduction Slides</div>
+      <div class="resource-size">PPT · 8.1 MB</div>
+    </div>
+    <div class="resource-card fade-up">
+      <div class="resource-icon ri-vid">🎬</div>
+      <div class="resource-name">Cost Estimation Workshop Recording</div>
+      <div class="resource-size">Video · 1.2 GB</div>
+    </div>
+    <div class="resource-card fade-up">
+      <div class="resource-icon ri-doc">📝</div>
+      <div class="resource-name">Bill of Quantities Template</div>
+      <div class="resource-size">XLSX · 540 KB</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Feedback -->
+  <div class="feedback-card fade-up">
+    <div class="feedback-title">📝 Rate This Module</div>
+    <div class="stars" id="stars">
+      <span class="star" data-v="1">★</span>
+      <span class="star" data-v="2">★</span>
+      <span class="star" data-v="3">★</span>
+      <span class="star" data-v="4">★</span>
+      <span class="star" data-v="5">★</span>
+    </div>
+    <textarea class="feedback-textarea" rows="3" placeholder="Share your thoughts on this training module…"></textarea>
+    <a href="#" class="btn btn-primary">Submit Feedback →</a>
+  </div>
+
+</div><!-- /page-content -->
+
+<script>
+/* ── THEME TOGGLE ── */
+const html  = document.documentElement;
+const btn   = document.getElementById('themeBtn');
+const thumb = document.getElementById('toggleThumb');
+const lbl   = document.getElementById('toggleLabel');
+
+function applyTheme(dark) {
+  html.setAttribute('data-theme', dark ? 'dark' : 'light');
+  thumb.textContent = dark ? '🌙' : '☀️';
+  lbl.textContent   = dark ? 'Dark' : 'Light';
+}
+if (window.matchMedia('(prefers-color-scheme: dark)').matches) applyTheme(true);
+btn.addEventListener('click', () => applyTheme(html.getAttribute('data-theme') !== 'dark'));
+
+/* ── QUICK ACCESS BAR ── */
+document.querySelectorAll('.qa-chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    document.querySelectorAll('.qa-chip').forEach(c => c.classList.remove('qa-active'));
+    chip.classList.add('qa-active');
+  });
+});
+
+/* ── STARS ── */
+const stars = document.querySelectorAll('.star');
+let sel = 0;
+stars.forEach(s => {
+  s.addEventListener('mouseenter', () => {
+    const v = +s.dataset.v;
+    stars.forEach(x => {
+      x.style.filter    = +x.dataset.v <= v ? 'none' : 'grayscale(1) opacity(.3)';
+      x.style.transform = +x.dataset.v <= v ? 'scale(1.15)' : '';
+    });
+  });
+  s.addEventListener('mouseleave', () => {
+    stars.forEach(x => {
+      x.style.filter    = +x.dataset.v <= sel ? 'none' : 'grayscale(1) opacity(.3)';
+      x.style.transform = '';
+    });
+  });
+  s.addEventListener('click', () => {
+    sel = +s.dataset.v;
+    stars.forEach(x => { x.style.filter = +x.dataset.v <= sel ? 'none' : 'grayscale(1) opacity(.3)'; });
+  });
+});
+</script>
+</body>
+</html>

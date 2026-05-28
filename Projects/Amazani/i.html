@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1b3a32",
+                        "background-light": "#f5f3ef",
+                        "background-dark": "#101a16",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<title>Amazani - Vintage Finds</title>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+<div class="flex items-center justify-between p-4">
+<div class="flex items-center gap-3">
+<button class="flex size-10 items-center justify-center rounded-full hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined text-slate-900 dark:text-slate-100">arrow_back</span>
+</button>
+<div>
+<h1 class="text-xl font-bold leading-tight tracking-tight">Vintage Finds</h1>
+<p class="text-xs text-slate-500 dark:text-slate-400">Amazani Curated</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="flex size-10 items-center justify-center rounded-full hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined text-slate-900 dark:text-slate-100">search</span>
+</button>
+<button class="flex size-10 items-center justify-center rounded-full hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined text-slate-900 dark:text-slate-100">shopping_bag</span>
+</button>
+</div>
+</div>
+<!-- Filter Bar -->
+<div class="flex gap-3 px-4 pb-4 overflow-x-auto no-scrollbar">
+<button class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-4 shadow-sm">
+<span class="text-sm font-semibold">Size</span>
+<span class="material-symbols-outlined text-sm">expand_more</span>
+</button>
+<button class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-4 shadow-sm">
+<span class="text-sm font-semibold">Price</span>
+<span class="material-symbols-outlined text-sm">expand_more</span>
+</button>
+<button class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-4 shadow-sm">
+<span class="text-sm font-semibold">Condition</span>
+<span class="material-symbols-outlined text-sm">expand_more</span>
+</button>
+<button class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-primary/10 border border-primary/20 px-4 text-primary">
+<span class="material-symbols-outlined text-sm">tune</span>
+<span class="text-sm font-semibold">All Filters</span>
+</button>
+</div>
+</header>
+<!-- Main Content: Product Grid -->
+<main class="flex-1 p-4">
+<div class="grid grid-cols-2 gap-4">
+<!-- Product Card 1 -->
+<div class="flex flex-col gap-2 group">
+<div class="relative w-full aspect-[4/5] rounded-xl overflow-hidden bg-slate-200 dark:bg-slate-800 shadow-sm">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105" data-alt="Retro distressed blue denim jacket flat lay" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBZOrYax1LKiwM-xBcR5BIfaOo_0k0imyaqipX5qWTD2gqjqRHA81vQoK0b6Uc8n4JsIVWdyVsesHsKGV1bOXlIjExfvGIYXoHwh0UIU0mduxap9flrzRQ-AtRxge4UZfruO-yivr7C260IS6Vf1W-tRpoZTKTS-7ZwKlv7L5LVAPXRuWsl-GNfSMaPHd4X_xLdoWXUeWA16mddPurTAxUUw2SOatVde8taZM-8wrKIV7yO-HGgCQq0FBGmR7GYCpjhkrSmOR0E7OdW");'></div>
+<button class="absolute top-3 right-3 z-10 size-8 flex items-center justify-center bg-white/90 dark:bg-slate-900/90 rounded-full shadow-md text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">favorite</span>
+</button>
+<div class="absolute bottom-3 left-3">
+<span class="px-2 py-1 bg-primary text-white text-[10px] font-bold uppercase rounded-md tracking-wider">Like New</span>
+</div>
+</div>
+<div class="px-1">
+<h3 class="text-sm font-semibold text-slate-800 dark:text-slate-200 truncate">Retro Denim Jacket</h3>
+<p class="text-primary font-bold text-base">$85.00</p>
+<p class="text-[11px] text-slate-500 dark:text-slate-400">Unisex • M</p>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="flex flex-col gap-2 group">
+<div class="relative w-full aspect-[4/5] rounded-xl overflow-hidden bg-slate-200 dark:bg-slate-800 shadow-sm">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105" data-alt="Classic brown leather wingtip boots on wood" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAifaKiaWSHMl1PDVHGlbBCx2X7k4DDdZkWjQWCriVlP0umQUJG27OHxor4tJVkz7z2iZQoPmkVlZVyYjO5801isUHbW4GLlqyLEdwEgyWOqNzmgVaTqDP_nzeeo2alKu-xgOx2bZV6YtynB04-I97NI4HTAN-Dtd4Jp-h8oeIBANapR-8Cb3sSjbB9pucTA7_5aZHjHXgWqMRkRGklUQmpRexBWRaaDDsC-BnuGo84615DrEhXYtBUC2MHTl4PoIR8hXzA6qSM06S3");'></div>
+<button class="absolute top-3 right-3 z-10 size-8 flex items-center justify-center bg-white/90 dark:bg-slate-900/90 rounded-full shadow-md text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px] fill-1">favorite</span>
+</button>
+<div class="absolute bottom-3 left-3">
+<span class="px-2 py-1 bg-[#d2b48c] text-[#1b3a32] text-[10px] font-bold uppercase rounded-md tracking-wider shadow-sm">Excellent</span>
+</div>
+</div>
+<div class="px-1">
+<h3 class="text-sm font-semibold text-slate-800 dark:text-slate-200 truncate">Classic Leather Boots</h3>
+<p class="text-primary font-bold text-base">$120.00</p>
+<p class="text-[11px] text-slate-500 dark:text-slate-400">Men • 10</p>
+</div>
+</div>
+<!-- Product Card 3 -->
+<div class="flex flex-col gap-2 group">
+<div class="relative w-full aspect-[4/5] rounded-xl overflow-hidden bg-slate-200 dark:bg-slate-800 shadow-sm">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105" data-alt="Intricately embroidered vintage gold silk kaftan" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAxCQeRgHZad6_wFBG6H2PZ-O5kUVFgiC7UfFUWeOZAENItbAxeXyMDZdYO4VeinyrrJ9rwWF61EEwxUeJOaiirdOBhxByM4GN0S8r1jiVd7CSiuUFRZKanXADbIxnvTA1sZCyyz9J0LLq-2ObOLmsGaSse80M6ggoIhCwoZozw-jPCSTwyYL8AonNUeC26CDd7hJ7FIDKKQDShp0Ffy5oj85oShaXU_Ksp3A6DauZ_L4m7MHyhSTU_X4zmxqcmdDHv1ftY7bp7JONF");'></div>
+<button class="absolute top-3 right-3 z-10 size-8 flex items-center justify-center bg-white/90 dark:bg-slate-900/90 rounded-full shadow-md text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">favorite</span>
+</button>
+<div class="absolute bottom-3 left-3">
+<span class="px-2 py-1 bg-[#c5a368] text-white text-[10px] font-bold uppercase rounded-md tracking-wider shadow-sm">Vintage Gold</span>
+</div>
+</div>
+<div class="px-1">
+<h3 class="text-sm font-semibold text-slate-800 dark:text-slate-200 truncate">Embroidered Kaftan</h3>
+<p class="text-primary font-bold text-base">$65.00</p>
+<p class="text-[11px] text-slate-500 dark:text-slate-400">Women • One Size</p>
+</div>
+</div>
+<!-- Product Card 4 -->
+<div class="flex flex-col gap-2 group">
+<div class="relative w-full aspect-[4/5] rounded-xl overflow-hidden bg-slate-200 dark:bg-slate-800 shadow-sm">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105" data-alt="Vintage silver watch with black leather strap" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBKUzELLzlBSi6BulmTlveQEBjqQYKSnQol9ZwWF7fNEy5GuiKHyXH5uodnMChKlpiAJkaR80qjT51GO-XQH8Rh6AJ8O5d1-PIj54x0MryaU2ci7CbXCJDHH-IsPz-QGIT99jNL6yLbwRcnZSaFBfmZmu7ObFPncs3XoTfLg8MSVfDga8__D2j8k1988Wj_op45b_QpzsgP84ZCtRuOVwSp7TanXLKQYh_2bajC4hjaCXpepHtaaqLfdkgSpwaFhS_Ts_J1fX2htIrZ");'></div>
+<button class="absolute top-3 right-3 z-10 size-8 flex items-center justify-center bg-white/90 dark:bg-slate-900/90 rounded-full shadow-md text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">favorite</span>
+</button>
+<div class="absolute bottom-3 left-3">
+<span class="px-2 py-1 bg-primary text-[#f5f3ef] text-[10px] font-bold uppercase rounded-md tracking-wider">Mint</span>
+</div>
+</div>
+<div class="px-1">
+<h3 class="text-sm font-semibold text-slate-800 dark:text-slate-200 truncate">70s Silver Watch</h3>
+<p class="text-primary font-bold text-base">$145.00</p>
+<p class="text-[11px] text-slate-500 dark:text-slate-400">Accessories</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="sticky bottom-0 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 px-6 py-2 flex items-center justify-between z-50">
+<a class="flex flex-col items-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined fill-1">home</span>
+<span class="text-[10px] font-bold">Home</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">search</span>
+<span class="text-[10px] font-medium">Explore</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">favorite</span>
+<span class="text-[10px] font-medium">Wishlist</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-medium">Profile</span>
+</a>
+</nav>
+<style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .fill-1 {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+</body></html>

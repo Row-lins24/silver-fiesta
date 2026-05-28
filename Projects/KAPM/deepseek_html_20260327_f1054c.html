@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KAPM | Kenya Association of Project Managers</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --kapm-green: #2c5e2e;
+            --kapm-gold: #d4af37;
+            --kapm-dark: #1a3b1c;
+            --kapm-light: #f5f5e9;
+            --primary-color: #2c5e2e;
+            --secondary-color: #d4af37;
+            --success-color: #4c9f70;
+            --danger-color: #c44536;
+            --warning-color: #f4a261;
+            --dark-color: #1e2a2e;
+            --light-color: #f8f9fa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f5e9 0%, #e8e5d8 100%);
+            min-height: 100vh;
+        }
+
+        /* Auth Section */
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: linear-gradient(135deg, var(--kapm-green) 0%, var(--kapm-dark) 100%);
+        }
+
+        .auth-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 40px;
+            width: 100%;
+            max-width: 450px;
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .auth-card h2 {
+            color: var(--kapm-green);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        /* Dashboard Layout */
+        .dashboard-container {
+            display: none;
+        }
+
+        .sidebar {
+            background: var(--kapm-dark);
+            min-height: 100vh;
+            color: white;
+            position: fixed;
+            width: 280px;
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+
+        .sidebar-header {
+            padding: 25px 20px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            background: rgba(0,0,0,0.2);
+        }
+
+        .sidebar-header h3 {
+            margin: 0;
+            font-size: 1.4rem;
+            font-weight: bold;
+        }
+
+        .sidebar-header h3 i {
+            color: var(--kapm-gold);
+        }
+
+        .sidebar-menu {
+            padding: 20px 0;
+        }
+
+        .sidebar-menu .menu-item {
+            padding: 12px 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: rgba(255,255,255,0.85);
+            font-weight: 500;
+        }
+
+        .sidebar-menu .menu-item:hover, .sidebar-menu .menu-item.active {
+            background: rgba(212, 175, 55, 0.2);
+            color: var(--kapm-gold);
+            border-left: 4px solid var(--kapm-gold);
+        }
+
+        .sidebar-menu .menu-item i {
+            width: 24px;
+        }
+
+        .main-content {
+            margin-left: 280px;
+            padding: 20px;
+        }
+
+        .top-bar {
+            background: white;
+            border-radius: 15px;
+            padding: 15px 25px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--kapm-green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Cards & Stats */
+        .stat-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #e0e0d4;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .content-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .content-section.active-section {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Membership Cards */
+        .membership-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            height: 100%;
+        }
+
+        .membership-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--kapm-gold);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        .membership-card.featured {
+            border-color: var(--kapm-gold);
+            background: linear-gradient(to bottom, white, #fffaf0);
+        }
+
+        .membership-price {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--kapm-green);
+            margin: 15px 0;
+        }
+
+        .membership-price small {
+            font-size: 0.9rem;
+            font-weight: normal;
+            color: #666;
+        }
+
+        .benefits-list {
+            text-align: left;
+            margin: 20px 0;
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .benefits-list li {
+            padding: 8px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+        }
+
+        .benefits-list li i {
+            color: var(--kapm-green);
+            width: 20px;
+        }
+
+        /* Event & Job Cards */
+        .event-card, .job-card, .project-card, .forum-topic {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            border-left: 4px solid var(--kapm-gold);
+        }
+
+        /* Referral Box */
+        .referral-link-box {
+            background: #f0f0e8;
+            padding: 15px;
+            border-radius: 10px;
+            display: flex;
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .referral-link-box input {
+            flex: 1;
+            border: none;
+            background: white;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        /* Buttons */
+        .btn-kapm {
+            background-color: var(--kapm-green);
+            border-color: var(--kapm-green);
+            color: white;
+        }
+
+        .btn-kapm:hover {
+            background-color: var(--kapm-dark);
+            border-color: var(--kapm-dark);
+            color: var(--kapm-gold);
+        }
+
+        .btn-outline-kapm {
+            border: 2px solid var(--kapm-green);
+            color: var(--kapm-green);
+        }
+
+        .btn-outline-kapm:hover {
+            background-color: var(--kapm-green);
+            color: white;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+            .sidebar.active {
+                transform: translateX(0);
+            }
+            .main-content {
+                margin-left: 0;
+            }
+        }
+
+        .badge-kapm {
+            background: var(--kapm-gold);
+            color: var(--kapm-dark);
+        }
+
+        .hero-welcome {
+            background: linear-gradient(rgba(44, 94, 46, 0.92), rgba(26, 59, 28, 0.92)), url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            border-radius: 20px;
+            padding: 40px;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .core-values {
+            background: var(--kapm-dark);
+            color: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Authentication Section -->
+<div id="authSection" class="auth-container">
+    <div class="auth-card">
+        <h2><i class="fas fa-chart-line"></i> KAPM Member Portal</h2>
+        <ul class="nav nav-tabs mb-4" id="authTab" role="tablist">
+            <li class="nav-item">
+                <button class="nav-link active" id="login-tab" data-bs-toggle="tab" data-bs-target="#login" type="button" role="tab">Member Login</button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" id="register-tab" data-bs-toggle="tab" data-bs-target="#register" type="button" role="tab">Join KAPM</button>
+            </li>
+        </ul>
+        <div class="tab-content">
+            <div class="tab-pane fade show active" id="login" role="tabpanel">
+                <form id="loginForm">
+                    <div class="mb-3">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" class="form-control" id="loginEmail" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Password</label>
+                        <input type="password" class="form-control" id="loginPassword" required>
+                    </div>
+                    <button type="submit" class="btn btn-kapm w-100">Login to Dashboard</button>
+                </form>
+                <hr class="my-4">
+                <p class="text-center text-muted small">Payment: KCB 1132809266 | MPESA Paybill 522522 Acc: 1132809266</p>
+            </div>
+            <div class="tab-pane fade" id="register" role="tabpanel">
+                <form id="registerForm">
+                    <div class="mb-3">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" class="form-control" id="regName" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" class="form-control" id="regEmail" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Phone Number</label>
+                        <input type="tel" class="form-control" id="regPhone">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Password</label>
+                        <input type="password" class="form-control" id="regPassword" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Referral Code (Optional)</label>
+                        <input type="text" class="form-control" id="referralCode" placeholder="Enter if you have a referral">
+                    </div>
+                    <button type="submit" class="btn btn-kapm w-100">Register & Pay Later</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Dashboard Section -->
+<div id="dashboardSection" class="dashboard-container">
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3><i class="fas fa-chart-line"></i> KAPM</h3>
+            <small id="userRoleBadge" class="text-muted"></small>
+            <div class="mt-2"><span id="membershipStatus" class="badge bg-warning text-dark"></span></div>
+        </div>
+        <div class="sidebar-menu">
+            <div class="menu-item active" data-section="dashboard"><i class="fas fa-tachometer-alt"></i><span>Dashboard</span></div>
+            <div class="menu-item" data-section="profile"><i class="fas fa-user-circle"></i><span>My Profile</span></div>
+            <div class="menu-item" data-section="membership"><i class="fas fa-id-card"></i><span>Membership</span></div>
+            <div class="menu-item" data-section="events"><i class="fas fa-calendar-alt"></i><span>Events & Training</span></div>
+            <div class="menu-item" data-section="forums"><i class="fas fa-comments"></i><span>Knowledge Forum</span></div>
+            <div class="menu-item" data-section="jobs"><i class="fas fa-briefcase"></i><span>Career Opportunities</span></div>
+            <div class="menu-item" data-section="resources"><i class="fas fa-book-open"></i><span>Resource Center</span></div>
+            <div class="menu-item" data-section="referrals"><i class="fas fa-user-plus"></i><span>Referral Program</span></div>
+            <div class="menu-item" id="adminPanelBtn" style="display:none;" data-section="admin"><i class="fas fa-shield-alt"></i><span>Admin Console</span></div>
+            <div class="menu-item" id="logoutBtn"><i class="fas fa-sign-out-alt"></i><span>Logout</span></div>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="top-bar">
+            <button id="toggleSidebar" class="btn btn-light d-md-none"><i class="fas fa-bars"></i></button>
+            <div class="text-muted"><i class="fas fa-chart-line text-success"></i> Kenya Association of Project Managers</div>
+            <div class="user-info">
+                <div class="user-avatar" id="userAvatar">PM</div>
+                <div><strong id="userNameDisplay"></strong><br><small id="memberSince" class="text-muted"></small></div>
+            </div>
+        </div>
+
+        <!-- Dashboard Section -->
+        <div id="dashboardSectionContent" class="content-section active-section">
+            <div class="hero-welcome">
+                <h2>Welcome back, <span id="welcomeName"></span>!</h2>
+                <p class="lead">Empowering Project Managers to the Next Level since 2011.</p>
+                <small><i class="fas fa-envelope"></i> Free Webinars • Networking • Career Growth</small>
+            </div>
+            <div class="row" id="dashboardStats"></div>
+            <div class="row mt-3">
+                <div class="col-md-6"><div class="stat-card"><h5><i class="fas fa-bullhorn"></i> Upcoming Events</h5><div id="upcomingEvents"></div></div></div>
+                <div class="col-md-6"><div class="stat-card"><h5><i class="fas fa-chart-line"></i> Recent Activity</h5><div id="recentActivities"></div></div></div>
+            </div>
+            <div class="core-values mt-3">
+                <h5><i class="fas fa-gem"></i> KAPM Core Values</h5>
+                <div class="row mt-3">
+                    <div class="col-md-3"><i class="fas fa-handshake"></i> Professionalism</div>
+                    <div class="col-md-3"><i class="fas fa-balance-scale"></i> Integrity</div>
+                    <div class="col-md-3"><i class="fas fa-chart-line"></i> Continual Improvement</div>
+                    <div class="col-md-3"><i class="fas fa-heart"></i> Passion & Service</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Section -->
+        <div id="profileSection" class="content-section">
+            <h2 class="mb-4"><i class="fas fa-user-circle"></i> My Professional Profile</h2>
+            <div class="stat-card">
+                <form id="profileForm">
+                    <div class="row">
+                        <div class="col-md-6 mb-3"><label>Full Name</label><input type="text" class="form-control" id="profileName"></div>
+                        <div class="col-md-6 mb-3"><label>Email</label><input type="email" class="form-control" id="profileEmail" readonly></div>
+                        <div class="col-md-6 mb-3"><label>Phone</label><input type="text" class="form-control" id="profilePhone"></div>
+                        <div class="col-md-6 mb-3"><label>Organization/Company</label><input type="text" class="form-control" id="profileCompany"></div>
+                        <div class="col-12 mb-3"><label>Bio / Expertise</label><textarea class="form-control" id="profileBio" rows="3" placeholder="Your project management experience, certifications..."></textarea></div>
+                        <div class="col-12"><button type="submit" class="btn btn-kapm">Update Profile</button></div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Membership Section -->
+        <div id="membershipSection" class="content-section">
+            <h2 class="mb-4"><i class="fas fa-id-card"></i> Membership Plans</h2>
+            <p class="mb-4"><strong>Payment:</strong> KCB Account 1132809266 or MPESA Paybill 522522 (Account: 1132809266) + One-time application fee</p>
+            <div class="row" id="membershipPlans"></div>
+        </div>
+
+        <!-- Events Section -->
+        <div id="eventsSection" class="content-section">
+            <h2 class="mb-4"><i class="fas fa-calendar-alt"></i> Events & Training</h2>
+            <div id="eventsList"></div>
+        </div>
+
+        <!-- Forums Section -->
+        <div id="forumsSection" class="content-section">
+            <h2 class="mb-4"><i class="fas fa-comments"></i> Knowledge Forum</h2>
+            <div class="stat-card mb-3"><textarea class="form-control mb-2" id="newTopic" rows="2" placeholder="Share insights, ask questions..."></textarea><button class="btn btn-kapm" onclick="createTopic()">Post Discussion</button></div>
+            <div id="forumTopics"></div>
+        </div>
+
+        <!-- Jobs Section -->
+        <div id="jobsSection" class="content-section">
+            <h2 class="mb-4"><i class="fas fa-briefcase"></i> Career Opportunities</h2>
+            <div id="jobsList"></div>
+        </div>
+
+        <!-- Resources Section -->
+        <div id="resourcesSection" class="content-section">
+            <h2 class="mb-4"><i class="fas fa-book-open"></i> Resource Center</h2>
+            <div class="row" id="resourcesList"></div>
+        </div>
+
+        <!-- Referrals Section -->
+        <div id="referralsSection" class="content-section">
+            <h2 class="mb-4"><i class="fas fa-user-plus"></i> Referral Program</h2>
+            <div class="stat-card"><h5>Your Unique Referral Link</h5><div class="referral-link-box"><input type="text" id="referralLinkDisplay" readonly><button class="btn btn-kapm" onclick="copyReferralLink()">Copy</button></div><div class="row"><div class="col-md-6"><div class="alert alert-success">Total Referrals: <strong id="totalReferrals">0</strong></div></div><div class="col-md-6"><div class="alert alert-info">Reward Points: <strong id="earnedRewards">0</strong></div></div></div><h6>Your Referrals</h6><div id="referralsList"></div></div>
+        </div>
+
+        <!-- Admin Section -->
+        <div id="adminSection" class="content-section">
+            <h2 class="mb-4"><i class="fas fa-shield-alt"></i> Admin Console</h2>
+            <div class="stat-card"><canvas id="adminChart" width="400" height="200"></canvas></div>
+            <div class="stat-card"><h5>Manage Members</h5><div id="usersList"></div></div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // KAPM Data Model
+    let users = JSON.parse(localStorage.getItem('kapm_users') || '[]');
+    let currentUser = null;
+    let projects = JSON.parse(localStorage.getItem('kapm_projects') || '[]');
+    let forumTopics = JSON.parse(localStorage.getItem('kapm_forum') || '[]');
+    
+    // KAPM Membership Tiers
+    const membershipTiers = [
+        { name: "Associate Membership", eligible: "Diploma Holders & Students", fee: "KES 2,500/year", appFee: "KES 1,000", benefits: ["Free Webinars", "Career Opportunities", "Discounted Event rates", "Monthly Newsletter", "Networking Conferences", "20-30% off Trainings", "Internship Opportunities"] },
+        { name: "Full Membership", eligible: "Graduates & Above", fee: "KES 5,000/year", appFee: "KES 1,000", benefits: ["Free Webinars", "Career Opportunities", "Discounted Event rates", "Digital Newsletter", "Networking Conferences", "20-30% off Trainings", "Research Discounts", "Internship Opportunities"] },
+        { name: "Corporate Membership", eligible: "Project Management Firms", fee: "KES 30,000/year", appFee: "KES 20,000", benefits: ["Free Webinars", "Discounted Event rates", "Digital Newsletter", "Networking Conferences", "Research Discounts", "Firm listed on website", "Discounted Ads", "Internship Opportunities"] }
+    ];
+    
+    let events = [
+        { id: 1, title: "Project Finance Masterclass", date: "2024-12-10", type: "Training", price: 3000, attendees: [] },
+        { id: 2, title: "M&E Webinar Series", date: "2024-12-18", type: "Webinar", price: 0, attendees: [] },
+        { id: 3, title: "Annual Project Managers Conference", date: "2025-01-25", type: "Conference", price: 5000, attendees: [] }
+    ];
+    let jobs = [
+        { id: 1, title: "Senior Project Manager", company: "Infrastructure Kenya", location: "Nairobi", salary: "Competitive" },
+        { id: 2, title: "M&E Specialist", company: "Development Partners", location: "Remote", salary: "KES 150k" },
+        { id: 3, title: "Project Coordinator", company: "KAPM Partner Firm", location: "Mombasa", salary: "KES 80k" }
+    ];
+    let resources = [
+        { id: 1, title: "Project Management Templates", type: "Document", icon: "fa-file-alt" },
+        { id: 2, title: "KAPM Research 2024", type: "Report", icon: "fa-chart-line" },
+        { id: 3, title: "PMBOK Guide Summary", type: "Guide", icon: "fa-book" }
+    ];
+    
+    // Initialize default admin
+    if (users.length === 0) {
+        users.push({ id: 1, name: "KAPM Admin", email: "admin@kapm.or.ke", password: "admin123", role: "admin", membership: "corporate", phone: "", company: "KAPM", bio: "", referralCode: "KAPM001", referredBy: null, referrals: [], rewards: 0, subscriptionExpiry: new Date(Date.now() + 365*24*60*60*1000).toISOString(), joinDate: "2011-10-14" });
+        localStorage.setItem('kapm_users', JSON.stringify(users));
+    }
+    
+    function generateReferralCode() { return "KAPM" + Math.random().toString(36).substring(2, 8).toUpperCase(); }
+    
+    function updateUI() {
+        if (currentUser) {
+            document.getElementById('userNameDisplay').innerText = currentUser.name;
+            document.getElementById('userAvatar').innerText = currentUser.name.charAt(0);
+            document.getElementById('welcomeName').innerText = currentUser.name;
+            document.getElementById('membershipStatus').innerHTML = currentUser.membership || 'associate';
+            if (currentUser.role === 'admin') document.getElementById('adminPanelBtn').style.display = 'flex';
+            loadDashboard(); loadMembershipPlans(); loadEvents(); loadForums(); loadJobs(); loadResources(); loadReferrals();
+            if (currentUser.role === 'admin') loadAdminData();
+        }
+    }
+    
+    function loadDashboard() {
+        let stats = `<div class="col-md-3"><div class="stat-card text-center"><h3>${currentUser.membership || 'Associate'}</h3><small>Membership</small></div></div>
+                     <div class="col-md-3"><div class="stat-card text-center"><h3>${events.filter(e=>e.attendees.includes(currentUser.id)).length}</h3><small>Events Attended</small></div></div>
+                     <div class="col-md-3"><div class="stat-card text-center"><h3>${currentUser.rewards||0}</h3><small>Referral Points</small></div></div>
+                     <div class="col-md-3"><div class="stat-card text-center"><h3>${currentUser.referrals?.length||0}</h3><small>Referrals</small></div></div>`;
+        document.getElementById('dashboardStats').innerHTML = stats;
+        let upcoming = events.slice(0,2).map(e=>`<p><i class="fas fa-calendar text-success me-2"></i> ${e.title} - ${e.date}</p>`).join('');
+        document.getElementById('upcomingEvents').innerHTML = upcoming || '<p>No upcoming events</p>';
+        document.getElementById('recentActivities').innerHTML = `<p><i class="fas fa-check-circle"></i> Joined KAPM: ${new Date(currentUser.joinDate).toLocaleDateString()}</p><p><i class="fas fa-gift"></i> ${currentUser.referrals?.length||0} members referred</p>`;
+    }
+    
+    function loadMembershipPlans() {
+        let plansHtml = membershipTiers.map(tier => `
+            <div class="col-md-4 mb-4">
+                <div class="membership-card ${tier.name === 'Full Membership' ? 'featured' : ''}">
+                    <h4>${tier.name}</h4>
+                    <small>${tier.eligible}</small>
+                    <div class="membership-price">${tier.fee}<small> + ${tier.appFee} app fee</small></div>
+                    <ul class="benefits-list">${tier.benefits.map(b => `<li><i class="fas fa-check-circle"></i> ${b}</li>`).join('')}</ul>
+                    ${currentUser.membership === tier.name.split(' ')[0].toLowerCase() ? '<button class="btn btn-secondary w-100" disabled>Current Plan</button>' : `<button class="btn btn-kapm w-100" onclick="selectMembership('${tier.name.split(' ')[0].toLowerCase()}')">Join / Upgrade</button>`}
+                </div>
+            </div>
+        `).join('');
+        document.getElementById('membershipPlans').innerHTML = plansHtml;
+    }
+    
+    function selectMembership(plan) {
+        if(confirm(`Apply for ${plan} membership? After payment via KCB 1132809266 or MPESA 522522, your membership will be activated.`)) {
+            currentUser.membership = plan;
+            currentUser.subscriptionExpiry = new Date(Date.now() + 365*24*60*60*1000).toISOString();
+            let idx = users.findIndex(u=>u.id === currentUser.id);
+            users[idx] = currentUser;
+            localStorage.setItem('kapm_users', JSON.stringify(users));
+            updateUI();
+            alert(`Welcome to ${plan} membership! A confirmation email has been sent.`);
+        }
+    }
+    
+    function loadEvents() {
+        let html = events.map(e => `<div class="event-card"><h5>${e.title}</h5><p><i class="fas fa-calendar"></i> ${e.date} | ${e.type} | ${e.price===0?'Free':'KES '+e.price}</p><button class="btn btn-${e.attendees.includes(currentUser.id)?'secondary':'kapm'}" onclick="registerEvent(${e.id})" ${e.attendees.includes(currentUser.id)?'disabled':''}>${e.attendees.includes(currentUser.id)?'Registered':'Register'}</button></div>`).join('');
+        document.getElementById('eventsList').innerHTML = html;
+    }
+    function registerEvent(id) { let ev = events.find(e=>e.id===id); if(ev && !ev.attendees.includes(currentUser.id)){ ev.attendees.push(currentUser.id); localStorage.setItem('kapm_events',JSON.stringify(events)); alert(`Registered for ${ev.title}. Certificate will be issued after completion.`); loadEvents(); } }
+    
+    function loadForums() { let html = forumTopics.map(t=>`<div class="forum-topic"><strong>${t.userName}</strong> <small class="text-muted">${t.date}</small><p>${t.content}</p><button class="btn btn-sm btn-outline-kapm" onclick="replyToTopic(${t.id})">Reply</button></div>`).join(''); document.getElementById('forumTopics').innerHTML = html || '<p>Be the first to start a discussion!</p>'; }
+    function createTopic() { let content = document.getElementById('newTopic').value; if(content){ forumTopics.unshift({id:Date.now(), userId:currentUser.id, userName:currentUser.name, content:content, date:new Date().toLocaleString(), replies:[]}); localStorage.setItem('kapm_forum',JSON.stringify(forumTopics)); document.getElementById('newTopic').value=''; loadForums(); } }
+    function replyToTopic(id) { let reply=prompt("Your reply:"); if(reply){ let topic=forumTopics.find(t=>t.id===id); if(topic){ topic.replies.push({userName:currentUser.name, content:reply, date:new Date().toLocaleString()}); localStorage.setItem('kapm_forum',JSON.stringify(forumTopics)); loadForums(); } } }
+    
+    function loadJobs() { let html = jobs.map(j=>`<div class="job-card"><h5>${j.title}</h5><p><i class="fas fa-building"></i> ${j.company} | ${j.location}<br><strong>${j.salary}</strong></p><button class="btn btn-kapm" onclick="applyJob(${j.id})">Apply Now</button></div>`).join(''); document.getElementById('jobsList').innerHTML = html; }
+    function applyJob(id) { alert("Your application has been sent to the employer. KAPM career team will follow up."); }
+    
+    function loadResources() { let html = resources.map(r=>`<div class="col-md-4"><div class="stat-card text-center"><i class="fas ${r.icon} fa-3x mb-3"></i><h6>${r.title}</h6><span class="badge bg-secondary">${r.type}</span><button class="btn btn-sm btn-link mt-2" onclick="downloadResource(${r.id})">Download</button></div></div>`).join(''); document.getElementById('resourcesList').innerHTML = html; }
+    function downloadResource(id) { alert("Resource download started. Check your email for access link."); }
+    
+    function loadReferrals() { document.getElementById('referralLinkDisplay').value = `${window.location.origin}?ref=${currentUser.referralCode}`; document.getElementById('totalReferrals').innerText = currentUser.referrals?.length||0; document.getElementById('earnedRewards').innerText = currentUser.rewards||0; let refList = currentUser.referrals?.map(r=>`<p>${r.name} - ${r.date}</p>`).join('')||'<p>No referrals yet. Share your link!</p>'; document.getElementById('referralsList').innerHTML = refList; }
+    function copyReferralLink() { let inp=document.getElementById('referralLinkDisplay'); inp.select(); document.execCommand('copy'); alert('Referral link copied! Share to earn rewards.'); }
+    
+    function loadAdminData() { new Chart(document.getElementById('adminChart'),{type:'bar',data:{labels:['Members','Events','Referrals'], datasets:[{label:'Statistics', data:[users.length, events.length, users.reduce((s,u)=>s+(u.referrals?.length||0),0)], backgroundColor:['#2c5e2e','#d4af37','#1e2a2e']}]}}); let usersHtml = users.map(u=>`<div class="p-2 border rounded mb-1"><strong>${u.name}</strong> (${u.role}) - ${u.membership} - ${u.referrals?.length||0} referrals</div>`).join(''); document.getElementById('usersList').innerHTML = usersHtml; }
+    
+    // Auth functions
+    function login(email, pass) { let u = users.find(u=>u.email===email && u.password===pass); if(u){ currentUser=u; localStorage.setItem('kapm_current',JSON.stringify(currentUser)); document.getElementById('authSection').style.display='none'; document.getElementById('dashboardSection').style.display='block'; updateUI(); } else alert('Invalid credentials. New member? Please register.'); }
+    function register(name,email,phone,pass,refCode) { if(users.find(u=>u.email===email)){ alert('Email already registered. Please login.'); return; } let referrer=null; if(refCode) referrer=users.find(u=>u.referralCode===refCode); if(referrer){ referrer.referrals=referrer.referrals||[]; referrer.referrals.push({name:name,date:new Date().toLocaleDateString()}); referrer.rewards=(referrer.rewards||0)+100; alert(`Referral reward! ${referrer.name} earned 100 points.`); } let newUser={id:Date.now(), name, email, password:pass, role:'member', membership:'associate', phone, company:'', bio:'', referralCode:generateReferralCode(), referredBy:referrer?.id||null, referrals:[], rewards:0, subscriptionExpiry:new Date(Date.now()+30*24*60*60*1000).toISOString(), joinDate:new Date().toISOString()}; users.push(newUser); localStorage.setItem('kapm_users',JSON.stringify(users)); alert(`Welcome to KAPM, ${name}! Please complete payment via KCB/MPESA to activate full membership benefits.`); currentUser=newUser; localStorage.setItem('kapm_current',JSON.stringify(currentUser)); document.getElementById('authSection').style.display='none'; document.getElementById('dashboardSection').style.display='block'; updateUI(); }
+    function logout() { currentUser=null; localStorage.removeItem('kapm_current'); document.getElementById('authSection').style.display='flex'; document.getElementById('dashboardSection').style.display='none'; }
+    
+    document.getElementById('loginForm').addEventListener('submit',e=>{e.preventDefault(); login(document.getElementById('loginEmail').value, document.getElementById('loginPassword').value);});
+    document.getElementById('registerForm').addEventListener('submit',e=>{e.preventDefault(); register(document.getElementById('regName').value, document.getElementById('regEmail').value, document.getElementById('regPhone').value, document.getElementById('regPassword').value, document.getElementById('referralCode').value);});
+    document.getElementById('profileForm').addEventListener('submit',e=>{e.preventDefault(); currentUser.name=document.getElementById('profileName').value; currentUser.phone=document.getElementById('profilePhone').value; currentUser.company=document.getElementById('profileCompany').value; currentUser.bio=document.getElementById('profileBio').value; let idx=users.findIndex(u=>u.id===currentUser.id); users[idx]=currentUser; localStorage.setItem('kapm_users',JSON.stringify(users)); updateUI(); alert('Profile updated successfully!');});
+    document.getElementById('logoutBtn').addEventListener('click',logout);
+    document.querySelectorAll('.menu-item[data-section]').forEach(item=>{item.addEventListener('click',()=>{let sec=item.dataset.section; document.querySelectorAll('.content-section').forEach(s=>s.classList.remove('active-section')); document.getElementById(`${sec}Section`).classList.add('active-section'); document.querySelectorAll('.menu-item').forEach(m=>m.classList.remove('active')); item.classList.add('active');});});
+    document.getElementById('toggleSidebar').addEventListener('click',()=>{document.getElementById('sidebar').classList.toggle('active');});
+    
+    let stored = localStorage.getItem('kapm_current');
+    if(stored){ currentUser=JSON.parse(stored); document.getElementById('authSection').style.display='none'; document.getElementById('dashboardSection').style.display='block'; updateUI(); setTimeout(()=>{ document.getElementById('profileName').value=currentUser.name||''; document.getElementById('profileEmail').value=currentUser.email||''; document.getElementById('profilePhone').value=currentUser.phone||''; document.getElementById('profileCompany').value=currentUser.company||''; document.getElementById('profileBio').value=currentUser.bio||''; },200); }
+</script>
+</body>
+</html>

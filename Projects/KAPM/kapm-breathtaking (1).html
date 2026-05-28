@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KAPM — Kenya Association of Project Managers</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ─────────────────────────────────────────────
+   RESET & TOKENS
+───────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+:root {
+  --g0: #060F0B;
+  --g1: #0A1F16;
+  --g2: #0D2F1F;
+  --g3: #164D33;
+  --g4: #1D6644;
+  --g5: #2A8A5C;
+  --gold:   #C8922A;
+  --gold2:  #DBA84A;
+  --gold3:  #F0D68A;
+  --cream:  #F8F5EE;
+  --paper:  #FFFDF9;
+  --ink:    #0E120F;
+  --mist:   #EDF3EE;
+  --radius: 3px;
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+/* ─────────────────────────────────────────────
+   NAV
+───────────────────────────────────────────── */
+nav {
+  position: fixed; inset: 0 0 auto 0; z-index: 500;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 4vw;
+  height: 72px;
+  background: rgba(6,15,11,0.88);
+  backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid rgba(200,146,42,0.12);
+  transition: background .4s;
+}
+.nav-logo {
+  display: flex; align-items: center; gap: 12px;
+  text-decoration: none;
+}
+.logo-emblem {
+  width: 38px; height: 38px;
+  background: linear-gradient(135deg, var(--gold), var(--gold2));
+  border-radius: 4px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 700; font-size: 17px; color: var(--g0);
+  flex-shrink: 0;
+  box-shadow: 0 0 20px rgba(200,146,42,0.35);
+}
+.logo-wordmark {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 15px; font-weight: 600; color: #fff;
+  line-height: 1.2; letter-spacing: 0.04em;
+}
+.logo-sub {
+  display: block;
+  font-family: 'Outfit', sans-serif;
+  font-size: 9.5px; font-weight: 300;
+  color: rgba(255,255,255,0.4);
+  letter-spacing: 0.12em; text-transform: uppercase;
+}
+.nav-links {
+  display: flex; gap: 38px; list-style: none;
+}
+.nav-links a {
+  font-size: 12px; font-weight: 400; letter-spacing: 0.1em;
+  text-transform: uppercase; color: rgba(255,255,255,0.55);
+  text-decoration: none; transition: color .2s;
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute; left: 0; bottom: -4px;
+  width: 0; height: 1px; background: var(--gold);
+  transition: width .25s;
+}
+.nav-links a:hover { color: rgba(255,255,255,0.9); }
+.nav-links a:hover::after { width: 100%; }
+.nav-join {
+  font-size: 11px; font-weight: 500; letter-spacing: 0.1em;
+  text-transform: uppercase; text-decoration: none;
+  color: var(--g0); background: linear-gradient(135deg, var(--gold), var(--gold2));
+  padding: 10px 24px; border-radius: 2px;
+  transition: box-shadow .25s, transform .2s;
+  box-shadow: 0 4px 18px rgba(200,146,42,0.3);
+}
+.nav-join:hover { box-shadow: 0 6px 28px rgba(200,146,42,0.5); transform: translateY(-1px); }
+
+/* ─────────────────────────────────────────────
+   HERO
+───────────────────────────────────────────── */
+#hero {
+  min-height: 100vh;
+  background: var(--g0);
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 0 6vw 10vh;
+  position: relative; overflow: hidden;
+}
+
+/* Animated grid background */
+.hero-bg {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(200,146,42,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(200,146,42,0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+  animation: grid-shift 24s linear infinite;
+}
+@keyframes grid-shift {
+  0%   { background-position: 0 0; }
+  100% { background-position: 64px 64px; }
+}
+.hero-glow {
+  position: absolute; pointer-events: none;
+  border-radius: 50%; filter: blur(90px); opacity: 0.35;
+}
+.glow-1 {
+  width: 700px; height: 500px;
+  background: radial-gradient(circle, rgba(26,100,65,0.9) 0%, transparent 70%);
+  top: 10%; left: -10%;
+  animation: glow-float 12s ease-in-out infinite alternate;
+}
+.glow-2 {
+  width: 500px; height: 400px;
+  background: radial-gradient(circle, rgba(200,146,42,0.5) 0%, transparent 70%);
+  bottom: 15%; right: 5%;
+  animation: glow-float 18s ease-in-out infinite alternate-reverse;
+}
+@keyframes glow-float {
+  0%   { transform: translate(0,0) scale(1); }
+  100% { transform: translate(30px, -40px) scale(1.08); }
+}
+
+/* Floating particles */
+.particles { position: absolute; inset: 0; pointer-events: none; }
+.particle {
+  position: absolute; width: 2px; height: 2px;
+  background: var(--gold); border-radius: 50%;
+  opacity: 0; animation: particle-rise var(--dur, 8s) var(--delay, 0s) ease-in infinite;
+}
+@keyframes particle-rise {
+  0%   { opacity: 0; transform: translateY(0) scale(0); }
+  15%  { opacity: 0.7; transform: translateY(-20px) scale(1); }
+  85%  { opacity: 0.3; }
+  100% { opacity: 0; transform: translateY(-220px) scale(0.3); }
+}
+
+/* Vertical text rail */
+.hero-rail {
+  position: absolute; right: 3vw; top: 50%;
+  transform: translateY(-50%) rotate(90deg);
+  display: flex; gap: 28px; align-items: center;
+  font-size: 9px; font-weight: 300; letter-spacing: 0.2em;
+  text-transform: uppercase; color: rgba(255,255,255,0.2);
+  white-space: nowrap;
+}
+.hero-rail::before {
+  content: ''; width: 40px; height: 1px; background: rgba(255,255,255,0.15);
+}
+
+.hero-year {
+  position: absolute; left: 6vw; top: 50%; transform: translateY(-50%);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(100px, 16vw, 220px);
+  font-weight: 300; color: rgba(255,255,255,0.028);
+  line-height: 1; pointer-events: none; user-select: none;
+  letter-spacing: -0.04em;
+}
+
+.hero-content { position: relative; z-index: 5; max-width: 900px; }
+
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 10px; font-weight: 400; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--gold2);
+  margin-bottom: 32px;
+  opacity: 0; animation: fade-up .8s .2s forwards;
+}
+.hero-tag::before { content: ''; width: 32px; height: 1px; background: var(--gold); }
+
+.hero-h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(50px, 8vw, 114px);
+  font-weight: 300; line-height: 0.95;
+  color: #fff; letter-spacing: -0.03em;
+  margin-bottom: 44px;
+}
+.hero-h1 .line { overflow: hidden; display: block; }
+.hero-h1 .line span {
+  display: block;
+  opacity: 0; transform: translateY(100%);
+  animation: slide-up .9s cubic-bezier(0.16,1,0.3,1) forwards;
+}
+.hero-h1 .line:nth-child(1) span { animation-delay: .3s; }
+.hero-h1 .line:nth-child(2) span { animation-delay: .45s; }
+.hero-h1 .line:nth-child(3) span { animation-delay: .6s; }
+.hero-h1 em { font-style: italic; color: var(--gold2); font-weight: 300; }
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(100%); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.hero-bottom {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  gap: 40px;
+  opacity: 0; animation: fade-up .8s .9s forwards;
+}
+.hero-desc {
+  font-size: 15px; font-weight: 300; line-height: 1.85;
+  color: rgba(255,255,255,0.5); max-width: 420px;
+}
+.hero-desc strong { color: rgba(255,255,255,0.75); font-weight: 400; }
+
+.hero-cta { display: flex; gap: 16px; flex-shrink: 0; }
+.cta-primary {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: linear-gradient(135deg, var(--gold), var(--gold2));
+  color: var(--g0); padding: 16px 32px; border-radius: 2px;
+  font-size: 12px; font-weight: 600; letter-spacing: 0.1em;
+  text-transform: uppercase; text-decoration: none;
+  transition: box-shadow .25s, transform .2s;
+  box-shadow: 0 6px 30px rgba(200,146,42,0.4);
+}
+.cta-primary:hover { box-shadow: 0 8px 40px rgba(200,146,42,0.6); transform: translateY(-2px); }
+.cta-primary svg { width: 14px; height: 14px; transition: transform .2s; }
+.cta-primary:hover svg { transform: translateX(3px); }
+.cta-secondary {
+  display: inline-flex; align-items: center; gap: 8px;
+  color: rgba(255,255,255,0.5); font-size: 12px; letter-spacing: 0.1em;
+  text-transform: uppercase; text-decoration: none;
+  transition: color .2s; border-bottom: 1px solid rgba(255,255,255,0.15);
+  padding-bottom: 2px;
+}
+.cta-secondary:hover { color: rgba(255,255,255,0.85); border-bottom-color: var(--gold); }
+
+.hero-stats-bar {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  display: flex; border-top: 1px solid rgba(255,255,255,0.06);
+  opacity: 0; animation: fade-up .6s 1.1s forwards;
+}
+.hero-stat {
+  flex: 1; padding: 20px 4vw;
+  border-right: 1px solid rgba(255,255,255,0.06);
+  display: flex; align-items: center; gap: 16px;
+}
+.hero-stat:last-child { border-right: none; }
+.stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 36px; font-weight: 600; color: var(--gold2);
+  line-height: 1; flex-shrink: 0;
+}
+.stat-info { font-size: 11px; line-height: 1.4; }
+.stat-info strong { display: block; color: rgba(255,255,255,0.7); font-weight: 400; margin-bottom: 2px; }
+.stat-info span { color: rgba(255,255,255,0.3); font-weight: 300; letter-spacing: 0.04em; }
+
+/* ─────────────────────────────────────────────
+   MARQUEE STRIP
+───────────────────────────────────────────── */
+.marquee-strip {
+  background: var(--gold);
+  overflow: hidden; height: 44px;
+  display: flex; align-items: center;
+}
+.marquee-inner {
+  display: flex; gap: 0;
+  animation: marquee 28s linear infinite;
+  white-space: nowrap;
+}
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.marquee-item {
+  display: inline-flex; align-items: center; gap: 20px;
+  padding: 0 28px;
+  font-size: 11px; font-weight: 600; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--g0);
+}
+.marquee-item::after { content: '✦'; opacity: 0.5; }
+
+/* ─────────────────────────────────────────────
+   ABOUT — SPLIT EDITORIAL
+───────────────────────────────────────────── */
+#about {
+  display: grid; grid-template-columns: 1fr 1.1fr;
+  min-height: 90vh;
+  overflow: hidden;
+}
+.about-left {
+  background: var(--g1);
+  padding: 100px 6vw;
+  display: flex; flex-direction: column; justify-content: center;
+  position: relative; overflow: hidden;
+}
+.about-left::before {
+  content: 'SINCE'; position: absolute;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 180px; font-weight: 700; line-height: 1;
+  color: rgba(255,255,255,0.025);
+  bottom: -20px; right: -20px;
+  pointer-events: none; user-select: none;
+}
+.about-year-block {
+  margin-bottom: 48px;
+}
+.big-year {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(64px, 10vw, 120px);
+  font-weight: 300; color: var(--gold2);
+  line-height: 1; letter-spacing: -0.04em;
+}
+.year-label {
+  font-size: 11px; font-weight: 400; letter-spacing: 0.14em;
+  text-transform: uppercase; color: rgba(255,255,255,0.3);
+  margin-top: 6px;
+}
+.about-left .section-tag {
+  font-size: 10px; font-weight: 400; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--gold);
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 20px;
+}
+.about-left .section-tag::before { content: ''; width: 28px; height: 1px; background: var(--gold); }
+.about-left h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(30px, 3.5vw, 48px);
+  font-weight: 400; color: #fff; line-height: 1.2;
+  margin-bottom: 28px; letter-spacing: -0.01em;
+}
+.about-left p {
+  font-size: 14px; font-weight: 300; line-height: 1.9;
+  color: rgba(255,255,255,0.5); margin-bottom: 18px;
+}
+.vm-strip {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 1px; margin-top: 48px;
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 4px; overflow: hidden;
+}
+.vm-card {
+  padding: 24px; background: rgba(255,255,255,0.03);
+}
+.vm-card h4 {
+  font-size: 9px; font-weight: 500; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--gold);
+  margin-bottom: 10px;
+}
+.vm-card p {
+  font-size: 13px; color: rgba(255,255,255,0.6); margin: 0; line-height: 1.65;
+}
+
+.about-right {
+  background: var(--cream);
+  padding: 100px 6vw;
+  display: flex; flex-direction: column; justify-content: center;
+  position: relative;
+}
+.timeline-label {
+  font-size: 10px; font-weight: 500; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--g5);
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 48px;
+}
+.timeline-label::before { content: ''; width: 28px; height: 1px; background: var(--g5); }
+.timeline { position: relative; padding-left: 24px; }
+.timeline::before {
+  content: ''; position: absolute; left: 0; top: 8px; bottom: 8px;
+  width: 1px; background: linear-gradient(to bottom, var(--g4), transparent);
+}
+.tl-item { margin-bottom: 36px; position: relative; }
+.tl-item::before {
+  content: ''; position: absolute;
+  left: -28px; top: 7px;
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--paper); border: 2px solid var(--g4);
+}
+.tl-item:first-child::before { background: var(--gold); border-color: var(--gold); }
+.tl-year {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 11px; font-weight: 600; color: var(--g4);
+  letter-spacing: 0.12em; margin-bottom: 4px;
+}
+.tl-item h4 {
+  font-size: 15px; font-weight: 500; color: var(--ink); margin-bottom: 4px;
+}
+.tl-item p { font-size: 13px; font-weight: 300; color: #5a6660; line-height: 1.65; }
+
+.values-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 12px; margin-top: 48px;
+}
+.val-card {
+  padding: 20px 22px;
+  background: var(--paper);
+  border: 1px solid rgba(13,47,31,0.08);
+  border-radius: 4px;
+  border-left: 3px solid var(--g4);
+  transition: border-left-color .2s, transform .2s;
+}
+.val-card:hover { border-left-color: var(--gold); transform: translateX(3px); }
+.val-card h4 {
+  font-size: 13px; font-weight: 600; color: var(--g2); margin-bottom: 4px;
+}
+.val-card p { font-size: 12px; font-weight: 300; color: #5a6660; line-height: 1.6; }
+
+/* ─────────────────────────────────────────────
+   DISCIPLINES — DARK, MONUMENTAL
+───────────────────────────────────────────── */
+#disciplines {
+  background: var(--g0);
+  padding: 120px 5vw;
+  position: relative; overflow: hidden;
+}
+#disciplines::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 70% 60% at 20% 50%, rgba(22,77,51,0.4) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 80% at 80% 50%, rgba(200,146,42,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+.disc-header {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  gap: 60px; margin-bottom: 80px;
+}
+.disc-header-left .section-tag {
+  font-size: 10px; font-weight: 400; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--gold);
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 20px;
+}
+.disc-header-left .section-tag::before { content: ''; width: 28px; height: 1px; background: var(--gold); }
+.disc-header-left h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(36px, 5vw, 68px);
+  font-weight: 300; color: #fff; line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+.disc-header-right {
+  font-size: 14px; font-weight: 300; color: rgba(255,255,255,0.4);
+  line-height: 1.8; max-width: 320px; flex-shrink: 0;
+}
+.disc-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 1px; background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.04);
+}
+.disc-card {
+  padding: 48px 36px;
+  background: var(--g0);
+  position: relative; overflow: hidden;
+  transition: background .3s;
+}
+.disc-card::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(22,77,51,0.5) 0%, transparent 70%);
+  opacity: 0; transition: opacity .4s;
+}
+.disc-card:hover::before { opacity: 1; }
+.disc-card:hover { background: rgba(22,77,51,0.2); }
+.disc-num-bg {
+  position: absolute; right: -10px; bottom: -20px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 120px; font-weight: 700; line-height: 1;
+  color: rgba(255,255,255,0.025); pointer-events: none;
+  user-select: none; transition: color .3s;
+}
+.disc-card:hover .disc-num-bg { color: rgba(200,146,42,0.05); }
+.disc-num-small {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 13px; font-weight: 400; color: var(--gold);
+  letter-spacing: 0.1em; margin-bottom: 32px;
+  display: flex; align-items: center; gap: 10px;
+}
+.disc-num-small::after { content: ''; flex: 1; height: 1px; background: rgba(200,146,42,0.2); }
+.disc-icon {
+  width: 44px; height: 44px; border-radius: 6px;
+  background: rgba(200,146,42,0.1);
+  border: 1px solid rgba(200,146,42,0.2);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 24px;
+  transition: background .3s, border-color .3s;
+}
+.disc-card:hover .disc-icon { background: rgba(200,146,42,0.2); border-color: rgba(200,146,42,0.4); }
+.disc-icon svg { width: 20px; height: 20px; }
+.disc-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px; font-weight: 400; color: #fff;
+  line-height: 1.3; margin-bottom: 16px;
+}
+.disc-card p {
+  font-size: 12.5px; font-weight: 300; color: rgba(255,255,255,0.45);
+  line-height: 1.75;
+}
+.disc-skills {
+  margin-top: 24px; display: flex; flex-wrap: wrap; gap: 6px;
+}
+.skill-pill {
+  font-size: 10px; font-weight: 400; letter-spacing: 0.06em;
+  padding: 4px 10px; border-radius: 20px;
+  border: 1px solid rgba(200,146,42,0.2);
+  color: rgba(200,146,42,0.7);
+  transition: border-color .2s, color .2s;
+}
+.disc-card:hover .skill-pill { border-color: rgba(200,146,42,0.4); color: var(--gold2); }
+
+/* ─────────────────────────────────────────────
+   MEMBERSHIP — LIGHT ARCHITECTURAL
+───────────────────────────────────────────── */
+#membership {
+  background: var(--paper);
+  padding: 120px 5vw;
+}
+.mem-head {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  gap: 60px; margin-bottom: 72px;
+}
+.mem-head-left .section-tag {
+  font-size: 10px; font-weight: 400; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--g4);
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 20px;
+}
+.mem-head-left .section-tag::before { content: ''; width: 28px; height: 1px; background: var(--g4); }
+.mem-head-left h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(34px, 4.5vw, 60px);
+  font-weight: 400; color: var(--g1); line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.mem-head-right {
+  font-size: 14px; font-weight: 300; color: #5a6660;
+  line-height: 1.85; max-width: 340px; flex-shrink: 0;
+}
+.tiers-row {
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  gap: 2px; background: rgba(13,47,31,0.06);
+  border: 1px solid rgba(13,47,31,0.06);
+  border-radius: 6px; overflow: hidden;
+  margin-bottom: 48px;
+}
+.tier {
+  background: var(--paper);
+  padding: 36px 24px 32px;
+  position: relative;
+  transition: background .25s, transform .25s;
+}
+.tier:hover { background: #fff; z-index: 2; transform: scaleY(1.02); }
+.tier.elite {
+  background: var(--g1);
+}
+.tier.elite:hover { background: var(--g2); }
+.elite-badge {
+  position: absolute; top: 0; left: 0; right: 0;
+  background: var(--gold);
+  font-size: 9px; font-weight: 700; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--g0);
+  text-align: center; padding: 5px;
+}
+.tier-letter {
+  width: 48px; height: 48px;
+  border-radius: 4px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px; font-weight: 600;
+  margin-bottom: 20px;
+  margin-top: 4px;
+}
+.tier:not(.elite) .tier-letter {
+  background: var(--mist); color: var(--g3);
+  border: 1px solid rgba(13,47,31,0.1);
+}
+.tier.elite .tier-letter {
+  background: rgba(200,146,42,0.15); color: var(--gold2);
+  border: 1px solid rgba(200,146,42,0.3);
+}
+.tier h3 {
+  font-size: 16px; font-weight: 600; margin-bottom: 8px;
+  color: var(--ink);
+}
+.tier.elite h3 { color: #fff; }
+.tier p { font-size: 12.5px; font-weight: 300; color: #5a6660; line-height: 1.65; }
+.tier.elite p { color: rgba(255,255,255,0.5); }
+.tier-divider {
+  height: 1px; background: rgba(13,47,31,0.08);
+  margin: 20px 0;
+}
+.tier.elite .tier-divider { background: rgba(255,255,255,0.08); }
+.tier-fee {
+  font-size: 11px; font-weight: 500; letter-spacing: 0.05em;
+  color: var(--g4);
+}
+.tier.elite .tier-fee { color: var(--gold2); }
+
+.mem-callout {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 2px;
+}
+.callout-card {
+  padding: 36px 40px;
+  background: var(--mist);
+  border-left: 4px solid var(--g4);
+  display: flex; gap: 24px; align-items: flex-start;
+}
+.callout-card:nth-child(2) { border-left-color: var(--gold); background: #faf5e8; }
+.callout-icon {
+  width: 40px; height: 40px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; font-size: 18px;
+  background: var(--g4); color: #fff;
+}
+.callout-card:nth-child(2) .callout-icon { background: var(--gold); }
+.callout-text h4 {
+  font-size: 14px; font-weight: 600; color: var(--g1); margin-bottom: 6px;
+}
+.callout-text p { font-size: 13px; font-weight: 300; color: #5a6660; line-height: 1.7; }
+
+/* ─────────────────────────────────────────────
+   SERVICES — CARD TRIO
+───────────────────────────────────────────── */
+#services {
+  background: var(--g1);
+  padding: 120px 5vw;
+  position: relative;
+}
+.svc-head {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 80px; margin-bottom: 72px; align-items: end;
+}
+.svc-head .section-tag {
+  font-size: 10px; font-weight: 400; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--gold);
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 20px;
+}
+.svc-head .section-tag::before { content: ''; width: 28px; height: 1px; background: var(--gold); }
+.svc-head h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(34px, 4.5vw, 60px);
+  font-weight: 300; color: #fff; line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.svc-head-right {
+  font-size: 14px; font-weight: 300; color: rgba(255,255,255,0.45);
+  line-height: 1.85;
+}
+.svc-grid {
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  gap: 2px; background: rgba(255,255,255,0.04);
+}
+.svc-panel {
+  background: var(--g1);
+  padding: 48px 40px;
+  position: relative; overflow: hidden;
+  transition: background .3s;
+}
+.svc-panel:hover { background: rgba(22,77,51,0.15); }
+.svc-panel::after {
+  content: ''; position: absolute;
+  width: 180px; height: 180px; border-radius: 50%;
+  background: rgba(200,146,42,0.05);
+  right: -40px; bottom: -40px;
+  transition: transform .4s;
+}
+.svc-panel:hover::after { transform: scale(1.3); }
+.svc-panel-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 64px; font-weight: 300; color: rgba(200,146,42,0.12);
+  line-height: 1; margin-bottom: 4px;
+  transition: color .3s;
+}
+.svc-panel:hover .svc-panel-num { color: rgba(200,146,42,0.22); }
+.svc-panel-bar {
+  width: 36px; height: 2px; background: var(--gold);
+  margin-bottom: 28px; transition: width .3s;
+}
+.svc-panel:hover .svc-panel-bar { width: 56px; }
+.svc-panel h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px; font-weight: 400; color: #fff; line-height: 1.2;
+  margin-bottom: 16px;
+}
+.svc-panel p {
+  font-size: 13.5px; font-weight: 300; color: rgba(255,255,255,0.45);
+  line-height: 1.8; margin-bottom: 28px;
+}
+.svc-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+.svc-tag {
+  font-size: 10.5px; font-weight: 400; letter-spacing: 0.05em;
+  padding: 5px 12px; border-radius: 2px;
+  border: 1px solid rgba(200,146,42,0.2);
+  color: rgba(200,146,42,0.65);
+  transition: border-color .2s, color .2s;
+}
+.svc-panel:hover .svc-tag { border-color: rgba(200,146,42,0.4); color: var(--gold2); }
+
+/* ─────────────────────────────────────────────
+   CTA BAND
+───────────────────────────────────────────── */
+#cta {
+  background: var(--cream);
+  padding: 120px 6vw;
+  display: grid; grid-template-columns: 1fr auto;
+  align-items: center; gap: 80px;
+  position: relative; overflow: hidden;
+}
+#cta::before {
+  content: 'JOIN';
+  position: absolute; right: -20px; top: 50%;
+  transform: translateY(-50%);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 240px; font-weight: 700; color: rgba(13,47,31,0.04);
+  line-height: 1; pointer-events: none;
+}
+.cta-left .section-tag {
+  font-size: 10px; font-weight: 400; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--g4);
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 20px;
+}
+.cta-left .section-tag::before { content: ''; width: 28px; height: 1px; background: var(--g4); }
+.cta-left h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(36px, 5vw, 72px);
+  font-weight: 300; color: var(--g1); line-height: 1.0;
+  letter-spacing: -0.03em; margin-bottom: 20px;
+}
+.cta-left h2 em { font-style: italic; color: var(--g4); }
+.cta-left p {
+  font-size: 15px; font-weight: 300; color: #5a6660; line-height: 1.8;
+  max-width: 480px;
+}
+.cta-right { display: flex; flex-direction: column; gap: 14px; flex-shrink: 0; }
+.btn-fill {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--g1); color: #fff;
+  padding: 16px 36px; border-radius: 2px;
+  font-size: 12px; font-weight: 500; letter-spacing: 0.1em;
+  text-transform: uppercase; text-decoration: none;
+  transition: background .25s, box-shadow .25s, transform .2s;
+  box-shadow: 0 6px 30px rgba(13,47,31,0.2);
+  white-space: nowrap;
+}
+.btn-fill:hover { background: var(--g2); box-shadow: 0 8px 40px rgba(13,47,31,0.3); transform: translateY(-2px); }
+.btn-outline-g {
+  display: inline-flex; align-items: center; gap: 8px; justify-content: center;
+  border: 1.5px solid rgba(13,47,31,0.2); color: var(--g3);
+  padding: 16px 36px; border-radius: 2px;
+  font-size: 12px; font-weight: 500; letter-spacing: 0.1em;
+  text-transform: uppercase; text-decoration: none;
+  transition: border-color .25s, color .25s;
+  white-space: nowrap;
+}
+.btn-outline-g:hover { border-color: var(--g3); color: var(--g1); }
+
+/* ─────────────────────────────────────────────
+   FOOTER
+───────────────────────────────────────────── */
+footer {
+  background: var(--g0);
+  padding: 80px 5vw 40px;
+}
+.footer-top {
+  display: grid; grid-template-columns: 2.2fr 1fr 1fr 1fr;
+  gap: 60px; padding-bottom: 56px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.footer-brand { }
+.footer-brand .brand-row {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 20px;
+}
+.footer-emblem {
+  width: 36px; height: 36px;
+  background: linear-gradient(135deg, var(--gold), var(--gold2));
+  border-radius: 3px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 700; font-size: 16px; color: var(--g0);
+}
+.footer-brand-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 16px; font-weight: 600; color: rgba(255,255,255,0.8);
+}
+.footer-brand p {
+  font-size: 13px; font-weight: 300; color: rgba(255,255,255,0.35);
+  line-height: 1.75; max-width: 280px; margin-bottom: 10px;
+}
+.footer-address {
+  font-size: 11.5px; font-weight: 300; color: rgba(255,255,255,0.2);
+  line-height: 1.65; margin-top: 12px;
+}
+.footer-col h4 {
+  font-size: 9.5px; font-weight: 500; letter-spacing: 0.16em;
+  text-transform: uppercase; color: rgba(255,255,255,0.25);
+  margin-bottom: 22px;
+}
+.footer-col ul { list-style: none; }
+.footer-col li { margin-bottom: 11px; }
+.footer-col a {
+  font-size: 13.5px; font-weight: 300; color: rgba(255,255,255,0.5);
+  text-decoration: none; transition: color .2s;
+}
+.footer-col a:hover { color: var(--gold2); }
+.footer-bottom {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-top: 32px; gap: 20px;
+}
+.footer-bottom p { font-size: 12px; color: rgba(255,255,255,0.2); }
+.footer-gold-line {
+  height: 2px; background: linear-gradient(90deg, var(--gold), transparent);
+  margin-bottom: 0;
+}
+
+/* ─────────────────────────────────────────────
+   SCROLL ANIMATIONS
+───────────────────────────────────────────── */
+.reveal {
+  opacity: 0; transform: translateY(36px);
+  transition: opacity .75s cubic-bezier(0.16,1,0.3,1), transform .75s cubic-bezier(0.16,1,0.3,1);
+}
+.reveal.in { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: .1s; }
+.reveal-delay-2 { transition-delay: .2s; }
+.reveal-delay-3 { transition-delay: .3s; }
+.reveal-delay-4 { transition-delay: .4s; }
+.reveal-left {
+  opacity: 0; transform: translateX(-36px);
+  transition: opacity .75s cubic-bezier(0.16,1,0.3,1), transform .75s cubic-bezier(0.16,1,0.3,1);
+}
+.reveal-left.in { opacity: 1; transform: translateX(0); }
+.reveal-right {
+  opacity: 0; transform: translateX(36px);
+  transition: opacity .75s cubic-bezier(0.16,1,0.3,1), transform .75s cubic-bezier(0.16,1,0.3,1);
+}
+.reveal-right.in { opacity: 1; transform: translateX(0); }
+
+/* ─────────────────────────────────────────────
+   RESPONSIVE
+───────────────────────────────────────────── */
+@media (max-width: 1100px) {
+  .disc-grid { grid-template-columns: 1fr 1fr; }
+  .tiers-row { grid-template-columns: 1fr 1fr 1fr; }
+  .svc-grid { grid-template-columns: 1fr 1fr; }
+  .svc-panel:last-child { grid-column: span 2; }
+  #about { grid-template-columns: 1fr; }
+  .about-right { padding-top: 60px; }
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; }
+}
+@media (max-width: 768px) {
+  nav { padding: 0 5vw; }
+  .nav-links { display: none; }
+  #hero { padding: 0 5vw 160px; }
+  .hero-stats-bar { display: none; }
+  .hero-bottom { flex-direction: column; align-items: flex-start; gap: 28px; }
+  .disc-grid { grid-template-columns: 1fr; }
+  .tiers-row { grid-template-columns: 1fr 1fr; }
+  .svc-grid { grid-template-columns: 1fr; }
+  .svc-panel:last-child { grid-column: auto; }
+  #cta { grid-template-columns: 1fr; gap: 40px; }
+  #cta::before { display: none; }
+  .mem-callout { grid-template-columns: 1fr; }
+  .disc-header { flex-direction: column; gap: 28px; }
+  .mem-head { flex-direction: column; gap: 24px; }
+  .svc-head { grid-template-columns: 1fr; gap: 24px; }
+  .footer-top { grid-template-columns: 1fr; }
+  .values-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">
+    <div class="logo-emblem">K</div>
+    <div class="logo-wordmark">
+      KAPM
+      <span class="logo-sub">Kenya Association of Project Managers</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#disciplines">Disciplines</a></li>
+    <li><a href="#membership">Membership</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#membership" class="nav-join">Join KAPM</a>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-glow glow-1"></div>
+  <div class="hero-glow glow-2"></div>
+
+  <!-- Particles -->
+  <div class="particles" id="particles"></div>
+
+  <div class="hero-rail">Nairobi, Kenya · Est. 14 October 2011 · Professional Standards</div>
+
+  <div class="hero-year">2011</div>
+
+  <div class="hero-content">
+    <div class="hero-tag">Kenya's Premier Project Management Body</div>
+
+    <h1 class="hero-h1">
+      <span class="line"><span>Empowering</span></span>
+      <span class="line"><span><em>Project Managers</em></span></span>
+      <span class="line"><span>Across Africa</span></span>
+    </h1>
+
+    <div class="hero-bottom">
+      <p class="hero-desc">
+        Kenya's leading professional body for project planning and management —
+        <strong>setting standards, shaping careers</strong>, and driving sustainable
+        development across East Africa since 2011.
+      </p>
+      <div class="hero-cta">
+        <a href="#membership" class="cta-primary">
+          Become a Member
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </a>
+        <a href="#about" class="cta-secondary">Learn More</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-stats-bar">
+    <div class="hero-stat">
+      <div class="stat-num">2011</div>
+      <div class="stat-info">
+        <strong>Year Founded</strong>
+        <span>14 October · Nairobi</span>
+      </div>
+    </div>
+    <div class="hero-stat">
+      <div class="stat-num">4</div>
+      <div class="stat-info">
+        <strong>Knowledge Disciplines</strong>
+        <span>Finance · M&E · PMIS · Design</span>
+      </div>
+    </div>
+    <div class="hero-stat">
+      <div class="stat-num">5</div>
+      <div class="stat-info">
+        <strong>Membership Tiers</strong>
+        <span>Associate to Corporate</span>
+      </div>
+    </div>
+    <div class="hero-stat">
+      <div class="stat-num">10</div>
+      <div class="stat-info">
+        <strong>Days to Certificate</strong>
+        <span>From application fee</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-inner">
+    <span class="marquee-item">Professional Certification</span>
+    <span class="marquee-item">Project Finance</span>
+    <span class="marquee-item">Monitoring & Evaluation</span>
+    <span class="marquee-item">PMIS</span>
+    <span class="marquee-item">PM Consultancy</span>
+    <span class="marquee-item">Quarterly Journal</span>
+    <span class="marquee-item">Capacity Building</span>
+    <span class="marquee-item">East Africa Leadership</span>
+    <span class="marquee-item">Professional Certification</span>
+    <span class="marquee-item">Project Finance</span>
+    <span class="marquee-item">Monitoring & Evaluation</span>
+    <span class="marquee-item">PMIS</span>
+    <span class="marquee-item">PM Consultancy</span>
+    <span class="marquee-item">Quarterly Journal</span>
+    <span class="marquee-item">Capacity Building</span>
+    <span class="marquee-item">East Africa Leadership</span>
+  </div>
+</div>
+
+<!-- ═══ ABOUT ═══ -->
+<section id="about">
+  <div class="about-left reveal-left">
+    <div class="about-year-block">
+      <div class="big-year">14+</div>
+      <div class="year-label">Years of Professional Leadership</div>
+    </div>
+    <div class="section-tag">About KAPM</div>
+    <h2>A Professional Body Built for Kenya's Future</h2>
+    <p>The Kenya Association of Project Managers (KAPM) came into existence on 14 October 2011 as the professional body responsible for monitoring and evaluating the conduct of project managers and project management firms across Kenya.</p>
+    <p>Managed by a board of trustees through a secretariat in Nairobi, KAPM provides professional services in project planning and management across public and private sectors — in pursuit of sustainable socio-economic development.</p>
+    <div class="vm-strip">
+      <div class="vm-card">
+        <h4>Vision</h4>
+        <p>To be the market leader in the practice of project management in Africa.</p>
+      </div>
+      <div class="vm-card">
+        <h4>Mission</h4>
+        <p>To facilitate quality PM training, research, and certification of competent project managers.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="about-right reveal-right">
+    <div class="timeline-label">Organisation Timeline</div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-year">2011</div>
+        <h4>Foundation</h4>
+        <p>KAPM established on 14 October 2011 in Nairobi as Kenya's first dedicated project management professional body.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2013</div>
+        <h4>Certification Launch</h4>
+        <p>Launch of structured certification programmes across the four knowledge disciplines.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2016</div>
+        <h4>Quarterly Journal</h4>
+        <p>Inaugural issue of the KAPM quarterly research journal on PM practice in East Africa.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2020</div>
+        <h4>Corporate Membership</h4>
+        <p>Introduction of the Corporate membership tier, extending KAPM's reach into organisations across all sectors.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2025</div>
+        <h4>Regional Expansion</h4>
+        <p>Continued growth with an expanding network of certified professionals across East Africa.</p>
+      </div>
+    </div>
+
+    <div class="values-grid" style="margin-top:48px;">
+      <div class="val-card">
+        <h4>Professionalism</h4>
+        <p>Upholding the highest standards of conduct and practice.</p>
+      </div>
+      <div class="val-card">
+        <h4>Integrity</h4>
+        <p>Transparency and accountability in all our operations.</p>
+      </div>
+      <div class="val-card">
+        <h4>Excellence</h4>
+        <p>Continuous improvement in service delivery and certification.</p>
+      </div>
+      <div class="val-card">
+        <h4>Innovation</h4>
+        <p>Embracing new PM methodologies and emerging technologies.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ DISCIPLINES ═══ -->
+<section id="disciplines">
+  <div class="disc-header reveal">
+    <div class="disc-header-left">
+      <div class="section-tag">Our Focus</div>
+      <h2>Four Knowledge<br>Disciplines</h2>
+    </div>
+    <p class="disc-header-right">The pillars of KAPM's standards, training, and certification — spanning the full spectrum of modern project management practice in Kenya and East Africa.</p>
+  </div>
+
+  <div class="disc-grid">
+    <div class="disc-card reveal reveal-delay-1">
+      <div class="disc-num-bg">01</div>
+      <div class="disc-num-small">01</div>
+      <div class="disc-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--gold2)" stroke-width="1.5" stroke-linecap="round">
+          <path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/>
+        </svg>
+      </div>
+      <h3>Project Finance</h3>
+      <p>Mastering budgeting, cost management, and financial accountability across public and private sector projects of all scales.</p>
+      <div class="disc-skills">
+        <span class="skill-pill">Budgeting</span>
+        <span class="skill-pill">Cost Control</span>
+        <span class="skill-pill">Financial Risk</span>
+      </div>
+    </div>
+
+    <div class="disc-card reveal reveal-delay-2">
+      <div class="disc-num-bg">02</div>
+      <div class="disc-num-small">02</div>
+      <div class="disc-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--gold2)" stroke-width="1.5" stroke-linecap="round">
+          <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+        </svg>
+      </div>
+      <h3>Project Monitoring &amp; Evaluation</h3>
+      <p>Ensuring measurable outcomes through rigorous tracking, reporting, and evidence-based assessment of project performance.</p>
+      <div class="disc-skills">
+        <span class="skill-pill">Frameworks</span>
+        <span class="skill-pill">Impact Assessment</span>
+        <span class="skill-pill">Reporting</span>
+      </div>
+    </div>
+
+    <div class="disc-card reveal reveal-delay-3">
+      <div class="disc-num-bg">03</div>
+      <div class="disc-num-small">03</div>
+      <div class="disc-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--gold2)" stroke-width="1.5" stroke-linecap="round">
+          <rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>
+        </svg>
+      </div>
+      <h3>Project Management Information Systems</h3>
+      <p>Leveraging technology and data systems to drive transparency, communication, and efficient project delivery.</p>
+      <div class="disc-skills">
+        <span class="skill-pill">Data Systems</span>
+        <span class="skill-pill">Digital Tools</span>
+        <span class="skill-pill">Transparency</span>
+      </div>
+    </div>
+
+    <div class="disc-card reveal reveal-delay-4">
+      <div class="disc-num-bg">04</div>
+      <div class="disc-num-small">04</div>
+      <div class="disc-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--gold2)" stroke-width="1.5" stroke-linecap="round">
+          <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/>
+        </svg>
+      </div>
+      <h3>Project Design, Planning &amp; Implementation</h3>
+      <p>End-to-end project lifecycle management — from needs assessment and scoping to successful delivery and closeout.</p>
+      <div class="disc-skills">
+        <span class="skill-pill">Lifecycle Mgmt</span>
+        <span class="skill-pill">Scoping</span>
+        <span class="skill-pill">Delivery</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MEMBERSHIP ═══ -->
+<section id="membership">
+  <div class="mem-head reveal">
+    <div class="mem-head-left">
+      <div class="section-tag">Membership</div>
+      <h2>Find Your Place<br>in KAPM</h2>
+    </div>
+    <p class="mem-head-right">Open to individual professionals at every career stage and to organisations across all sectors — from students embarking on their journey to seasoned executives.</p>
+  </div>
+
+  <div class="tiers-row reveal">
+    <div class="tier">
+      <div class="tier-letter">A</div>
+      <h3>Associate</h3>
+      <p>Certificate/diploma holders and undergraduate students in Project Planning &amp; Management.</p>
+      <div class="tier-divider"></div>
+      <div class="tier-fee">KES 1,000 application</div>
+    </div>
+    <div class="tier">
+      <div class="tier-letter">F</div>
+      <h3>Full Member</h3>
+      <p>Graduates in Project Planning &amp; Management or equivalent recognised by the KAPM board.</p>
+      <div class="tier-divider"></div>
+      <div class="tier-fee">Annual subscription</div>
+    </div>
+    <div class="tier elite">
+      <div class="elite-badge">Most Prestigious</div>
+      <div class="tier-letter" style="margin-top:24px;">Fe</div>
+      <h3>Fellow</h3>
+      <p>Master's degree holders with 5+ years of practice and 3+ years as an active KAPM member.</p>
+      <div class="tier-divider"></div>
+      <div class="tier-fee">By board approval</div>
+    </div>
+    <div class="tier">
+      <div class="tier-letter">H</div>
+      <h3>Honorary</h3>
+      <p>Individuals who have rendered conspicuous service to KAPM or the Republic of Kenya.</p>
+      <div class="tier-divider"></div>
+      <div class="tier-fee">Board elected</div>
+    </div>
+    <div class="tier">
+      <div class="tier-letter">C</div>
+      <h3>Corporate</h3>
+      <p>Organisations with at least 3 qualified PM professionals and active project management work.</p>
+      <div class="tier-divider"></div>
+      <div class="tier-fee">KES 20,000 application</div>
+    </div>
+  </div>
+
+  <div class="mem-callout reveal">
+    <div class="callout-card">
+      <div class="callout-icon">✓</div>
+      <div class="callout-text">
+        <h4>Certificate within 10 Working Days</h4>
+        <p>Upon verification of your application fee, your membership certificate is issued within 10 working days. All members are bound by the KAPM Constitution, Rules, and General Standing Orders.</p>
+      </div>
+    </div>
+    <div class="callout-card">
+      <div class="callout-icon">★</div>
+      <div class="callout-text">
+        <h4>Corporate Membership Requirements</h4>
+        <p>Corporate members must demonstrate active project management work and maintain at least 3 qualified PM professionals on staff to maintain good standing with the association.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SERVICES ═══ -->
+<section id="services">
+  <div class="svc-head reveal">
+    <div>
+      <div class="section-tag">What We Offer</div>
+      <h2>Services &amp;<br>Programmes</h2>
+    </div>
+    <p class="svc-head-right">From professional certification and CPD training to consultancy and research publications — KAPM equips Kenya's project managers to lead with excellence.</p>
+  </div>
+
+  <div class="svc-grid">
+    <div class="svc-panel reveal reveal-delay-1">
+      <div class="svc-panel-num">01</div>
+      <div class="svc-panel-bar"></div>
+      <h3>Training &amp; Certification</h3>
+      <p>Comprehensive certification programmes across KAPM's four disciplines. Our globally competitive credentials open doors to diverse career opportunities across public, private, and NGO sectors.</p>
+      <div class="svc-tags">
+        <span class="svc-tag">Professional Certification</span>
+        <span class="svc-tag">CPD Workshops</span>
+        <span class="svc-tag">Capacity Building</span>
+        <span class="svc-tag">Online Learning</span>
+      </div>
+    </div>
+
+    <div class="svc-panel reveal reveal-delay-2">
+      <div class="svc-panel-num">02</div>
+      <div class="svc-panel-bar"></div>
+      <h3>PM Consultancy</h3>
+      <p>Our highly qualified consultants support organisations in managing complex projects. We specialise in organisational development, M&E frameworks, and strategic implementation for donors and governments.</p>
+      <div class="svc-tags">
+        <span class="svc-tag">Project Design</span>
+        <span class="svc-tag">M&E Frameworks</span>
+        <span class="svc-tag">Donor Programmes</span>
+        <span class="svc-tag">Org Development</span>
+      </div>
+    </div>
+
+    <div class="svc-panel reveal reveal-delay-3">
+      <div class="svc-panel-num">03</div>
+      <div class="svc-panel-bar"></div>
+      <h3>Publications &amp; Research</h3>
+      <p>KAPM publishes a quarterly journal on project management practices and emerging trends in East Africa, alongside regular research documents, online publications, and professional development resources.</p>
+      <div class="svc-tags">
+        <span class="svc-tag">Quarterly Journal</span>
+        <span class="svc-tag">Research Papers</span>
+        <span class="svc-tag">Online Publications</span>
+        <span class="svc-tag">Member Resources</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA ═══ -->
+<section id="cta">
+  <div class="cta-left reveal-left">
+    <div class="section-tag">Get Started</div>
+    <h2>Ready to Join<br><em>KAPM?</em></h2>
+    <p>Take the next step in your project management career. Individual membership starts at KES 1,000 — your certificate arrives within 10 working days of application fee verification.</p>
+  </div>
+  <div class="cta-right reveal-right">
+    <a href="#membership" class="btn-fill">
+      Apply for Membership
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+    <a href="#contact" class="btn-outline-g">Contact the Secretariat</a>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer id="contact">
+  <div class="footer-gold-line"></div>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="brand-row">
+        <div class="footer-emblem">K</div>
+        <span class="footer-brand-name">KAPM</span>
+      </div>
+      <p>Kenya Association of Project Managers — empowering professionals to lead with excellence across East Africa and beyond.</p>
+      <p class="footer-address">
+        Buruburu Business Complex, 2nd Floor<br>
+        Mumias South Road, Nairobi, Kenya<br>
+        Est. 14 October 2011
+      </p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Organisation</h4>
+      <ul>
+        <li><a href="#about">About KAPM</a></li>
+        <li><a href="#disciplines">Disciplines</a></li>
+        <li><a href="#membership">Membership</a></li>
+        <li><a href="#">Board of Trustees</a></li>
+        <li><a href="#">KAPM Constitution</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#">Training &amp; Certification</a></li>
+        <li><a href="#">PM Consultancy</a></li>
+        <li><a href="#">Quarterly Journal</a></li>
+        <li><a href="#">Member Directory</a></li>
+        <li><a href="#">CPD Programmes</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Connect</h4>
+      <ul>
+        <li><a href="#">Apply for Membership</a></li>
+        <li><a href="#">Contact Secretariat</a></li>
+        <li><a href="#">Annual General Meeting</a></li>
+        <li><a href="#">Online Publications</a></li>
+        <li><a href="#">kapm.or.ke</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 Kenya Association of Project Managers. All rights reserved.</p>
+    <p>Registered in Kenya — 14 October 2011</p>
+  </div>
+</footer>
+
+<script>
+/* ── Particles ── */
+const pContainer = document.getElementById('particles');
+for (let i = 0; i < 28; i++) {
+  const p = document.createElement('div');
+  p.classList.add('particle');
+  p.style.left = Math.random() * 100 + '%';
+  p.style.bottom = Math.random() * 30 + '%';
+  p.style.setProperty('--dur', (6 + Math.random() * 10) + 's');
+  p.style.setProperty('--delay', (Math.random() * 12) + 's');
+  p.style.width = p.style.height = (1 + Math.random() * 2.5) + 'px';
+  pContainer.appendChild(p);
+}
+
+/* ── Scroll Reveal ── */
+const ro = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => ro.observe(el));
+
+/* ── Nav scroll tint ── */
+const nav = document.querySelector('nav');
+window.addEventListener('scroll', () => {
+  nav.style.background = window.scrollY > 60
+    ? 'rgba(6,15,11,0.97)'
+    : 'rgba(6,15,11,0.88)';
+});
+</script>
+</body>
+</html>

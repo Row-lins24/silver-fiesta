@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Training Institute Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --green-dark:  #2d5a3d;
+      --green-mid:   #3d7a52;
+      --green-light: #5a9e6f;
+      --green-pale:  #e8f2eb;
+      --green-mist:  #f0f7f2;
+      --cream:       #faf7f0;
+      --cream-dark:  #f0ead8;
+      --text-dark:   #1e3028;
+      --text-mid:    #4a6355;
+      --text-light:  #7a9585;
+      --white:       #ffffff;
+      --border:      #d4e6d9;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      width: 230px; min-height: 100vh;
+      background: var(--green-dark);
+      display: flex; flex-direction: column;
+      flex-shrink: 0;
+    }
+    .sidebar-brand {
+      padding: 2rem 1.5rem 1.5rem;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .brand-icon {
+      width: 38px; height: 38px;
+      background: var(--green-light); border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; margin-bottom: 0.8rem;
+    }
+    .brand-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; color: var(--cream); line-height: 1.2;
+    }
+    .brand-sub {
+      font-size: 0.68rem; color: var(--green-light);
+      letter-spacing: 0.08em; text-transform: uppercase; margin-top: 0.2rem;
+    }
+    .sidebar-nav { padding: 1.5rem 0; flex: 1; }
+    .nav-label {
+      font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: rgba(255,255,255,0.3); padding: 0 1.5rem;
+      margin-bottom: 0.5rem; margin-top: 1.2rem;
+    }
+    .nav-item {
+      display: flex; align-items: center; gap: 0.8rem;
+      padding: 0.7rem 1.5rem; color: rgba(255,255,255,0.6);
+      font-size: 0.85rem; cursor: pointer;
+      transition: all 0.2s; border-left: 3px solid transparent;
+    }
+    .nav-item:hover { color: var(--cream); background: rgba(255,255,255,0.05); }
+    .nav-item.active {
+      color: var(--cream); background: rgba(255,255,255,0.08);
+      border-left-color: var(--green-light);
+    }
+    .nav-icon { font-size: 1rem; width: 20px; text-align: center; }
+    .sidebar-footer {
+      padding: 1.2rem 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    .user-pill { display: flex; align-items: center; gap: 0.7rem; }
+    .user-avatar {
+      width: 32px; height: 32px; background: var(--green-light);
+      border-radius: 50%; display: flex; align-items: center;
+      justify-content: center; font-size: 0.85rem; color: white;
+      font-weight: 500; flex-shrink: 0;
+    }
+    .user-name { font-size: 0.8rem; color: var(--cream); }
+    .user-role { font-size: 0.65rem; color: var(--green-light); }
+
+    /* MAIN */
+    .main { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+    .topbar {
+      background: var(--white); border-bottom: 1px solid var(--border);
+      padding: 1rem 2rem;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .topbar-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; color: var(--green-dark);
+    }
+    .topbar-sub { font-size: 0.75rem; color: var(--text-light); margin-top: 0.1rem; }
+    .topbar-actions { display: flex; gap: 0.8rem; align-items: center; }
+    .topbar-badge {
+      background: var(--green-pale); color: var(--green-dark);
+      font-size: 0.7rem; padding: 0.3rem 0.8rem;
+      border-radius: 20px; font-weight: 500;
+    }
+    .topbar-date { font-size: 0.75rem; color: var(--text-light); }
+
+    /* CONTENT */
+    .content { flex: 1; overflow-y: auto; padding: 2rem; background: var(--cream); }
+
+    /* TABS */
+    .tab-row {
+      display: flex; gap: 0.5rem; margin-bottom: 2rem;
+      border-bottom: 2px solid var(--border);
+    }
+    .tab {
+      padding: 0.6rem 1.2rem; font-size: 0.8rem; font-weight: 500;
+      color: var(--text-light); cursor: pointer;
+      border-bottom: 2px solid transparent; margin-bottom: -2px;
+      transition: all 0.2s;
+    }
+    .tab:hover { color: var(--green-mid); }
+    .tab.active { color: var(--green-dark); border-bottom-color: var(--green-dark); }
+
+    /* STAT CARDS */
+    .stat-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 1rem; margin-bottom: 2rem;
+    }
+    .stat-card {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 10px; padding: 1.3rem 1.4rem;
+      position: relative; overflow: hidden;
+      animation: fadeUp 0.5s ease both;
+    }
+    .stat-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0;
+      height: 3px; background: var(--green-light);
+    }
+    .stat-card:nth-child(1) { animation-delay: 0.05s; }
+    .stat-card:nth-child(2) { animation-delay: 0.10s; }
+    .stat-card:nth-child(3) { animation-delay: 0.15s; }
+    .stat-card:nth-child(4) { animation-delay: 0.20s; }
+    .stat-label {
+      font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--text-light); margin-bottom: 0.6rem;
+    }
+    .stat-value {
+      font-family: 'Playfair Display', serif; font-size: 2rem;
+      color: var(--green-dark); line-height: 1; margin-bottom: 0.4rem;
+    }
+    .stat-change { font-size: 0.72rem; color: var(--green-light); display: flex; align-items: center; gap: 0.3rem; }
+    .stat-change.down { color: #c0716a; }
+    .stat-icon { position: absolute; top: 1.3rem; right: 1.4rem; font-size: 1.5rem; opacity: 0.15; }
+
+    /* LAYOUT */
+    .two-col   { display: grid; grid-template-columns: 1fr 1fr;  gap: 1.2rem; margin-bottom: 1.2rem; }
+    .main-side { display: grid; grid-template-columns: 2fr 1fr;  gap: 1.2rem; margin-bottom: 1.2rem; }
+
+    /* PANELS */
+    .panel {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 10px; overflow: hidden;
+      animation: fadeUp 0.5s ease 0.25s both;
+    }
+    .panel-header {
+      padding: 1.1rem 1.4rem; border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+      background: var(--green-mist);
+    }
+    .panel-title { font-size: 0.85rem; font-weight: 600; color: var(--green-dark); display: flex; align-items: center; gap: 0.5rem; }
+    .panel-action { font-size: 0.7rem; color: var(--green-mid); cursor: pointer; }
+    .panel-action:hover { text-decoration: underline; }
+    .panel-body { padding: 1.2rem 1.4rem; }
+
+    /* COURSE TABLE */
+    .course-table { width: 100%; border-collapse: collapse; }
+    .course-table th {
+      font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--text-light); text-align: left;
+      padding: 0 0 0.7rem; border-bottom: 1px solid var(--border);
+    }
+    .course-table td {
+      padding: 0.75rem 0; font-size: 0.82rem;
+      border-bottom: 1px solid var(--green-mist); vertical-align: middle;
+    }
+    .course-table tr:last-child td { border-bottom: none; }
+    .course-name { font-weight: 500; color: var(--text-dark); }
+    .course-dept { font-size: 0.7rem; color: var(--text-light); margin-top: 0.1rem; }
+    .status-pill {
+      font-size: 0.65rem; padding: 0.25rem 0.65rem;
+      border-radius: 20px; font-weight: 500; display: inline-block;
+    }
+    .status-active   { background: var(--green-pale); color: var(--green-dark); }
+    .status-overdue  { background: #fde8e6; color: #c05050; }
+    .status-upcoming { background: #fef4e6; color: #b07030; }
+
+    /* PROGRESS */
+    .progress-wrap { margin-bottom: 1rem; }
+    .progress-top {
+      display: flex; justify-content: space-between;
+      font-size: 0.78rem; margin-bottom: 0.4rem; color: var(--text-mid);
+    }
+    .progress-pct { font-weight: 600; color: var(--green-dark); }
+    .progress-track {
+      height: 7px; background: var(--green-pale);
+      border-radius: 10px; overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%; background: var(--green-light);
+      border-radius: 10px; transition: width 1s ease;
+    }
+    .progress-fill.amber { background: #d4a040; }
+    .progress-fill.red   { background: #c06060; }
+
+    /* CERT LIST */
+    .cert-item {
+      display: flex; align-items: center; gap: 0.9rem;
+      padding: 0.8rem 0; border-bottom: 1px solid var(--green-mist);
+    }
+    .cert-item:last-child { border-bottom: none; }
+    .cert-dot {
+      width: 36px; height: 36px; border-radius: 8px;
+      background: var(--green-pale);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; flex-shrink: 0;
+    }
+    .cert-name { font-size: 0.82rem; font-weight: 500; color: var(--text-dark); }
+    .cert-meta { font-size: 0.7rem; color: var(--text-light); margin-top: 0.1rem; }
+    .cert-badge {
+      margin-left: auto; font-size: 0.65rem;
+      padding: 0.2rem 0.6rem; border-radius: 20px; white-space: nowrap;
+    }
+    .cert-valid    { background: var(--green-pale); color: var(--green-dark); }
+    .cert-expiring { background: #fef4e6; color: #b07030; }
+    .cert-expired  { background: #fde8e6; color: #c05050; }
+
+    /* FACULTY */
+    .faculty-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-bottom: 1rem; }
+    .faculty-card {
+      background: var(--green-mist); border: 1px solid var(--border);
+      border-radius: 8px; padding: 0.9rem;
+    }
+    .faculty-top { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.7rem; }
+    .faculty-av {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: var(--green-light);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.8rem; color: white; font-weight: 600; flex-shrink: 0;
+    }
+    .faculty-name { font-size: 0.8rem; font-weight: 600; color: var(--text-dark); }
+    .faculty-dept { font-size: 0.68rem; color: var(--text-light); }
+    .faculty-stat { display: flex; justify-content: space-between; }
+    .fstat { text-align: center; }
+    .fstat-num { font-size: 1rem; font-weight: 600; color: var(--green-dark); }
+    .fstat-lbl  { font-size: 0.6rem; color: var(--text-light); }
+
+    /* STUDENT ROWS */
+    .student-row {
+      display: flex; align-items: center; gap: 1rem;
+      padding: 0.75rem 0; border-bottom: 1px solid var(--green-mist);
+    }
+    .student-row:last-child { border-bottom: none; }
+    .student-av {
+      width: 30px; height: 30px; border-radius: 50%;
+      background: var(--green-pale);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem; color: var(--green-dark); font-weight: 600; flex-shrink: 0;
+    }
+    .student-info { flex: 1; }
+    .student-name   { font-size: 0.8rem; font-weight: 500; }
+    .student-course { font-size: 0.68rem; color: var(--text-light); }
+    .student-bar { width: 100px; }
+    .student-pct { font-size: 0.75rem; font-weight: 600; color: var(--green-dark); min-width: 36px; text-align: right; }
+
+    /* BAR CHART */
+    .bar-chart { display: flex; align-items: flex-end; gap: 6px; height: 80px; }
+    .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .bar {
+      width: 100%; background: var(--green-light);
+      border-radius: 3px 3px 0 0;
+    }
+    .bar.light { background: var(--green-pale); border: 1px solid var(--border); }
+    .bar-lbl { font-size: 0.6rem; color: var(--text-light); }
+
+    /* ALERTS */
+    .alert-item {
+      display: flex; gap: 0.7rem; padding: 0.7rem 0;
+      border-bottom: 1px solid var(--green-mist); align-items: flex-start;
+    }
+    .alert-item:last-child { border-bottom: none; }
+    .alert-dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 5px; flex-shrink: 0; }
+    .alert-dot.warn   { background: #d4a040; }
+    .alert-dot.info   { background: var(--green-light); }
+    .alert-dot.danger { background: #c06060; }
+    .alert-text { font-size: 0.78rem; color: var(--text-mid); line-height: 1.4; }
+    .alert-time { font-size: 0.65rem; color: var(--text-light); margin-top: 0.2rem; }
+
+    /* ANIMATION */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-icon">🎓</div>
+    <div class="brand-name">TechSkills Institute</div>
+    <div class="brand-sub">Training Dashboard</div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-label">Main</div>
+    <div class="nav-item active"><span class="nav-icon">📊</span> Overview</div>
+    <div class="nav-item"><span class="nav-icon">📚</span> Courses</div>
+    <div class="nav-item"><span class="nav-icon">🎓</span> Students</div>
+    <div class="nav-label">Management</div>
+    <div class="nav-item"><span class="nav-icon">🏅</span> Certifications</div>
+    <div class="nav-item"><span class="nav-icon">👩‍🏫</span> Faculty</div>
+    <div class="nav-item"><span class="nav-icon">🗓️</span> Schedule</div>
+    <div class="nav-label">Reports</div>
+    <div class="nav-item"><span class="nav-icon">📈</span> Analytics</div>
+    <div class="nav-item"><span class="nav-icon">⚙️</span> Settings</div>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="user-pill">
+      <div class="user-avatar">AM</div>
+      <div>
+        <div class="user-name">Admin Manager</div>
+        <div class="user-role">Administrator</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="topbar">
+    <div>
+      <div class="topbar-title">Dashboard Overview</div>
+      <div class="topbar-sub">Academic Term: January – June 2025</div>
+    </div>
+    <div class="topbar-actions">
+      <span class="topbar-badge">📅 Term 1 Active</span>
+      <span class="topbar-date">Wednesday, 4 March 2025</span>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- TABS -->
+    <div class="tab-row">
+      <div class="tab active">All Modules</div>
+      <div class="tab">Course & Content</div>
+      <div class="tab">Certifications</div>
+      <div class="tab">Student Portals</div>
+      <div class="tab">Faculty & Resources</div>
+    </div>
+
+    <!-- STAT CARDS -->
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-icon">📚</div>
+        <div class="stat-label">Active Courses</div>
+        <div class="stat-value">24</div>
+        <div class="stat-change">▲ 3 added this term</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🏅</div>
+        <div class="stat-label">Certifications Issued</div>
+        <div class="stat-value">187</div>
+        <div class="stat-change">▲ 12 this month</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🎓</div>
+        <div class="stat-label">Enrolled Students</div>
+        <div class="stat-value">346</div>
+        <div class="stat-change">▲ 28 new enrolments</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">👩‍🏫</div>
+        <div class="stat-label">Active Faculty</div>
+        <div class="stat-value">18</div>
+        <div class="stat-change down">▼ 1 on leave</div>
+      </div>
+    </div>
+
+    <!-- ROW 1: Course Management + Alerts -->
+    <div class="main-side">
+      <!-- MODULE 1: Course & Content -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">📚 Course &amp; Content Management</div>
+          <span class="panel-action">View all →</span>
+        </div>
+        <div class="panel-body">
+          <table class="course-table">
+            <thead>
+              <tr>
+                <th>Course</th>
+                <th>Enrolled</th>
+                <th>Completion</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><div class="course-name">Electrical Installation</div><div class="course-dept">Technical Skills</div></td>
+                <td>42</td>
+                <td><div class="progress-track" style="width:90px"><div class="progress-fill" style="width:78%"></div></div></td>
+                <td><span class="status-pill status-active">Active</span></td>
+              </tr>
+              <tr>
+                <td><div class="course-name">Business Management</div><div class="course-dept">Business &amp; Admin</div></td>
+                <td>38</td>
+                <td><div class="progress-track" style="width:90px"><div class="progress-fill" style="width:60%"></div></div></td>
+                <td><span class="status-pill status-active">Active</span></td>
+              </tr>
+              <tr>
+                <td><div class="course-name">Automotive Repair</div><div class="course-dept">Technical Skills</div></td>
+                <td>29</td>
+                <td><div class="progress-track" style="width:90px"><div class="progress-fill amber" style="width:35%"></div></div></td>
+                <td><span class="status-pill status-overdue">Overdue</span></td>
+              </tr>
+              <tr>
+                <td><div class="course-name">ICT &amp; Software</div><div class="course-dept">Technology</div></td>
+                <td>55</td>
+                <td><div class="progress-track" style="width:90px"><div class="progress-fill" style="width:90%"></div></div></td>
+                <td><span class="status-pill status-active">Active</span></td>
+              </tr>
+              <tr>
+                <td><div class="course-name">Fashion &amp; Textile</div><div class="course-dept">Textile Design</div></td>
+                <td>22</td>
+                <td><div class="progress-track" style="width:90px"><div class="progress-fill" style="width:10%"></div></div></td>
+                <td><span class="status-pill status-upcoming">Upcoming</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ALERTS -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">🔔 Live Alerts</div>
+        </div>
+        <div class="panel-body">
+          <div class="alert-item">
+            <div class="alert-dot danger"></div>
+            <div><div class="alert-text">Automotive Repair module is 3 weeks behind schedule.</div><div class="alert-time">Today, 09:14 AM</div></div>
+          </div>
+          <div class="alert-item">
+            <div class="alert-dot warn"></div>
+            <div><div class="alert-text">5 certifications expiring within 30 days — renewal required.</div><div class="alert-time">Today, 08:50 AM</div></div>
+          </div>
+          <div class="alert-item">
+            <div class="alert-dot info"></div>
+            <div><div class="alert-text">New batch enrolled: ICT &amp; Software (12 students).</div><div class="alert-time">Yesterday</div></div>
+          </div>
+          <div class="alert-item">
+            <div class="alert-dot warn"></div>
+            <div><div class="alert-text">Classroom B occupancy at 95% — consider redistributing groups.</div><div class="alert-time">Yesterday</div></div>
+          </div>
+          <div class="alert-item">
+            <div class="alert-dot info"></div>
+            <div><div class="alert-text">Faculty retraining scheduled for 10 March 2025.</div><div class="alert-time">2 days ago</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ROW 2: Certs + Student + Faculty -->
+    <div class="two-col">
+
+      <!-- MODULE 2: Certifications -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">🏅 Certification Tracking</div>
+          <span class="panel-action">View all →</span>
+        </div>
+        <div class="panel-body">
+          <div style="margin-bottom:1rem;">
+            <div style="font-size:0.68rem;color:var(--text-light);margin-bottom:0.5rem;letter-spacing:0.06em;">CERTS ISSUED — LAST 6 MONTHS</div>
+            <div class="bar-chart">
+              <div class="bar-col"><div class="bar" style="height:40px"></div><div class="bar-lbl">Oct</div></div>
+              <div class="bar-col"><div class="bar" style="height:55px"></div><div class="bar-lbl">Nov</div></div>
+              <div class="bar-col"><div class="bar" style="height:30px"></div><div class="bar-lbl">Dec</div></div>
+              <div class="bar-col"><div class="bar" style="height:65px"></div><div class="bar-lbl">Jan</div></div>
+              <div class="bar-col"><div class="bar" style="height:50px"></div><div class="bar-lbl">Feb</div></div>
+              <div class="bar-col"><div class="bar light" style="height:25px"></div><div class="bar-lbl">Mar</div></div>
+            </div>
+          </div>
+          <div class="cert-item">
+            <div class="cert-dot">⚡</div>
+            <div><div class="cert-name">Electrical Installation — Level 3</div><div class="cert-meta">Expires: Dec 2026 · 42 holders</div></div>
+            <span class="cert-badge cert-valid">Valid</span>
+          </div>
+          <div class="cert-item">
+            <div class="cert-dot">💻</div>
+            <div><div class="cert-name">ICT Support Technician</div><div class="cert-meta">Expires: Apr 2025 · 18 holders</div></div>
+            <span class="cert-badge cert-expiring">Expiring Soon</span>
+          </div>
+          <div class="cert-item">
+            <div class="cert-dot">🔧</div>
+            <div><div class="cert-name">Automotive Repair — NITA</div><div class="cert-meta">Expired: Jan 2025 · 9 holders</div></div>
+            <span class="cert-badge cert-expired">Expired</span>
+          </div>
+          <div class="cert-item">
+            <div class="cert-dot">🧵</div>
+            <div><div class="cert-name">Fashion &amp; Textile Design</div><div class="cert-meta">Expires: Aug 2025 · 22 holders</div></div>
+            <span class="cert-badge cert-valid">Valid</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Students + Faculty stacked -->
+      <div style="display:flex;flex-direction:column;gap:1.2rem;">
+
+        <!-- MODULE 3: Student Portal -->
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-title">🎓 Student Progress Portal</div>
+            <span class="panel-action">Full view →</span>
+          </div>
+          <div class="panel-body">
+            <div class="student-row">
+              <div class="student-av">AO</div>
+              <div class="student-info"><div class="student-name">Amara Ochieng</div><div class="student-course">ICT &amp; Software</div></div>
+              <div class="student-bar"><div class="progress-track"><div class="progress-fill" style="width:92%"></div></div></div>
+              <div class="student-pct">92%</div>
+            </div>
+            <div class="student-row">
+              <div class="student-av">KM</div>
+              <div class="student-info"><div class="student-name">Kelvin Mwangi</div><div class="student-course">Electrical Install.</div></div>
+              <div class="student-bar"><div class="progress-track"><div class="progress-fill" style="width:75%"></div></div></div>
+              <div class="student-pct">75%</div>
+            </div>
+            <div class="student-row">
+              <div class="student-av">FN</div>
+              <div class="student-info"><div class="student-name">Fatuma Njeri</div><div class="student-course">Business Mgmt</div></div>
+              <div class="student-bar"><div class="progress-track"><div class="progress-fill amber" style="width:48%"></div></div></div>
+              <div class="student-pct">48%</div>
+            </div>
+            <div class="student-row">
+              <div class="student-av">JK</div>
+              <div class="student-info"><div class="student-name">James Kamau</div><div class="student-course">Automotive Repair</div></div>
+              <div class="student-bar"><div class="progress-track"><div class="progress-fill red" style="width:28%"></div></div></div>
+              <div class="student-pct">28%</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODULE 4: Faculty & Resources -->
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-title">👩‍🏫 Faculty &amp; Resource Oversight</div>
+            <span class="panel-action">Manage →</span>
+          </div>
+          <div class="panel-body">
+            <div class="faculty-grid">
+              <div class="faculty-card">
+                <div class="faculty-top">
+                  <div class="faculty-av">RO</div>
+                  <div><div class="faculty-name">Ruth Otieno</div><div class="faculty-dept">ICT &amp; Technology</div></div>
+                </div>
+                <div class="faculty-stat">
+                  <div class="fstat"><div class="fstat-num">55</div><div class="fstat-lbl">Students</div></div>
+                  <div class="fstat"><div class="fstat-num">3</div><div class="fstat-lbl">Courses</div></div>
+                  <div class="fstat"><div class="fstat-num">92%</div><div class="fstat-lbl">Attend.</div></div>
+                </div>
+              </div>
+              <div class="faculty-card">
+                <div class="faculty-top">
+                  <div class="faculty-av">DM</div>
+                  <div><div class="faculty-name">David Mutua</div><div class="faculty-dept">Technical Skills</div></div>
+                </div>
+                <div class="faculty-stat">
+                  <div class="fstat"><div class="fstat-num">42</div><div class="fstat-lbl">Students</div></div>
+                  <div class="fstat"><div class="fstat-num">2</div><div class="fstat-lbl">Courses</div></div>
+                  <div class="fstat"><div class="fstat-num">87%</div><div class="fstat-lbl">Attend.</div></div>
+                </div>
+              </div>
+            </div>
+            <div style="font-size:0.68rem;color:var(--text-light);letter-spacing:0.08em;margin-bottom:0.7rem;">CLASSROOM OCCUPANCY</div>
+            <div class="progress-wrap">
+              <div class="progress-top"><span>Workshop A</span><span class="progress-pct">68%</span></div>
+              <div class="progress-track"><div class="progress-fill" style="width:68%"></div></div>
+            </div>
+            <div class="progress-wrap">
+              <div class="progress-top"><span>Classroom B</span><span class="progress-pct">95%</span></div>
+              <div class="progress-track"><div class="progress-fill amber" style="width:95%"></div></div>
+            </div>
+            <div class="progress-wrap">
+              <div class="progress-top"><span>Computer Lab C</span><span class="progress-pct">80%</span></div>
+              <div class="progress-track"><div class="progress-fill" style="width:80%"></div></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>

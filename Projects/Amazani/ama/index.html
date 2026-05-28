@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amazani — Curated Thrift. Nyeri, Kenya.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --teal:#1F4045;--teal-mid:#2a5560;--sage:#7F9492;--cream:#EDE5D3;
+      --cream-light:#FAF7F2;--sand:#D0AE8A;--sand-dark:#b8946c;
+      --text:#1a1a18;--text-mid:#3d3d39;--text-muted:#888880;
+      --border:rgba(31,64,69,0.1);
+      --fd:'Cormorant Garamond',Georgia,serif;
+      --fb:'Poppins',sans-serif;
+      --pad:1.4rem;--max-w:680px;
+      --ease:cubic-bezier(0.25,0.46,0.45,0.94);
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+    body{background:var(--cream-light);color:var(--text);font-family:var(--fb);font-weight:300;line-height:1.65;overflow-x:hidden}
+    img{display:block;max-width:100%}
+    a{text-decoration:none;color:inherit}
+    ul{list-style:none}
+    button{cursor:pointer;font-family:inherit}
+
+    /* ANN BAR */
+    .ann-bar{background:var(--teal);color:var(--cream);text-align:center;padding:.6rem var(--pad);font-size:.72rem;font-weight:300;letter-spacing:.04em;position:relative;display:flex;align-items:center;justify-content:center;gap:.5rem}
+    .ann-bar strong{font-weight:600}
+    .ann-close{position:absolute;right:1rem;background:none;border:none;color:rgba(237,229,211,.5);font-size:1rem;line-height:1;padding:0 .2rem;transition:color .3s}
+    .ann-close:hover{color:var(--cream)}
+
+    /* NAV */
+    .nav-wrap{position:sticky;top:0;z-index:90;background:rgba(250,247,242,.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+    nav{max-width:1200px;margin:0 auto;padding:0 var(--pad);height:60px;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+    .nav-ham{background:none;border:none;display:flex;flex-direction:column;gap:5px;padding:4px}
+    .nav-ham span{display:block;width:22px;height:1.5px;background:var(--teal);transition:all .3s var(--ease)}
+    .nav-logo{font-family:var(--fd);font-size:1.55rem;font-weight:400;letter-spacing:.22em;text-transform:uppercase;color:var(--teal);display:flex;align-items:center;gap:.55rem}
+    .nav-logo svg{width:28px;height:28px;flex-shrink:0}
+    .nav-icons{display:flex;align-items:center;gap:.9rem}
+    .nav-icons button{background:none;border:none;color:var(--teal);padding:4px;display:flex;align-items:center;justify-content:center;position:relative;transition:opacity .2s}
+    .nav-icons button:hover{opacity:.65}
+    .cart-badge{position:absolute;top:-2px;right:-4px;background:var(--sand-dark);color:white;font-size:.5rem;font-weight:600;width:14px;height:14px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+    .nav-desktop{display:none;align-items:center;gap:2rem}
+    .nav-desktop a{font-size:.72rem;font-weight:400;letter-spacing:.12em;text-transform:uppercase;color:var(--text-mid);transition:color .2s}
+    .nav-desktop a:hover{color:var(--teal)}
+
+    /* DRAWER */
+    .drawer-overlay{position:fixed;inset:0;background:rgba(20,33,36,.5);z-index:100;opacity:0;pointer-events:none;transition:opacity .35s}
+    .drawer-overlay.open{opacity:1;pointer-events:all}
+    .drawer{position:fixed;top:0;left:0;width:min(300px,85vw);height:100%;background:var(--cream-light);z-index:101;transform:translateX(-100%);transition:transform .38s var(--ease);display:flex;flex-direction:column;overflow-y:auto}
+    .drawer.open{transform:translateX(0)}
+    .drawer-head{display:flex;align-items:center;justify-content:space-between;padding:1.2rem var(--pad);border-bottom:1px solid var(--border)}
+    .drawer-head span{font-family:var(--fd);font-size:1.2rem;font-weight:400;letter-spacing:.15em;text-transform:uppercase;color:var(--teal)}
+    .drawer-close{background:none;border:none;font-size:1.3rem;color:var(--text-muted);line-height:1}
+    .drawer-links{padding:1.5rem var(--pad);display:flex;flex-direction:column;gap:0}
+    .drawer-links a{font-family:var(--fd);font-size:1.5rem;font-weight:300;color:var(--teal);letter-spacing:.04em;padding:.75rem 0;border-bottom:1px solid var(--border);transition:color .2s,padding-left .2s}
+    .drawer-links a:hover{color:var(--sand-dark);padding-left:.5rem}
+    .drawer-footer{margin-top:auto;padding:1.5rem var(--pad);font-size:.7rem;color:var(--text-muted);letter-spacing:.1em}
+
+    /* HERO */
+    .hero{max-width:var(--max-w);margin:0 auto;padding:3rem var(--pad) 2rem}
+    .hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:transparent;border:1px solid var(--border);border-radius:100px;padding:.35rem .9rem;font-size:.72rem;font-weight:400;color:var(--text-mid);letter-spacing:.04em;margin-bottom:1.5rem;opacity:0;animation:fadeUp .7s ease .1s forwards}
+    .hero-badge .dot{width:7px;height:7px;border-radius:50%;background:var(--teal);flex-shrink:0}
+    .hero-h1{font-family:var(--fd);font-size:clamp(2.8rem,10vw,4.2rem);font-weight:600;line-height:1.05;letter-spacing:-.01em;color:var(--teal);margin-bottom:1.2rem;opacity:0;animation:fadeUp .8s ease .25s forwards}
+    .hero-h1 em{font-style:italic;font-weight:300;color:var(--sand-dark)}
+    .hero-sub{font-size:.9rem;font-weight:300;color:var(--text-muted);line-height:1.75;margin-bottom:2rem;max-width:480px;opacity:0;animation:fadeUp .8s ease .4s forwards}
+    .hero-btns{display:flex;flex-direction:column;gap:.75rem;margin-bottom:2.5rem;opacity:0;animation:fadeUp .8s ease .55s forwards}
+    .btn-solid{display:block;width:100%;padding:1rem;background:var(--teal);color:var(--cream);font-family:var(--fb);font-size:.82rem;font-weight:500;letter-spacing:.06em;text-align:center;border:2px solid var(--teal);border-radius:3px;transition:background .3s,color .3s}
+    .btn-solid:hover{background:var(--teal-mid)}
+    .btn-outline{display:block;width:100%;padding:1rem;background:transparent;color:var(--teal);font-family:var(--fb);font-size:.82rem;font-weight:400;letter-spacing:.06em;text-align:center;border:1.5px solid rgba(31,64,69,.3);border-radius:3px;transition:border-color .3s,color .3s}
+    .btn-outline:hover{border-color:var(--teal);color:var(--teal)}
+    .hero-stats{display:flex;align-items:stretch;gap:0;padding-top:2rem;border-top:1px solid var(--border);opacity:0;animation:fadeUp .8s ease .7s forwards}
+    .h-stat{flex:1;padding:0 1rem;border-right:1px solid var(--border);text-align:left}
+    .h-stat:first-child{padding-left:0}
+    .h-stat:last-child{border-right:none}
+    .h-stat-num{font-family:var(--fd);font-size:1.7rem;font-weight:500;color:var(--teal);line-height:1.1}
+    .h-stat-label{font-size:.65rem;font-weight:300;color:var(--text-muted);letter-spacing:.04em;margin-top:.15rem}
+
+    /* HERO VISUAL */
+    .hero-visual{width:100%;aspect-ratio:4/3;background:var(--cream);position:relative;overflow:hidden;margin-top:2.5rem}
+    .hero-visual .ph{position:absolute;inset:0;background:linear-gradient(160deg,var(--teal) 0%,#2e5f65 40%,#3d6b5e 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem}
+    .hero-visual .ph-label{font-family:var(--fd);font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(237,229,211,.5)}
+    .hero-visual .ph-main{font-family:var(--fd);font-size:clamp(4rem,18vw,8rem);font-weight:300;letter-spacing:.08em;color:rgba(237,229,211,.08);text-transform:uppercase;line-height:1;user-select:none}
+    .hero-visual-tag{position:absolute;bottom:1.2rem;left:1.2rem;background:rgba(237,229,211,.92);backdrop-filter:blur(6px);padding:.6rem 1rem;display:flex;flex-direction:column;gap:.1rem}
+    .hvt-top{font-size:.55rem;letter-spacing:.2em;text-transform:uppercase;color:var(--sage)}
+    .hvt-bottom{font-family:var(--fd);font-size:.95rem;font-weight:400;color:var(--teal)}
+
+    /* SECTIONS */
+    .section{max-width:var(--max-w);margin:0 auto;padding:3.5rem var(--pad)}
+    .sec-label{font-size:.6rem;font-weight:400;letter-spacing:.3em;text-transform:uppercase;color:var(--sage);margin-bottom:.5rem}
+    .sec-title{font-family:var(--fd);font-size:clamp(1.9rem,6vw,2.8rem);font-weight:500;line-height:1.1;color:var(--teal);margin-bottom:.5rem}
+    .sec-title em{font-style:italic;font-weight:300;color:var(--sand-dark)}
+
+    /* MARQUEE */
+    .marquee{background:var(--teal);padding:.75rem 0;overflow:hidden;white-space:nowrap}
+    .marquee-track{display:inline-block;animation:marqueeScroll 20s linear infinite}
+    .marquee-track span{font-family:var(--fd);font-size:.82rem;font-weight:300;letter-spacing:.2em;text-transform:uppercase;color:rgba(237,229,211,.8);padding:0 2rem}
+    .marquee-track span.sep{color:var(--sand);padding:0;letter-spacing:0}
+    @keyframes marqueeScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+    /* PRODUCTS */
+    .products-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:1.5rem}
+    .view-all{font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:var(--teal);border-bottom:1px solid var(--sand);padding-bottom:1px}
+    .products-scroll{display:flex;gap:1rem;overflow-x:auto;padding:0 var(--pad) 1rem;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+    .products-scroll::-webkit-scrollbar{display:none}
+    .p-card{flex:0 0 200px;scroll-snap-align:start;cursor:pointer}
+    .p-img{aspect-ratio:3/4;background:var(--cream);position:relative;overflow:hidden;margin-bottom:.75rem}
+    .p-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+    .p-card:hover .p-img img{transform:scale(1.05)}
+    .p-img .p-ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;background:linear-gradient(135deg,var(--cream) 0%,#e0d4be 100%)}
+    .p-ph svg{opacity:.2}
+    .p-ph small{font-size:.55rem;letter-spacing:.15em;text-transform:uppercase;color:var(--sage);opacity:.6}
+    .p-chip{position:absolute;top:.7rem;left:.7rem;background:var(--teal);color:var(--cream);font-size:.52rem;letter-spacing:.12em;text-transform:uppercase;padding:.25rem .6rem}
+    .p-wa{position:absolute;bottom:0;left:0;right:0;background:rgba(31,64,69,.92);color:var(--cream);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;text-align:center;padding:.7rem;transform:translateY(100%);transition:transform .35s var(--ease)}
+    .p-card:hover .p-wa{transform:translateY(0)}
+    .p-name{font-family:var(--fd);font-size:1rem;font-weight:400;color:var(--teal);margin-bottom:.25rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .p-row{display:flex;justify-content:space-between;align-items:center}
+    .p-size{font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted)}
+    .p-price{font-family:var(--fd);font-size:.95rem;color:var(--sand-dark);font-weight:400}
+
+    /* ABOUT BAND */
+    .about-band{background:var(--teal);color:var(--cream)}
+    .about-inner{max-width:var(--max-w);margin:0 auto;padding:3.5rem var(--pad)}
+    .about-band .sec-label{color:var(--sand)}
+    .about-band .sec-title{color:var(--cream-light)}
+    .about-band .sec-title em{color:var(--sand)}
+    .about-body{font-size:.85rem;color:rgba(237,229,211,.7);line-height:1.85;margin:1.2rem 0 2rem}
+    .about-body strong{color:var(--cream);font-weight:500}
+    .about-img-strip{display:flex;gap:.6rem;margin-top:2rem;overflow-x:auto;scrollbar-width:none}
+    .about-img-strip::-webkit-scrollbar{display:none}
+    .aimg{flex:0 0 140px;aspect-ratio:2/3;background:rgba(237,229,211,.06);border:1px solid rgba(237,229,211,.1);display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-size:.65rem;letter-spacing:.15em;color:rgba(237,229,211,.25);flex-shrink:0;overflow:hidden;text-align:center;line-height:1.6}
+    .aimg img{width:100%;height:100%;object-fit:cover}
+
+    /* SERVICES */
+    .services-list{display:flex;flex-direction:column;gap:0;margin-top:2rem}
+    .svc{display:flex;align-items:flex-start;gap:1.2rem;padding:1.5rem 0;border-bottom:1px solid var(--border);transition:background .2s}
+    .svc:first-child{border-top:1px solid var(--border)}
+    .svc-num{font-family:var(--fd);font-size:.75rem;font-weight:300;letter-spacing:.1em;color:var(--sage);flex-shrink:0;padding-top:3px;width:28px}
+    .svc-body{flex:1}
+    .svc-name{font-family:var(--fd);font-size:1.25rem;font-weight:400;color:var(--teal);margin-bottom:.3rem}
+    .svc-desc{font-size:.78rem;color:var(--text-muted);line-height:1.75}
+    .svc-arrow{font-size:1rem;color:var(--sand);flex-shrink:0;align-self:center;transition:transform .2s}
+    .svc:hover .svc-arrow{transform:translateX(4px)}
+
+    /* PILLARS */
+    .pillars{background:var(--cream)}
+    .pillars-grid{display:grid;grid-template-columns:1fr;gap:1.5rem;margin-top:2rem}
+    .pillar{background:var(--cream-light);padding:1.5rem;border-left:2px solid var(--sand)}
+    .pillar h3{font-family:var(--fd);font-size:1.15rem;font-weight:400;color:var(--teal);margin-bottom:.5rem}
+    .pillar p{font-size:.78rem;color:var(--text-muted);line-height:1.8}
+
+    /* VISIT */
+    .visit-wrap{max-width:var(--max-w);margin:0 auto;padding:3.5rem var(--pad)}
+    .visit-map-ph{width:100%;aspect-ratio:16/9;background:var(--cream);border:1px solid var(--border);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7rem;margin:1.5rem 0;overflow:hidden;position:relative}
+    .visit-map-ph iframe{width:100%;height:100%;border:none}
+    .map-ph-inner{display:flex;flex-direction:column;align-items:center;gap:.5rem;color:var(--sage)}
+    .map-ph-inner p{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase}
+    address{font-style:normal;font-family:var(--fd);font-size:1.2rem;font-weight:300;line-height:1.6;color:var(--teal);margin-bottom:1.5rem}
+    .hours-table{width:100%;margin-bottom:1.5rem}
+    .hr-row{display:flex;justify-content:space-between;padding:.5rem 0;border-bottom:1px solid var(--border);font-size:.78rem;color:var(--text-mid)}
+    .hr-row span:last-child{font-weight:400;color:var(--teal)}
+    .visit-btns{display:flex;flex-direction:column;gap:.75rem}
+    .btn-wa{display:flex;align-items:center;justify-content:center;gap:.6rem;width:100%;padding:1rem;background:#25D366;color:white;font-size:.82rem;font-weight:500;letter-spacing:.06em;border:none;border-radius:3px;transition:opacity .2s}
+    .btn-wa:hover{opacity:.88}
+
+    /* INSTAGRAM */
+    .ig-section{padding:2.5rem var(--pad);text-align:center}
+    .ig-handle{font-family:var(--fd);font-size:1.4rem;font-weight:300;color:var(--teal);margin-bottom:1.5rem;letter-spacing:.05em}
+    .ig-row{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem}
+    .ig-cell{aspect-ratio:1;background:var(--cream);position:relative;overflow:hidden}
+    .ig-cell img{width:100%;height:100%;object-fit:cover}
+    .ig-cell .ig-ph{position:absolute;inset:0;background:linear-gradient(135deg,var(--cream) 0%,#ddd3bc 100%);display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-size:1.2rem;color:var(--sage);opacity:.4}
+    .ig-cell::after{content:'';position:absolute;inset:0;background:rgba(31,64,69,.35);opacity:0;transition:opacity .3s}
+    .ig-cell:hover::after{opacity:1}
+
+    /* FOOTER */
+    footer{background:var(--teal);color:var(--cream);padding:3rem var(--pad) 2rem}
+    .footer-logo{font-family:var(--fd);font-size:1.8rem;font-weight:300;letter-spacing:.2em;text-transform:uppercase;color:var(--cream);margin-bottom:.5rem}
+    .footer-tagline{font-size:.7rem;color:rgba(237,229,211,.45);letter-spacing:.08em;margin-bottom:2rem}
+    .footer-cols{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem 2rem;margin-bottom:2rem;padding-bottom:2rem;border-bottom:1px solid rgba(237,229,211,.1)}
+    .f-col h4{font-size:.58rem;letter-spacing:.25em;text-transform:uppercase;color:var(--sand);margin-bottom:.8rem}
+    .f-col a{display:block;font-size:.78rem;color:rgba(237,229,211,.55);margin-bottom:.4rem;transition:color .2s}
+    .f-col a:hover{color:var(--cream)}
+    .footer-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;font-size:.62rem;color:rgba(237,229,211,.3)}
+
+    /* ANIMATIONS */
+    @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+    .reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease}
+    .reveal.on{opacity:1;transform:translateY(0)}
+    .rd1{transition-delay:.1s}.rd2{transition-delay:.2s}.rd3{transition-delay:.3s}
+
+    /* DESKTOP */
+    @media(min-width:768px){
+      :root{--max-w:960px}
+      .nav-ham{display:none}
+      .nav-desktop{display:flex}
+      .hero{padding-top:4rem;padding-bottom:3rem}
+      .hero-btns{flex-direction:row;gap:1rem}
+      .btn-solid,.btn-outline{width:auto;padding:1rem 2.4rem}
+      .products-scroll{display:grid;grid-template-columns:repeat(4,1fr);overflow-x:visible;padding:0 var(--pad)}
+      .p-card{flex:unset}
+      .pillars-grid{grid-template-columns:repeat(3,1fr)}
+      .ig-row{grid-template-columns:repeat(5,1fr)}
+      .footer-cols{grid-template-columns:repeat(4,1fr)}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="drawer-overlay" id="overlay" onclick="closeDrawer()"></div>
+  <div class="drawer" id="drawer">
+    <div class="drawer-head">
+      <span>Amazani</span>
+      <button class="drawer-close" onclick="closeDrawer()">✕</button>
+    </div>
+    <div class="drawer-links">
+      <a href="index.html" onclick="closeDrawer()">Home</a>
+      <a href="shop.html" onclick="closeDrawer()">Shop</a>
+      <a href="services.html" onclick="closeDrawer()">Services</a>
+      <a href="about.html" onclick="closeDrawer()">Our Story</a>
+      <a href="contact.html" onclick="closeDrawer()">Visit Us</a>
+      <a href="contact.html" onclick="closeDrawer()">Contact</a>
+    </div>
+    <div class="drawer-footer">Nyeri, Kenya · Hand-Picked Thrift</div>
+  </div>
+
+  <div class="ann-bar" id="annBar">
+    <span>🪡 New drops every Friday — <strong>Come visit us in Nyeri</strong> | Wash. Fit. Style.</span>
+    <button class="ann-close" onclick="document.getElementById('annBar').remove()">×</button>
+  </div>
+
+  <div class="nav-wrap">
+    <nav>
+      <button class="nav-ham" onclick="openDrawer()" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <a href="index.html" class="nav-logo">
+        <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="14" cy="14" r="13" stroke="#1F4045" stroke-width="0.8" opacity="0.4"/>
+          <path d="M8 20 L14 8 L20 20" stroke="#1F4045" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M10.5 16 H17.5" stroke="#D0AE8A" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+        Amazani
+      </a>
+      <ul class="nav-desktop">
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Visit Us</a></li>
+      </ul>
+      <div class="nav-icons">
+        <button aria-label="Search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></button>
+        <button aria-label="Wishlist"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+        <button aria-label="Cart" style="position:relative"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span class="cart-badge">0</span></button>
+      </div>
+    </nav>
+  </div>
+
+  <div class="hero">
+    <div class="hero-badge"><span class="dot"></span>New drops every Friday — Nyeri's Finest Thrift</div>
+    <h1 class="hero-h1">Wear<br><em>Different.</em><br>Every Time.</h1>
+    <p class="hero-sub">Hand-picked pre-loved fashion from Nyeri, Kenya. Washed, ironed, fitted — then made yours.</p>
+    <div class="hero-btns">
+      <a href="shop.html" class="btn-solid">Shop the Collection</a>
+      <a href="services.html" class="btn-outline">Our Services</a>
+    </div>
+    <div class="hero-stats">
+      <div class="h-stat"><div class="h-stat-num">100%</div><div class="h-stat-label">Hand-Picked</div></div>
+      <div class="h-stat"><div class="h-stat-num">1 of 1</div><div class="h-stat-label">Every Piece</div></div>
+      <div class="h-stat"><div class="h-stat-num">4.9★</div><div class="h-stat-label">Customer Love</div></div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="ph">
+      <span class="ph-label">Replace with: images/hero.jpg</span>
+      <span class="ph-main">Amazani</span>
+    </div>
+    <div class="hero-visual-tag">
+      <span class="hvt-top">Now In Store</span>
+      <span class="hvt-bottom">New Arrivals ↗</span>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Hand-Picked Thrift</span><span class="sep"> · </span><span>Indoor Tailoring</span><span class="sep"> · </span><span>Fashion Consultation</span><span class="sep"> · </span><span>Design &amp; Redesign</span><span class="sep"> · </span><span>Unique Finds</span><span class="sep"> · </span><span>Sustainable Style</span><span class="sep"> · </span><span>Nyeri, Kenya</span><span class="sep"> · </span>
+      <span>Hand-Picked Thrift</span><span class="sep"> · </span><span>Indoor Tailoring</span><span class="sep"> · </span><span>Fashion Consultation</span><span class="sep"> · </span><span>Design &amp; Redesign</span><span class="sep"> · </span><span>Unique Finds</span><span class="sep"> · </span><span>Sustainable Style</span><span class="sep"> · </span><span>Nyeri, Kenya</span><span class="sep"> · </span>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="products-header">
+      <div><p class="sec-label reveal">New Arrivals</p><h2 class="sec-title reveal rd1">Fresh <em>Finds</em></h2></div>
+      <a href="shop.html" class="view-all reveal rd2">View All →</a>
+    </div>
+  </div>
+
+  <div class="products-scroll">
+    <div class="p-card reveal">
+      <div class="p-img"><div class="p-ph"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#7F9492" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="m3 16 5-5 4 4 3-3 6 6"/></svg><small>product-1.jpg</small></div><span class="p-chip">New In</span><div class="p-wa">→ Inquire on WhatsApp</div></div>
+      <p class="p-name">Vintage Oversized Blazer</p>
+      <div class="p-row"><span class="p-size">Size M</span><span class="p-price">KSh 850</span></div>
+    </div>
+    <div class="p-card reveal rd1">
+      <div class="p-img"><div class="p-ph"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#7F9492" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="m3 16 5-5 4 4 3-3 6 6"/></svg><small>product-2.jpg</small></div><span class="p-chip">1 of 1</span><div class="p-wa">→ Inquire on WhatsApp</div></div>
+      <p class="p-name">Linen Wide-Leg Trousers</p>
+      <div class="p-row"><span class="p-size">Size S</span><span class="p-price">KSh 650</span></div>
+    </div>
+    <div class="p-card reveal rd2">
+      <div class="p-img"><div class="p-ph"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#7F9492" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="m3 16 5-5 4 4 3-3 6 6"/></svg><small>product-3.jpg</small></div><span class="p-chip">Tailored</span><div class="p-wa">→ Inquire on WhatsApp</div></div>
+      <p class="p-name">Button-Down Shirt Dress</p>
+      <div class="p-row"><span class="p-size">Size L</span><span class="p-price">KSh 700</span></div>
+    </div>
+    <div class="p-card reveal rd3">
+      <div class="p-img"><div class="p-ph"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#7F9492" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="m3 16 5-5 4 4 3-3 6 6"/></svg><small>product-4.jpg</small></div><span class="p-chip">New In</span><div class="p-wa">→ Inquire on WhatsApp</div></div>
+      <p class="p-name">Structured Denim Jacket</p>
+      <div class="p-row"><span class="p-size">Size M</span><span class="p-price">KSh 950</span></div>
+    </div>
+  </div>
+
+  <div class="about-band">
+    <div class="about-inner">
+      <p class="sec-label reveal">Our Story</p>
+      <h2 class="sec-title reveal rd1">Fashion that<br><em>finds you.</em></h2>
+      <p class="about-body reveal rd2">Amazani was born from a simple belief — the best pieces aren't mass-produced, they're <strong>discovered</strong>. Every item is hand-picked by fashion enthusiasts who understand what makes a garment genuinely special. We wash it, iron it, fit it to you — and send you out looking like nobody else.</p>
+      <a href="about.html" class="btn-outline reveal rd2" style="border-color:rgba(237,229,211,.3);color:var(--cream);width:auto;display:inline-block;padding:.8rem 1.8rem;">Read Our Story</a>
+      <div class="about-img-strip">
+        <div class="aimg">images/<br>about-1.jpg</div>
+        <div class="aimg">images/<br>about-2.jpg</div>
+        <div class="aimg">images/<br>about-3.jpg</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <p class="sec-label reveal">What We Offer</p>
+    <h2 class="sec-title reveal rd1">More than a<br><em>clothes shop.</em></h2>
+    <div class="services-list">
+      <a href="services.html" class="svc reveal"><span class="svc-num">01</span><div class="svc-body"><div class="svc-name">Tailoring &amp; Fitting</div><div class="svc-desc">Our in-house tailor adjusts every piece to fit your body perfectly — alterations, hemming, taking in or letting out.</div></div><span class="svc-arrow">→</span></a>
+      <a href="services.html" class="svc reveal rd1"><span class="svc-num">02</span><div class="svc-body"><div class="svc-name">Fashion Consultation</div><div class="svc-desc">Not sure what works for you? Sit with our consultant and walk out knowing exactly what your style is and how to build it.</div></div><span class="svc-arrow">→</span></a>
+      <a href="services.html" class="svc reveal rd2"><span class="svc-num">03</span><div class="svc-body"><div class="svc-name">Design &amp; Redesign</div><div class="svc-desc">Have a piece you love but it's lost its edge? Our designer reimagines it — turning old into one-of-a-kind.</div></div><span class="svc-arrow">→</span></a>
+    </div>
+  </div>
+
+  <div class="pillars">
+    <div class="section">
+      <p class="sec-label reveal">The Amazani Way</p>
+      <h2 class="sec-title reveal rd1">Why people<br><em>choose us.</em></h2>
+      <div class="pillars-grid">
+        <div class="pillar reveal"><h3>Every piece is one of a kind</h3><p>We don't stock multiples. Every item is a single unit — when you buy from us, nobody else is wearing what you're wearing.</p></div>
+        <div class="pillar reveal rd1"><h3>Treated with care before you wear it</h3><p>Every garment is washed, ironed, and inspected before it ever reaches you. Thrift doesn't mean compromise.</p></div>
+        <div class="pillar reveal rd2"><h3>Sustainable without the lecture</h3><p>Buying thrift is one of the most powerful things you can do for fashion. We just make sure it looks outstanding.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="visit-wrap">
+    <p class="sec-label reveal">Find Us</p>
+    <h2 class="sec-title reveal rd1">Come see us<br>in <em>Nyeri.</em></h2>
+    <div class="visit-map-ph">
+      <iframe src="https://maps.google.com/maps?q=Nyeri+Town+Kenya&output=embed&z=15" allowfullscreen loading="lazy"></iframe>
+      <div class="map-ph-inner"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#7F9492" stroke-width="1.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><p>Google Maps · Nyeri</p></div>
+    </div>
+    <address class="reveal">Amazani Fashion<br>Nyeri Town<br>Nyeri, Kenya</address>
+    <div class="hours-table reveal rd1">
+      <div class="hr-row"><span>Monday – Sunday</span><span>9:00 AM – 7:00 PM</span></div>
+    </div>
+    <div class="visit-btns reveal rd2">
+      <a href="https://wa.me/254110563865" target="_blank" class="btn-wa"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>WhatsApp Us</a>
+      <a href="contact.html" class="btn-outline">Get Directions</a>
+    </div>
+  </div>
+
+  <div class="ig-section">
+    <p class="sec-label reveal">Follow Our Journey</p>
+    <p class="ig-handle reveal rd1">@amazani_fashion</p>
+    <div class="ig-row">
+      <div class="ig-cell reveal"><div class="ig-ph">①</div></div>
+      <div class="ig-cell reveal rd1"><div class="ig-ph">②</div></div>
+      <div class="ig-cell reveal rd2"><div class="ig-ph">③</div></div>
+      <div class="ig-cell reveal rd1"><div class="ig-ph">④</div></div>
+      <div class="ig-cell reveal rd2"><div class="ig-ph">⑤</div></div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-logo">Amazani</div>
+    <p class="footer-tagline">Hand-Picked Thrift · Nyeri, Kenya</p>
+    <div class="footer-cols">
+      <div class="f-col"><h4>Shop</h4><a href="shop.html">New Arrivals</a><a href="shop.html">Tops</a><a href="shop.html">Bottoms</a><a href="shop.html">Outerwear</a><a href="shop.html">Dresses</a></div>
+      <div class="f-col"><h4>Services</h4><a href="services.html">Tailoring</a><a href="services.html">Consultation</a><a href="services.html">Design</a></div>
+      <div class="f-col"><h4>Visit</h4><a href="contact.html">Find Us</a><a href="contact.html">Contact</a><a href="about.html">Our Story</a></div>
+      <div class="f-col"><h4>Follow</h4><a href="#">Instagram</a><a href="#">TikTok</a><a href="https://wa.me/254110563865">WhatsApp</a><a href="mailto:jerryrowlins24@gmail.com">Email Us</a></div>
+    </div>
+    <div class="footer-bottom"><span>© 2025 Amazani Fashion. Nyeri, Kenya.</span><span>Wear Different.</span></div>
+  </footer>
+
+  <script>
+    function openDrawer(){document.getElementById('drawer').classList.add('open');document.getElementById('overlay').classList.add('open');document.body.style.overflow='hidden'}
+    function closeDrawer(){document.getElementById('drawer').classList.remove('open');document.getElementById('overlay').classList.remove('open');document.body.style.overflow=''}
+    const revEls=document.querySelectorAll('.reveal');
+    const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');obs.unobserve(e.target)}})},{threshold:.1});
+    revEls.forEach(el=>obs.observe(el));
+  </script>
+</body>
+</html>

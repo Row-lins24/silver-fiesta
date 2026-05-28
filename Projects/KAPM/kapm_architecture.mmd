@@ -1,0 +1,57 @@
+graph TB
+    subgraph Clients["User Access Layers"]
+        Admin["Admin (Management)"]
+        Member["Member (Core Users)"]
+        Guest["Guest (Public Access)"]
+    end
+
+    subgraph WebServer["KAPM Web Application Server"]
+        Auth["Authentication & RBAC<br/>(Login, Registration, Roles)"]
+        
+        subgraph CoreFeatures["Core System Modules"]
+            Dashboard["Member Dashboard"]
+            Profile["Profile Management"]
+            Portfolio["Project Portfolio"]
+            Forum["Discussion Forum"]
+            Resource["Resource Center"]
+        end
+
+        subgraph ManagementSystems["Specialized Management Systems"]
+            Membership["Membership & Subscription<br/>(Renewals, Plans)"]
+            Events["Events & Training<br/>(Registration, Ticketing)"]
+            Jobs["Job & Opportunity Board"]
+            Referral["Automatic Referral System<br/>(Tracking, Rewards)"]
+        end
+
+        subgraph AutomationEngine["Automation & Workflow Engine"]
+            Onboarding["Automated Onboarding"]
+            Billing["Billing & Payments<br/>(M-Pesa, PayPal)"]
+            Notify["Notification System<br/>(Email/SMS)"]
+            Verification["Auto-Verification Process"]
+            Analytics["Reporting & Analytics"]
+        end
+    end
+
+    subgraph ExternalIntegrations["External Services"]
+        PaymentGateways["Payment Gateways<br/>(M-Pesa, PayPal)"]
+        MailSMS["Email/SMS Gateways"]
+        VirtualMeeting["Virtual Meeting Tools<br/>(Zoom, Google Meet)"]
+    end
+
+    subgraph DatabaseLayer["Data Storage"]
+        UserDB[("User & Profile DB")]
+        ContentDB[("Content & Resource DB")]
+        TransactionDB[("Financial & Referral DB")]
+    end
+
+    %% Connections
+    Admin & Member & Guest --> Auth
+    Auth --> CoreFeatures
+    Auth --> ManagementSystems
+    
+    ManagementSystems <--> AutomationEngine
+    CoreFeatures <--> AutomationEngine
+    
+    AutomationEngine <--> ExternalIntegrations
+    
+    WebServer <--> DatabaseLayer

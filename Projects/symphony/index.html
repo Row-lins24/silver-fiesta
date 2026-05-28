@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jerry O. Rowlins — Web Developer</title>
+  <link rel="stylesheet" href="index.css">
+  <!-- Google Fonts: Syne (headings) + DM Sans (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <script src="https://kit.fontawesome.com/42e6cf258a.js" crossorigin="anonymous"></script>
+  <!-- EmailJS — sign up free at emailjs.com, then fill YOUR_* values in index.js -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+<body>
+
+  <!-- ── NAVIGATION ────────────────────────────── -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <img src="images/Screenshot_20250328-184708_1.png" alt="ImJerry" class="nav-logo">
+
+      <ul id="navmenu" class="nav-links">
+        <!-- close button (mobile only) -->
+        <button class="close-nav" id="closeNav" aria-label="Close menu">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#portfolio">Work</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <button class="hamburger" id="hamburger" aria-label="Open menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ── HERO ──────────────────────────────────── -->
+  <header id="home">
+    <div class="hero">
+      <p class="hero-greeting">Hi, I'm <span class="hero-name">Jerry O. Rowlins</span></p>
+      <h1 class="hero-title">Web Developer<span class="dot">.</span></h1>
+      <p class="hero-desc">
+        Combining cutting-edge design with flawless functionality.<br>
+        Transforming your ideas into dynamic, engaging, and user-friendly<br>
+        websites that provide real value to your audience.
+      </p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn btn-primary">Hire Me</a>
+        <a href="#contact" class="btn btn-outline">Contact Me</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── ABOUT ─────────────────────────────────── -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+
+        <div class="about-img-col">
+          <img src="images/IMG_20250310_140631_1.jpg" alt="Jerry Rowlins" class="about-img">
+        </div>
+
+        <div class="about-content-col">
+          <span class="section-tag">Who I Am</span>
+          <h2 class="section-title">About Me</h2>
+          <p class="about-text">
+            I'm a problem-solver at heart with a knack for turning complex ideas into simple digital solutions.
+            My journey as a web developer has been shaped by my passion for combining functionality with design.
+            Every project is an opportunity to help brands grow, connect with their audience, and shape the future
+            of their digital presence.
+          </p>
+
+          <div class="tabs-nav">
+            <button class="tab-btn active" data-tab="skills">Skills</button>
+            <button class="tab-btn" data-tab="experience">Experience</button>
+            <button class="tab-btn" data-tab="education">Education</button>
+          </div>
+
+          <div class="tab-panel active" id="skills">
+            <ul class="tab-list">
+              <li><span>UI / UX Design</span>Designing beautiful, functional web applications</li>
+              <li><span>Web Development</span>Full web app development from concept to launch</li>
+              <li><span>App Development</span>Building Android & iOS applications</li>
+            </ul>
+          </div>
+          <div class="tab-panel" id="experience">
+            <ul class="tab-list">
+              <li><span>Front-end Development</span>Layouts, styling, and interactive features</li>
+              <li><span>Version Control (Git & GitHub)</span>Managing code changes and team collaboration</li>
+              <li><span>Responsive Web Design</span>Seamless function across all devices</li>
+              <li><span>Front-end Frameworks</span>React & Angular for complex interfaces</li>
+              <li><span>Problem Solving</span>Analysing problems and crafting effective solutions</li>
+            </ul>
+          </div>
+          <div class="tab-panel" id="education">
+            <ul class="tab-list">
+              <li><span>Education 1</span>Some Education Details</li>
+              <li><span>Education 2</span>More Education Details</li>
+              <li><span>Education 3</span>Even More Education Details</li>
+            </ul>
+          </div>
+
+          <div class="social-links">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Twitter / X"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SERVICES ──────────────────────────────── -->
+  <section id="services" class="section-alt">
+    <div class="container">
+      <span class="section-tag">What I Do</span>
+      <h2 class="section-title">My Services</h2>
+      <div class="services-grid">
+
+        <div class="service-card">
+          <div class="service-icon"><i class="fa-solid fa-code"></i></div>
+          <h3>Web Design</h3>
+          <p>Art and science of creating engaging, functional websites — blending visual aesthetics, UX principles, and technical skill.</p>
+          <a href="https://www.google.com" class="service-link" target="_blank" rel="noopener">
+            Learn More <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon"><i class="fa-solid fa-crop-simple"></i></div>
+          <h3>UI / UX Design</h3>
+          <p>Creating digital products that are not only functional but delightful — from user journey to visual components.</p>
+          <a href="#" class="service-link">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon"><i class="fa-brands fa-app-store"></i></div>
+          <h3>App Design</h3>
+          <p>Crafting mobile applications with seamless, engaging experiences through custom UI/UX design tailored to your users.</p>
+          <a href="#" class="service-link">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PORTFOLIO ─────────────────────────────── -->
+  <section id="portfolio">
+    <div class="container">
+      <span class="section-tag">Case Studies</span>
+      <h2 class="section-title">My Work</h2>
+      <div class="work-grid">
+
+        <div class="work-card">
+          <img src="images/a6f064a579898322c98047e832e55a4b_1.jpg" alt="Weather Now App">
+          <div class="work-overlay">
+            <h3>Weather Now</h3>
+            <p>Real-time weather updates and forecasts to plan your day with confidence.</p>
+            <a href="https://play.google.com/store/apps/details?id=com.storevn.weather.forecast"
+               target="_blank" rel="noopener" aria-label="View project">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="work-card">
+          <img src="images/e1faa947ccd20889aed2d8797ccb3f6c_1.jpg" alt="Trends Furniture App">
+          <div class="work-overlay">
+            <h3>Trends Furniture</h3>
+            <p>Stylish and affordable furniture to transform your home with quality pieces.</p>
+            <a href="https://furniturepalace.co.ke/" target="_blank" rel="noopener" aria-label="View project">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="work-card">
+          <img src="images/992c9276e692162b471b507b6dea8364_1.jpg" alt="Maverick Cafe App">
+          <div class="work-overlay">
+            <h3>Maverick Cafe</h3>
+            <p>Delicious coffee, fresh pastries, and a cosy atmosphere for every occasion.</p>
+            <a href="https://g.co/kgs/Vw91umi" target="_blank" rel="noopener" aria-label="View project">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+          </div>
+        </div>
+
+      </div>
+      <a href="#" class="btn btn-outline" style="display:flex;width:fit-content;margin:2.5rem auto 0;">
+        See More Work
+      </a>
+    </div>
+  </section>
+
+  <!-- ── CONTACT ───────────────────────────────── -->
+  <section id="contact" class="section-alt">
+    <div class="container">
+      <span class="section-tag">Get In Touch</span>
+      <h2 class="section-title">Contact Me</h2>
+      <div class="contact-grid">
+
+        <!-- Left: info -->
+        <div class="contact-info">
+          <div class="contact-item">
+            <i class="fa-solid fa-envelope"></i>
+            <a href="mailto:jerryrowlins24@gmail.com">jerryrowlins24@gmail.com</a>
+          </div>
+          <div class="contact-item">
+            <i class="fa-solid fa-phone"></i>
+            <a href="tel:+254110563865">+254 110 563 865</a>
+          </div>
+
+          <!-- WhatsApp -->
+          <a class="whatsapp-btn"
+             href="https://wa.me/254110563865?text=Hi%20Jerry%2C%20I%20found%20your%20portfolio%20and%20would%20love%20to%20connect!"
+             target="_blank" rel="noopener">
+            <i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp
+          </a>
+
+          <div class="social-links">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Twitter / X"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          </div>
+
+          <a href="images/Jerry Rowlins CV.docx" class="btn btn-outline" download>
+            <i class="fa-solid fa-download"></i> Download CV
+          </a>
+        </div>
+
+        <!-- Right: form -->
+        <div class="contact-form-wrap">
+          <form id="contactForm" novalidate>
+            <div class="form-group">
+              <input type="text" name="from_name" placeholder="Your Name" required>
+            </div>
+            <div class="form-group">
+              <input type="email" name="from_email" placeholder="Your Email" required>
+            </div>
+            <div class="form-group">
+              <textarea name="message" rows="6" placeholder="Your Message" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary submit-btn" id="submitBtn">
+              Send Message <i class="fa-solid fa-paper-plane"></i>
+            </button>
+            <div id="formSuccess" class="form-msg success" hidden>
+              <i class="fa-solid fa-circle-check"></i> Message sent! I'll get back to you soon.
+            </div>
+            <div id="formError" class="form-msg error" hidden>
+              <i class="fa-solid fa-circle-exclamation"></i> Something went wrong. Please email me directly.
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ─────────────────────────────────── -->
+  <footer class="site-footer">
+    <p>&copy; 2025 Jerry O. Rowlins. All Rights Reserved.</p>
+  </footer>
+
+  <script src="index.js"></script>
+</body>
+</html>

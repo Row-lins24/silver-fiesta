@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Services — Amazani</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root{
+      --teal:#1F4045;--teal-mid:#2a5560;--sage:#7F9492;
+      --cream:#EDE5D3;--cream-light:#FAF7F2;
+      --sand:#D0AE8A;--sand-dark:#b8946c;
+      --text:#1a1a18;--text-mid:#3d3d39;--text-muted:#888880;
+      --border:rgba(31,64,69,0.1);
+      --fd:'Cormorant Garamond',Georgia,serif;
+      --fb:'Poppins',sans-serif;
+      --pad:1.4rem;--max-w:900px;
+      --ease:cubic-bezier(0.25,0.46,0.45,0.94);
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+    body{background:var(--cream-light);color:var(--text);font-family:var(--fb);font-weight:300;line-height:1.65;overflow-x:hidden}
+    img{display:block;max-width:100%}
+    a{text-decoration:none;color:inherit}
+    ul{list-style:none}
+    button{cursor:pointer;font-family:inherit}
+
+    /* ── ANN BAR ── */
+    .ann-bar{background:var(--teal);color:var(--cream);text-align:center;padding:.6rem var(--pad);font-size:.72rem;font-weight:300;letter-spacing:.04em;position:relative;display:flex;align-items:center;justify-content:center;gap:.5rem}
+    .ann-bar strong{font-weight:600}
+    .ann-close{position:absolute;right:1rem;background:none;border:none;color:rgba(237,229,211,.5);font-size:1rem;line-height:1}
+    .ann-close:hover{color:var(--cream)}
+
+    /* ── NAV ── */
+    .nav-wrap{position:sticky;top:0;z-index:90;background:rgba(250,247,242,.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+    nav{max-width:1200px;margin:0 auto;padding:0 var(--pad);height:60px;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+    .nav-ham{background:none;border:none;display:flex;flex-direction:column;gap:5px;padding:4px}
+    .nav-ham span{display:block;width:22px;height:1.5px;background:var(--teal)}
+    .nav-logo{font-family:var(--fd);font-size:1.55rem;font-weight:400;letter-spacing:.22em;text-transform:uppercase;color:var(--teal);display:flex;align-items:center;gap:.55rem}
+    .nav-logo svg{width:28px;height:28px;flex-shrink:0}
+    .nav-icons{display:flex;align-items:center;gap:.9rem}
+    .nav-icons button{background:none;border:none;color:var(--teal);padding:4px;display:flex;align-items:center;justify-content:center;position:relative;transition:opacity .2s}
+    .nav-icons button:hover{opacity:.65}
+    .cart-badge{position:absolute;top:-2px;right:-4px;background:var(--sand-dark);color:white;font-size:.5rem;font-weight:600;width:14px;height:14px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+    .nav-desktop{display:none;align-items:center;gap:2rem}
+    .nav-desktop a{font-size:.72rem;font-weight:400;letter-spacing:.12em;text-transform:uppercase;color:var(--text-mid);transition:color .2s}
+    .nav-desktop a:hover,.nav-desktop a.active{color:var(--teal)}
+    .nav-desktop a.active{border-bottom:1px solid var(--sand);padding-bottom:1px}
+
+    /* ── DRAWER ── */
+    .drawer-overlay{position:fixed;inset:0;background:rgba(20,33,36,.5);z-index:100;opacity:0;pointer-events:none;transition:opacity .35s}
+    .drawer-overlay.open{opacity:1;pointer-events:all}
+    .drawer{position:fixed;top:0;left:0;width:min(300px,85vw);height:100%;background:var(--cream-light);z-index:101;transform:translateX(-100%);transition:transform .38s var(--ease);display:flex;flex-direction:column;overflow-y:auto}
+    .drawer.open{transform:translateX(0)}
+    .drawer-head{display:flex;align-items:center;justify-content:space-between;padding:1.2rem var(--pad);border-bottom:1px solid var(--border)}
+    .drawer-head span{font-family:var(--fd);font-size:1.2rem;font-weight:400;letter-spacing:.15em;text-transform:uppercase;color:var(--teal)}
+    .drawer-close{background:none;border:none;font-size:1.3rem;color:var(--text-muted);line-height:1}
+    .drawer-links{padding:1.5rem var(--pad);display:flex;flex-direction:column;gap:0}
+    .drawer-links a{font-family:var(--fd);font-size:1.5rem;font-weight:300;color:var(--teal);letter-spacing:.04em;padding:.75rem 0;border-bottom:1px solid var(--border);transition:color .2s,padding-left .2s}
+    .drawer-links a:hover{color:var(--sand-dark);padding-left:.5rem}
+    .drawer-footer{margin-top:auto;padding:1.5rem var(--pad);font-size:.7rem;color:var(--text-muted);letter-spacing:.1em}
+
+    /* ── PAGE HERO ── */
+    .page-hero{background:var(--teal);padding:3.5rem var(--pad) 3rem;position:relative;overflow:hidden}
+    .page-hero::after{content:'SERVICES';position:absolute;right:-1rem;top:50%;transform:translateY(-50%);font-family:var(--fd);font-size:clamp(5rem,20vw,10rem);font-weight:300;letter-spacing:.1em;color:rgba(237,229,211,.04);line-height:1;pointer-events:none;white-space:nowrap}
+    .page-hero-inner{max-width:var(--max-w);margin:0 auto;position:relative;z-index:1}
+    .breadcrumb{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(237,229,211,.4);margin-bottom:.8rem}
+    .breadcrumb a{color:var(--sand);transition:color .2s}
+    .breadcrumb a:hover{color:var(--cream)}
+    .breadcrumb span{margin:0 .4rem}
+    .page-hero h1{font-family:var(--fd);font-size:clamp(2.2rem,7vw,3.5rem);font-weight:300;color:var(--cream-light);line-height:1.05;margin-bottom:.8rem}
+    .page-hero h1 em{font-style:italic;color:var(--sand)}
+    .page-hero p{font-size:.82rem;color:rgba(237,229,211,.6);max-width:420px;line-height:1.8}
+
+    /* ── WALK-IN BANNER ── */
+    .walkin-banner{background:var(--cream);border-bottom:1px solid var(--border);padding:1rem var(--pad)}
+    .walkin-inner{max-width:var(--max-w);margin:0 auto;display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+    .walkin-icon{width:36px;height:36px;background:var(--teal);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .walkin-text{flex:1}
+    .walkin-text strong{display:block;font-size:.78rem;font-weight:500;color:var(--teal);margin-bottom:.1rem}
+    .walkin-text span{font-size:.72rem;color:var(--text-muted)}
+    .walkin-cta{font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:var(--teal);border-bottom:1px solid var(--sand);padding-bottom:1px;white-space:nowrap}
+
+    /* ── MAIN CONTENT ── */
+    .services-wrap{max-width:var(--max-w);margin:0 auto;padding:3rem var(--pad) 5rem}
+
+    /* ── SERVICE BLOCK ── */
+    .svc-block{margin-bottom:0;border-bottom:1px solid var(--border)}
+    .svc-block:last-child{border-bottom:none}
+
+    .svc-header{display:flex;align-items:flex-start;gap:1.2rem;padding:2.5rem 0 1.5rem;cursor:pointer}
+    .svc-num{font-family:var(--fd);font-size:.75rem;letter-spacing:.12em;color:var(--sage);width:28px;flex-shrink:0;padding-top:4px}
+    .svc-title-wrap{flex:1}
+    .svc-name{font-family:var(--fd);font-size:clamp(1.5rem,5vw,2rem);font-weight:400;color:var(--teal);line-height:1.1;margin-bottom:.3rem}
+    .svc-name em{font-style:italic;font-weight:300;color:var(--sand-dark)}
+    .svc-tagline{font-size:.72rem;color:var(--text-muted);letter-spacing:.04em}
+    .svc-toggle{font-size:1.2rem;color:var(--sage);transition:transform .35s var(--ease);flex-shrink:0;padding-top:4px}
+    .svc-block.open .svc-toggle{transform:rotate(45deg)}
+
+    .svc-body{overflow:hidden;max-height:0;transition:max-height .5s var(--ease)}
+    .svc-block.open .svc-body{max-height:1000px}
+
+    .svc-content{padding-bottom:2.5rem;display:grid;grid-template-columns:1fr;gap:2rem}
+
+    /* image placeholder */
+    .svc-img{aspect-ratio:16/9;background:var(--cream);position:relative;overflow:hidden;border:1px solid var(--border)}
+    .svc-img .svc-img-ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem}
+    .svc-img .svc-img-ph svg{opacity:.15}
+    .svc-img .svc-img-ph small{font-size:.55rem;letter-spacing:.15em;text-transform:uppercase;color:var(--sage);opacity:.6}
+
+    .svc-detail p{font-size:.82rem;color:var(--text-mid);line-height:1.9;margin-bottom:1.2rem}
+    .svc-detail p strong{color:var(--teal);font-weight:500}
+
+    /* what to expect list */
+    .expect-title{font-size:.58rem;letter-spacing:.25em;text-transform:uppercase;color:var(--sage);margin-bottom:.8rem}
+    .expect-list{display:flex;flex-direction:column;gap:.5rem;margin-bottom:1.5rem}
+    .expect-item{display:flex;align-items:flex-start;gap:.7rem;font-size:.78rem;color:var(--text-mid);line-height:1.6}
+    .expect-dot{width:5px;height:5px;border-radius:50%;background:var(--sand);flex-shrink:0;margin-top:.55rem}
+
+    /* pricing card */
+    .pricing-card{background:var(--cream);padding:1.2rem 1.4rem;border-left:2px solid var(--sand);margin-bottom:1.5rem}
+    .pricing-card-title{font-size:.58rem;letter-spacing:.25em;text-transform:uppercase;color:var(--sage);margin-bottom:.8rem}
+    .price-rows{display:flex;flex-direction:column;gap:.4rem}
+    .price-row{display:flex;justify-content:space-between;align-items:baseline;font-size:.78rem;color:var(--text-mid);padding-bottom:.4rem;border-bottom:1px solid var(--border)}
+    .price-row:last-child{border-bottom:none;padding-bottom:0}
+    .price-row span:last-child{font-family:var(--fd);font-size:.95rem;color:var(--sand-dark);white-space:nowrap}
+
+    /* timing badge */
+    .timing-badge{display:inline-flex;align-items:center;gap:.5rem;background:var(--teal);color:var(--cream);padding:.45rem 1rem;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:1.5rem}
+
+    /* book CTA */
+    .svc-cta-row{display:flex;gap:.75rem;flex-wrap:wrap}
+    .btn-teal{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.8rem;background:var(--teal);color:var(--cream);font-family:var(--fb);font-size:.7rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;border:none;border-radius:2px;transition:background .2s}
+    .btn-teal:hover{background:var(--teal-mid)}
+    .btn-wa-sm{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.5rem;background:#25D366;color:white;font-family:var(--fb);font-size:.7rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;border:none;border-radius:2px;transition:opacity .2s}
+    .btn-wa-sm:hover{opacity:.88}
+
+    /* ── GEN Z STRIP ── */
+    .genz-strip{background:var(--teal);padding:3rem var(--pad)}
+    .genz-inner{max-width:var(--max-w);margin:0 auto}
+    .genz-strip .sec-label{font-size:.58rem;letter-spacing:.3em;text-transform:uppercase;color:var(--sand);margin-bottom:.5rem}
+    .genz-strip h2{font-family:var(--fd);font-size:clamp(1.8rem,5vw,2.5rem);font-weight:300;color:var(--cream-light);line-height:1.1;margin-bottom:1rem}
+    .genz-strip h2 em{font-style:italic;color:var(--sand)}
+    .genz-strip p{font-size:.8rem;color:rgba(237,229,211,.65);line-height:1.85;margin-bottom:2rem;max-width:560px}
+    .genz-moods{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem}
+    .mood-card{background:rgba(237,229,211,.06);border:1px solid rgba(237,229,211,.1);padding:1.2rem;transition:background .25s}
+    .mood-card:hover{background:rgba(237,229,211,.1)}
+    .mood-name{font-family:var(--fd);font-size:1.1rem;font-weight:400;color:var(--cream);margin-bottom:.3rem}
+    .mood-desc{font-size:.68rem;color:rgba(237,229,211,.5);line-height:1.6}
+
+    /* ── HOW IT WORKS ── */
+    .how-wrap{max-width:var(--max-w);margin:0 auto;padding:3rem var(--pad)}
+    .how-steps{display:flex;flex-direction:column;gap:0;margin-top:2rem}
+    .how-step{display:flex;gap:1.2rem;padding:1.5rem 0;border-bottom:1px solid var(--border)}
+    .how-step:last-child{border-bottom:none}
+    .step-num{font-family:var(--fd);font-size:2rem;font-weight:300;color:rgba(31,64,69,.15);flex-shrink:0;width:40px;line-height:1}
+    .step-body h4{font-family:var(--fd);font-size:1.1rem;font-weight:400;color:var(--teal);margin-bottom:.3rem}
+    .step-body p{font-size:.78rem;color:var(--text-muted);line-height:1.75}
+
+    /* ── FINAL CTA ── */
+    .final-cta{background:var(--cream);padding:3rem var(--pad);text-align:center}
+    .final-cta-inner{max-width:500px;margin:0 auto}
+    .final-cta h2{font-family:var(--fd);font-size:clamp(1.8rem,5vw,2.5rem);font-weight:300;color:var(--teal);line-height:1.1;margin-bottom:.8rem}
+    .final-cta h2 em{font-style:italic;color:var(--sand-dark)}
+    .final-cta p{font-size:.8rem;color:var(--text-muted);line-height:1.8;margin-bottom:2rem}
+    .final-cta-btns{display:flex;flex-direction:column;gap:.75rem;align-items:center}
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+    .reveal{opacity:0;transform:translateY(20px);transition:opacity .65s ease,transform .65s ease}
+    .reveal.on{opacity:1;transform:translateY(0)}
+    .rd1{transition-delay:.1s}.rd2{transition-delay:.2s}.rd3{transition-delay:.3s}
+
+    /* ── DESKTOP ── */
+    @media(min-width:768px){
+      .nav-ham{display:none}
+      .nav-desktop{display:flex}
+      .svc-content{grid-template-columns:1fr 1fr;gap:3rem}
+      .genz-moods{grid-template-columns:repeat(4,1fr)}
+      .final-cta-btns{flex-direction:row;justify-content:center}
+      .btn-teal,.btn-wa-sm{width:auto}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- DRAWER -->
+  <div class="drawer-overlay" id="overlay" onclick="closeDrawer()"></div>
+  <div class="drawer" id="drawer">
+    <div class="drawer-head">
+      <span>Amazani</span>
+      <button class="drawer-close" onclick="closeDrawer()">✕</button>
+    </div>
+    <div class="drawer-links">
+      <a href="index.html" onclick="closeDrawer()">Home</a>
+      <a href="shop.html" onclick="closeDrawer()">Shop</a>
+      <a href="services.html" onclick="closeDrawer()">Services</a>
+      <a href="about.html" onclick="closeDrawer()">Our Story</a>
+      <a href="contact.html" onclick="closeDrawer()">Visit Us</a>
+      <a href="contact.html" onclick="closeDrawer()">Contact</a>
+    </div>
+    <div class="drawer-footer">Nyeri, Kenya · Hand-Picked Thrift</div>
+  </div>
+
+  <!-- ANN BAR -->
+  <div class="ann-bar" id="annBar">
+    <span>🪡 New drops every Friday — <strong>Come visit us in Nyeri</strong> | Open 9AM – 7PM Daily</span>
+    <button class="ann-close" onclick="document.getElementById('annBar').remove()">×</button>
+  </div>
+
+  <!-- NAV -->
+  <div class="nav-wrap">
+    <nav>
+      <button class="nav-ham" onclick="openDrawer()" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <a href="index.html" class="nav-logo">
+        <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="14" cy="14" r="13" stroke="#1F4045" stroke-width="0.8" opacity="0.4"/>
+          <path d="M8 20 L14 8 L20 20" stroke="#1F4045" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M10.5 16 H17.5" stroke="#D0AE8A" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+        Amazani
+      </a>
+      <ul class="nav-desktop">
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="services.html" class="active">Services</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Visit Us</a></li>
+      </ul>
+      <div class="nav-icons">
+        <button aria-label="Search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></button>
+        <button aria-label="Wishlist"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+        <button aria-label="Cart" style="position:relative"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span class="cart-badge">0</span></button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- PAGE HERO -->
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <p class="breadcrumb"><a href="index.html">Home</a><span>›</span>Services</p>
+      <h1 class="reveal">More than<br>a <em>clothes shop.</em></h1>
+      <p class="reveal rd1">We don't just sell you a piece — we help you wear it right, make it fit, and make it yours. Walk in. Browse. Stay as long as you need.</p>
+    </div>
+  </div>
+
+  <!-- WALK-IN BANNER -->
+  <div class="walkin-banner">
+    <div class="walkin-inner">
+      <div class="walkin-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#EDE5D3" stroke-width="1.6"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </div>
+      <div class="walkin-text">
+        <strong>Walk-in Welcome — No Appointment Needed</strong>
+        <span>Come in, browse our closet, and let a piece find you. Our team is always on standby.</span>
+      </div>
+      <a href="contact.html" class="walkin-cta">Find Us →</a>
+    </div>
+  </div>
+
+  <!-- SERVICES ACCORDION -->
+  <div class="services-wrap">
+
+    <!-- ── SERVICE 01: TAILORING & FITTING ── -->
+    <div class="svc-block open" id="svc1">
+      <div class="svc-header" onclick="toggleSvc('svc1')">
+        <span class="svc-num">01</span>
+        <div class="svc-title-wrap">
+          <h2 class="svc-name">Tailoring <em>&amp; Fitting</em></h2>
+          <p class="svc-tagline">Every body is different. Every fit should be too.</p>
+        </div>
+        <span class="svc-toggle">+</span>
+      </div>
+      <div class="svc-body">
+        <div class="svc-content reveal">
+          <div>
+            <div class="svc-img">
+              <!-- <img src="images/service-tailoring.jpg" alt="Tailoring at Amazani"> -->
+              <div class="svc-img-ph">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#7F9492" stroke-width="1"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                <small>images/service-tailoring.jpg</small>
+              </div>
+            </div>
+          </div>
+          <div class="svc-detail">
+            <p>Our tailors are the heart of Amazani. They don't just alter clothes — they <strong>transform them</strong>. A blazer that's slightly too wide becomes razor-sharp. A dress that falls wrong gets pinned, cut, and rebuilt to sit exactly the way it should on your body.</p>
+            <p>Beyond alterations, our tailors also work on pieces that come in with <strong>minor damage or wear</strong> — turning scratches, fades, and imperfections into intentional design details. These become our most unique and highest-valued finds.</p>
+
+            <p class="expect-title">What to expect</p>
+            <div class="expect-list">
+              <div class="expect-item"><span class="expect-dot"></span><span>Walk in with the piece you want fitted — bought from us or brought from home</span></div>
+              <div class="expect-item"><span class="expect-dot"></span><span>Our tailor assesses the fit and discusses the changes with you directly</span></div>
+              <div class="expect-item"><span class="expect-dot"></span><span>Alterations are done in-store — turnaround depends on complexity</span></div>
+              <div class="expect-item"><span class="expect-dot"></span><span>You try it on again before leaving</span></div>
+            </div>
+
+            <div class="pricing-card">
+              <p class="pricing-card-title">Pricing</p>
+              <div class="price-rows">
+                <div class="price-row"><span>Basic hemming / taking in</span><span>From KSh 150</span></div>
+                <div class="price-row"><span>Structural alterations</span><span>From KSh 300</span></div>
+                <div class="price-row"><span>Full piece reconstruction</span><span>From KSh 500</span></div>
+                <div class="price-row"><span>Fitting on Amazani purchase</span><span>Complimentary</span></div>
+              </div>
+            </div>
+
+            <div class="svc-cta-row">
+              <a href="https://wa.me/254110563865?text=Hi%20Amazani!%20I%27d%20like%20to%20book%20a%20tailoring%20session." target="_blank" class="btn-wa-sm">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+                Book on WhatsApp
+              </a>
+              <a href="contact.html" class="btn-teal">Walk In — No Booking Needed</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SERVICE 02: FASHION CONSULTATION ── -->
+    <div class="svc-block" id="svc2">
+      <div class="svc-header" onclick="toggleSvc('svc2')">
+        <span class="svc-num">02</span>
+        <div class="svc-title-wrap">
+          <h2 class="svc-name">Fashion <em>Consultation</em></h2>
+          <p class="svc-tagline">Know your aesthetic. Own it completely.</p>
+        </div>
+        <span class="svc-toggle">+</span>
+      </div>
+      <div class="svc-body">
+        <div class="svc-content reveal">
+          <div>
+            <div class="svc-img">
+              <!-- <img src="images/service-consultation.jpg" alt="Fashion Consultation at Amazani"> -->
+              <div class="svc-img-ph">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#7F9492" stroke-width="1"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                <small>images/service-consultation.jpg</small>
+              </div>
+            </div>
+          </div>
+          <div class="svc-detail">
+            <p>Gen Z doesn't shop by category — they shop by <strong>identity</strong>. A consultation at Amazani isn't about being told what to wear. It's about figuring out <strong>who you are when you get dressed</strong> — and building a wardrobe that says it without words.</p>
+            <p>Walk in, sit down with our consultant, and take as long as you need. No timer. No rush. You leave when you're fully served — not a minute before. We'll walk you through our closet, pull pieces that match your energy, and help you see combinations you wouldn't have thought of.</p>
+
+            <p class="expect-title">What to expect</p>
+            <div class="expect-list">
+              <div class="expect-item"><span class="expect-dot"></span><span>Walk in any time during opening hours — no appointment needed</span></div>
+              <div class="expect-item"><span class="expect-dot"></span><span>Our consultant talks through your style, lifestyle, and what you're going for</span></div>
+              <div class="expect-item"><span class="expect-dot"></span><span>We pull pieces from the closet and build complete looks around you</span></div>
+              <div class="expect-item"><span class="expect-dot"></span><span>You try things on, we give honest feedback, and you leave knowing your aesthetic</span></div>
+              <div class="expect-item"><span class="expect-dot"></span><span>Session runs as long as needed — you're done when you're satisfied</span></div>
+            </div>
+
+            <div class="pricing-card">
+              <p class="pricing-card-title">Pricing</p>
+              <div class="price-rows">
+                <div class="price-row"><span>Style consultation (walk-in)</span><span>KSh 200</span></div>
+                <div class="price-row"><span>Consultation + purchase</span><span>Consultation Free</span></div>
+                <div class="price-row"><span>Full wardrobe session</span><span>From KSh 500</span></div>
+              </div>
+            </div>
+
+            <div class="svc-cta-row">
+              <a href="https://wa.me/254110563865?text=Hi%20Amazani!%20I%27d%20like%20a%20fashion%20consultation." target="_blank" class="btn-wa-sm">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+                Chat First
+              </a>
+              <a href="contact.html" class="btn-teal">Walk In Anytime</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SERVICE 03: DESIGN & REDESIGN ── -->
+    <div class="svc-block" id="svc3">
+      <div class="svc-header" onclick="toggleSvc('svc3')">
+        <span class="svc-num">03</span>
+        <div class="svc-title-wrap">
+          <h2 class="svc-name">Design <em>&amp; Redesign</em></h2>
+          <p class="svc-tagline">Turn old into one of a kind. Afternoons only — 4PM to 7PM.</p>
+        </div>
+        <span class="svc-toggle">+</span>
+      </div>
+      <div class="svc-body">
+        <div class="svc-content reveal">
+          <div>
+            <div class="svc-img">
+              <!-- <img src="images/service-redesign.jpg" alt="Redesign at Amazani"> -->
+              <div class="svc-img-ph">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#7F9492" stroke-width="1"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                <small>images/service-redesign.jpg</small>
+              </div>
+            </div>
+          </div>
+          <div class="svc-detail">
+            <div class="timing-badge">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              Afternoons Only · 4:00 PM – 7:00 PM
+            </div>
+
+            <p>Have a piece you love but it's stopped working for you? A jacket that's too plain, a shirt that feels dated, or something with a tear that's been sitting in your wardrobe for months? Bring it in. Our designer will <strong>reimagine it from the ground up</strong>.</p>
+            <p>This is the most Gen Z thing we do. Distressing, patching, cropping, overdyeing, deconstructing — we turn damaged or ordinary into <strong>deliberately unique</strong>. No two redesigns are ever the same, and that's the whole point.</p>
+
+            <p class="expect-title">What to expect</p>
+            <div class="expect-list">
+              <div class="expect-item"><span class="expect-dot"></span><span>Bring in the piece you want redesigned — from home or bought from us</span></div>
+              <div class="expect-item"><span class="expect-dot"></span><span>Discuss the direction with our designer — they'll suggest ideas or execute yours</span></div>
+              <div class="expect-item"><span class="expect-dot"></span><span>Work is done during afternoon sessions — collection time agreed upfront</span></div>
+              <div class="expect-item"><span class="expect-dot"></span><span>Final piece is one of a kind — never duplicated</span></div>
+            </div>
+
+            <div class="pricing-card">
+              <p class="pricing-card-title">Pricing</p>
+              <div class="price-rows">
+                <div class="price-row"><span>Minor customisation (patches, cuts)</span><span>From KSh 300</span></div>
+                <div class="price-row"><span>Full redesign</span><span>From KSh 600</span></div>
+                <div class="price-row"><span>Designer-led concept piece</span><span>Quoted per job</span></div>
+              </div>
+            </div>
+
+            <div class="svc-cta-row">
+              <a href="https://wa.me/254110563865?text=Hi%20Amazani!%20I%27d%20like%20to%20bring%20in%20a%20piece%20for%20redesign." target="_blank" class="btn-wa-sm">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+                Book Afternoon Slot
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SERVICE 04: CUSTOM FROM SCRATCH ── -->
+    <div class="svc-block" id="svc4">
+      <div class="svc-header" onclick="toggleSvc('svc4')">
+        <span class="svc-num">04</span>
+        <div class="svc-title-wrap">
+          <h2 class="svc-name">Custom <em>from Scratch</em></h2>
+          <p class="svc-tagline">Designed by you. Built by us. Worn by nobody else.</p>
+        </div>
+        <span class="svc-toggle">+</span>
+      </div>
+      <div class="svc-body">
+        <div class="svc-content reveal">
+          <div>
+            <div class="svc-img">
+              <!-- <img src="images/service-custom.jpg" alt="Custom clothing at Amazani"> -->
+              <div class="svc-img-ph">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#7F9492" stroke-width="1"><path d="M6 3v7a6 6 0 0 0 6 6 6 6 0 0 0 6-6V3"/><line x1="4" y1="21" x2="20" y2="21"/></svg>
+                <small>images/service-custom.jpg</small>
+              </div>
+            </div>
+          </div>
+          <div class="svc-detail">
+            <p>You have an idea in your head that you've never seen in a shop. That's exactly what this service is for. Our tailors and designer work together to <strong>build a garment from nothing</strong> — from your concept sketch, reference photo, or just a feeling you can describe.</p>
+            <p>You bring the vision. We bring the craft. You supply your own fabric and materials, and we handle every cut and stitch until the piece is <strong>exactly what you imagined</strong> — or better.</p>
+
+            <p class="expect-title">What to expect</p>
+            <div class="expect-list">
+              <div class="expect-item"><span class="expect-dot"></span><span>Come in for a design consultation — bring reference images, sketches, or just describe the idea</span></div>
+              <div class="expect-item"><span class="expect-dot"></span><span>You source and supply the fabric and materials</span></div>
+              <div class="expect-item"><span class="expect-dot"></span><span>Our team creates a pattern and talks through construction with you</span></div>
+              <div class="expect-item"><span class="expect-dot"></span><span>Fittings happen in-store during the build — turnaround agreed upfront based on complexity</span></div>
+              <div class="expect-item"><span class="expect-dot"></span><span>You collect a finished piece that exists nowhere else in the world</span></div>
+            </div>
+
+            <div class="pricing-card">
+              <p class="pricing-card-title">Pricing</p>
+              <div class="price-rows">
+                <div class="price-row"><span>Simple garment (tee, shorts)</span><span>From KSh 350</span></div>
+                <div class="price-row"><span>Mid-complexity (dress, jacket)</span><span>From KSh 800</span></div>
+                <div class="price-row"><span>Complex / multi-piece</span><span>Quoted per design</span></div>
+                <div class="price-row"><span>Fabric &amp; materials</span><span>Supplied by you</span></div>
+              </div>
+            </div>
+
+            <div class="svc-cta-row">
+              <a href="https://wa.me/254110563865?text=Hi%20Amazani!%20I%27d%20like%20to%20discuss%20a%20custom%20piece%20from%20scratch." target="_blank" class="btn-wa-sm">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+                Discuss Your Idea
+              </a>
+              <a href="contact.html" class="btn-teal">Visit the Store</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /services-wrap -->
+
+  <!-- GEN Z IDENTITY STRIP -->
+  <div class="genz-strip">
+    <div class="genz-inner">
+      <p class="sec-label reveal">Shop by Identity</p>
+      <h2 class="reveal rd1">We don't sell clothes.<br><em>We curate aesthetics.</em></h2>
+      <p class="reveal rd2">Forget categories. Shop by the vibe you're going for. Every section of our closet is a mood — walk in knowing your aesthetic, or walk out having found it.</p>
+      <div class="genz-moods reveal rd2">
+        <div class="mood-card">
+          <div class="mood-name">Y2K &amp; Retro</div>
+          <div class="mood-desc">Baby tees, low-rise cuts, vintage prints. The early 2000s done right.</div>
+        </div>
+        <div class="mood-card">
+          <div class="mood-name">Clean &amp; Minimal</div>
+          <div class="mood-desc">Oversized neutrals, wide-leg silhouettes, gender-fluid basics.</div>
+        </div>
+        <div class="mood-card">
+          <div class="mood-name">Utility &amp; Edge</div>
+          <div class="mood-desc">Cargo, structured outerwear, functional pieces made fashion.</div>
+        </div>
+        <div class="mood-card">
+          <div class="mood-name">The Drop</div>
+          <div class="mood-desc">Rotating micro-trends. Always fresh, always limited, always Friday.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOW A VISIT WORKS -->
+  <div class="how-wrap">
+    <p class="sec-label reveal">The Experience</p>
+    <h2 class="reveal rd1" style="font-family:var(--fd);font-size:clamp(1.8rem,5vw,2.5rem);font-weight:400;color:var(--teal);line-height:1.1">How a visit <em style="font-style:italic;font-weight:300;color:var(--sand-dark)">works.</em></h2>
+    <div class="how-steps">
+      <div class="how-step reveal">
+        <div class="step-num">1</div>
+        <div class="step-body"><h4>Walk in — no booking needed</h4><p>Open 9AM to 7PM, every day. Come alone, come with friends, come with a piece you want worked on. The door is always open.</p></div>
+      </div>
+      <div class="how-step reveal rd1">
+        <div class="step-num">2</div>
+        <div class="step-body"><h4>Browse the closet</h4><p>Our pieces are arranged by vibe, not category. Walk through, touch, try on. Something will catch your eye — that's the point.</p></div>
+      </div>
+      <div class="how-step reveal rd2">
+        <div class="step-num">3</div>
+        <div class="step-body"><h4>Talk to our team</h4><p>Need fitting? Want a consult? Brought something to redesign? Our team handles everything in-store. No referrals, no waiting rooms.</p></div>
+      </div>
+      <div class="how-step reveal rd3">
+        <div class="step-num">4</div>
+        <div class="step-body"><h4>Leave looking different</h4><p>Not just different from everyone else — different from who walked in. That's the Amazani promise.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FINAL CTA -->
+  <div class="final-cta">
+    <div class="final-cta-inner">
+      <h2 class="reveal">Ready to <em>come in?</em></h2>
+      <p class="reveal rd1">We're in Nyeri Town, open every day from 9AM to 7PM. No appointment. No pressure. Just good fashion and people who know what they're doing.</p>
+      <div class="final-cta-btns reveal rd2">
+        <a href="https://wa.me/254110563865?text=Hi%20Amazani!%20I%27d%20like%20to%20know%20more%20about%20your%20services." target="_blank" class="btn-wa-sm" style="width:100%;justify-content:center">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+          WhatsApp Us
+        </a>
+        <a href="contact.html" class="btn-teal" style="width:100%;justify-content:center;display:flex">Get Directions</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function openDrawer(){document.getElementById('drawer').classList.add('open');document.getElementById('overlay').classList.add('open');document.body.style.overflow='hidden'}
+    function closeDrawer(){document.getElementById('drawer').classList.remove('open');document.getElementById('overlay').classList.remove('open');document.body.style.overflow=''}
+
+    function toggleSvc(id) {
+      const block = document.getElementById(id);
+      const isOpen = block.classList.contains('open');
+      // close all
+      document.querySelectorAll('.svc-block').forEach(b => b.classList.remove('open'));
+      // open clicked if it was closed
+      if (!isOpen) block.classList.add('open');
+    }
+
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if(e.isIntersecting){e.target.classList.add('on');obs.unobserve(e.target)} });
+    }, {threshold:0.08});
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  </script>
+</body>
+</html>

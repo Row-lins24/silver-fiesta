@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amazani — Curated Thrift Kenya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,700;1,9..144,300;1,9..144,400&family=DM+Sans:wght@300;400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="amazani-style.css" />
+</head>
+<body>
+
+  <!-- ANNOUNCEMENT BAR -->
+  <div class="announce-bar" id="announceBar">
+    <span>&#127811; Free delivery in Nairobi above <strong>KSh 2,000</strong> &nbsp;|&nbsp; Authentic. Verified. Sustainable.</span>
+    <button class="announce-close" id="announceClose" aria-label="Close">&times;</button>
+  </div>
+
+  <!-- NAVIGATION -->
+  <nav class="navbar" id="navbar">
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <!-- LOGO -->
+    <a href="#" class="nav-logo">
+      <svg class="logo-svg" viewBox="0 0 60 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Amazani">
+        <!-- Left horn -->
+        <path d="M14 36 C14 36 4 28 3 18 C2 8 8 3 13 4 C18 5 20 10 19 17 C18 24 15 30 16 36" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        <!-- Right horn -->
+        <path d="M46 36 C46 36 56 28 57 18 C58 8 52 3 47 4 C42 5 40 10 41 17 C42 24 45 30 44 36" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        <!-- Connecting bridge -->
+        <path d="M16 36 Q30 30 44 36" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
+        <!-- Inner horn detail left -->
+        <path d="M15 32 C15 32 9 24 9 16 C9 10 12 6 15 7" stroke="currentColor" stroke-width="1" stroke-linecap="round" fill="none" opacity="0.5"/>
+        <!-- Inner horn detail right -->
+        <path d="M45 32 C45 32 51 24 51 16 C51 10 48 6 45 7" stroke="currentColor" stroke-width="1" stroke-linecap="round" fill="none" opacity="0.5"/>
+      </svg>
+      <span class="logo-text">Amazani</span>
+    </a>
+
+    <!-- DESKTOP NAV LINKS -->
+    <ul class="nav-links">
+      <li><a href="#" class="nav-link active">Home</a></li>
+      <li class="nav-dropdown">
+        <a href="#shop" class="nav-link">Shop <span class="chevron">&#8964;</span></a>
+        <div class="dropdown-menu">
+          <a href="#">All Items</a>
+          <a href="#">Footwear</a>
+          <a href="#">Tops &amp; Shirts</a>
+          <a href="#">Bottoms</a>
+          <a href="#">Outerwear</a>
+          <a href="#">Accessories</a>
+          <a href="#">Bags</a>
+        </div>
+      </li>
+      <li><a href="#new" class="nav-link">New In</a></li>
+      <li><a href="#about" class="nav-link">Our Story</a></li>
+      <li><a href="#" class="nav-link">Sell With Us</a></li>
+    </ul>
+
+    <!-- NAV ACTIONS -->
+    <div class="nav-actions">
+      <button class="nav-icon-btn" id="searchToggle" aria-label="Search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </button>
+      <button class="nav-icon-btn" id="wishlistToggle" aria-label="Wishlist">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        <span class="badge" id="wishBadge">0</span>
+      </button>
+      <button class="nav-icon-btn cart-btn" id="cartToggle" aria-label="Cart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="badge" id="cartBadge">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- SEARCH BAR -->
+  <div class="search-overlay" id="searchOverlay">
+    <div class="search-inner">
+      <input type="text" placeholder="Search for sneakers, jackets, vintage finds..." id="searchInput" class="search-input" autocomplete="off" />
+      <button class="search-close" id="searchClose">&times;</button>
+    </div>
+    <div class="search-suggestions">
+      <span>Trending:</span>
+      <button class="suggestion-tag" onclick="fillSearch(this)">Vans</button>
+      <button class="suggestion-tag" onclick="fillSearch(this)">Vintage Denim</button>
+      <button class="suggestion-tag" onclick="fillSearch(this)">Nike Air Force</button>
+      <button class="suggestion-tag" onclick="fillSearch(this)">Leather Jacket</button>
+      <button class="suggestion-tag" onclick="fillSearch(this)">Hoodies</button>
+    </div>
+  </div>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="#">Home</a></li>
+      <li><a href="#shop">Shop All</a></li>
+      <li><a href="#">Footwear</a></li>
+      <li><a href="#">Clothing</a></li>
+      <li><a href="#">Accessories</a></li>
+      <li><a href="#new">New In</a></li>
+      <li><a href="#about">Our Story</a></li>
+      <li><a href="#">Sell With Us</a></li>
+    </ul>
+    <div class="mobile-menu-footer">
+      <p>@amazani.ke</p>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-bg">
+      <div class="hero-shape shape-1"></div>
+      <div class="hero-shape shape-2"></div>
+      <div class="hero-shape shape-3"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <span class="dot-pulse"></span>
+        New Drops Every Friday &mdash; Nairobi&rsquo;s Finest Thrift
+      </div>
+      <h1 class="hero-h1">Find Your <em>Second</em><br/>First Favourite</h1>
+      <p class="hero-sub">Curated pre-loved fashion from global brands. Authenticated. Affordable. Amazani.</p>
+      <div class="hero-btns">
+        <a href="#shop" class="btn-primary">Shop Now</a>
+        <a href="#new" class="btn-ghost">New Arrivals</a>
+      </div>
+      <div class="hero-stats">
+        <div class="h-stat"><strong>2,400+</strong><span>Items Listed</span></div>
+        <div class="h-stat-divider"></div>
+        <div class="h-stat"><strong>98%</strong><span>Authentic Rate</span></div>
+        <div class="h-stat-divider"></div>
+        <div class="h-stat"><strong>4.9&#9733;</strong><span>Customer Rating</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card-float">
+        <div class="float-card card-1">
+          <div class="fc-img fc-img-1"></div>
+          <div class="fc-info">
+            <span class="fc-brand">Vans</span>
+            <span class="fc-price">KSh 3,200</span>
+          </div>
+        </div>
+        <div class="float-card card-2">
+          <div class="fc-img fc-img-2"></div>
+          <div class="fc-info">
+            <span class="fc-brand">Nike</span>
+            <span class="fc-price">KSh 4,500</span>
+          </div>
+        </div>
+        <div class="float-card card-3">
+          <div class="fc-img fc-img-3"></div>
+          <div class="fc-info">
+            <span class="fc-brand">Levi's</span>
+            <span class="fc-price">KSh 1,800</span>
+          </div>
+        </div>
+        <div class="hero-badge-verified">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          100% Verified
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES STRIP -->
+  <section class="categories-section" id="categories">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-eyebrow">Browse by Category</p>
+        <h2 class="section-title">What are you<br/><em>looking for?</em></h2>
+      </div>
+      <div class="categories-grid">
+        <a href="#" class="cat-card cat-footwear">
+          <div class="cat-icon">&#128246;</div>
+          <span class="cat-label">Footwear</span>
+          <span class="cat-count">380+ items</span>
+        </a>
+        <a href="#" class="cat-card cat-tops">
+          <div class="cat-icon">&#128085;</div>
+          <span class="cat-label">Tops &amp; Shirts</span>
+          <span class="cat-count">520+ items</span>
+        </a>
+        <a href="#" class="cat-card cat-bottoms">
+          <div class="cat-icon">&#128086;</div>
+          <span class="cat-label">Bottoms</span>
+          <span class="cat-count">290+ items</span>
+        </a>
+        <a href="#" class="cat-card cat-outer">
+          <div class="cat-icon">&#129464;</div>
+          <span class="cat-label">Outerwear</span>
+          <span class="cat-count">140+ items</span>
+        </a>
+        <a href="#" class="cat-card cat-bags">
+          <div class="cat-icon">&#128092;</div>
+          <span class="cat-label">Bags &amp; Packs</span>
+          <span class="cat-count">200+ items</span>
+        </a>
+        <a href="#" class="cat-card cat-acc">
+          <div class="cat-icon">&#128141;</div>
+          <span class="cat-label">Accessories</span>
+          <span class="cat-count">310+ items</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED PRODUCTS -->
+  <section class="shop-section" id="shop">
+    <div class="container">
+      <div class="shop-header">
+        <div>
+          <p class="section-eyebrow">Hand-Picked for You</p>
+          <h2 class="section-title">Featured <em>Finds</em></h2>
+        </div>
+        <div class="filter-row">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="footwear">Footwear</button>
+          <button class="filter-btn" data-filter="tops">Tops</button>
+          <button class="filter-btn" data-filter="bottoms">Bottoms</button>
+          <button class="filter-btn" data-filter="outerwear">Outerwear</button>
+          <button class="filter-btn" data-filter="accessories">Accessories</button>
+        </div>
+      </div>
+
+      <div class="products-grid" id="productsGrid">
+
+        <div class="product-card" data-category="footwear" data-id="1" data-price="3200" data-name="Vans SK8-Hi Platform" data-brand="Vans">
+          <div class="product-img-wrap">
+            <div class="product-img pi-1"></div>
+            <div class="product-badges">
+              <span class="badge-condition mint">Mint</span>
+              <span class="badge-hot">&#128293; Hot</span>
+            </div>
+            <div class="product-actions">
+              <button class="pa-btn wishlist-btn" data-id="1" aria-label="Wishlist">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </button>
+              <button class="pa-btn quickview-btn" data-id="1" aria-label="Quick view">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="product-info">
+            <div class="product-top-row">
+              <span class="product-brand">Vans</span>
+              <span class="product-size">Size UK 7</span>
+            </div>
+            <h3 class="product-name">SK8-Hi Platform <br/>Forest Green</h3>
+            <div class="product-price-row">
+              <span class="product-price">KSh 3,200</span>
+              <span class="product-original">KSh 8,500</span>
+            </div>
+            <button class="add-to-cart" data-id="1">Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="tops" data-id="2" data-price="1200" data-name="Vintage Ralph Lauren Polo" data-brand="Ralph Lauren">
+          <div class="product-img-wrap">
+            <div class="product-img pi-2"></div>
+            <div class="product-badges">
+              <span class="badge-condition good">Good</span>
+            </div>
+            <div class="product-actions">
+              <button class="pa-btn wishlist-btn" data-id="2" aria-label="Wishlist">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </button>
+              <button class="pa-btn quickview-btn" data-id="2" aria-label="Quick view">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="product-info">
+            <div class="product-top-row">
+              <span class="product-brand">Ralph Lauren</span>
+              <span class="product-size">Size M</span>
+            </div>
+            <h3 class="product-name">Vintage Polo Shirt<br/>Classic Cream</h3>
+            <div class="product-price-row">
+              <span class="product-price">KSh 1,200</span>
+              <span class="product-original">KSh 4,000</span>
+            </div>
+            <button class="add-to-cart" data-id="2">Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="outerwear" data-id="3" data-price="4500" data-name="Vintage Leather Jacket" data-brand="Levi&apos;s">
+          <div class="product-img-wrap">
+            <div class="product-img pi-3"></div>
+            <div class="product-badges">
+              <span class="badge-condition mint">Mint</span>
+              <span class="badge-hot">&#11088; Premium</span>
+            </div>
+            <div class="product-actions">
+              <button class="pa-btn wishlist-btn" data-id="3" aria-label="Wishlist">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </button>
+              <button class="pa-btn quickview-btn" data-id="3" aria-label="Quick view">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="product-info">
+            <div class="product-top-row">
+              <span class="product-brand">Levi&apos;s</span>
+              <span class="product-size">Size L</span>
+            </div>
+            <h3 class="product-name">Brown Trucker<br/>Leather Jacket</h3>
+            <div class="product-price-row">
+              <span class="product-price">KSh 4,500</span>
+              <span class="product-original">KSh 18,000</span>
+            </div>
+            <button class="add-to-cart" data-id="3">Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="footwear" data-id="4" data-price="5200" data-name="Nike Air Force 1" data-brand="Nike">
+          <div class="product-img-wrap">
+            <div class="product-img pi-4"></div>
+            <div class="product-badges">
+              <span class="badge-condition good">Good</span>
+            </div>
+            <div class="product-actions">
+              <button class="pa-btn wishlist-btn" data-id="4" aria-label="Wishlist">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </button>
+              <button class="pa-btn quickview-btn" data-id="4" aria-label="Quick view">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="product-info">
+            <div class="product-top-row">
+              <span class="product-brand">Nike</span>
+              <span class="product-size">Size UK 9</span>
+            </div>
+            <h3 class="product-name">Air Force 1 Low<br/>Triple White</h3>
+            <div class="product-price-row">
+              <span class="product-price">KSh 5,200</span>
+              <span class="product-original">KSh 14,000</span>
+            </div>
+            <button class="add-to-cart" data-id="4">Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="bottoms" data-id="5" data-price="1800" data-name="Wrangler Vintage Denim" data-brand="Wrangler">
+          <div class="product-img-wrap">
+            <div class="product-img pi-5"></div>
+            <div class="product-badges">
+              <span class="badge-condition fair">Fair</span>
+            </div>
+            <div class="product-actions">
+              <button class="pa-btn wishlist-btn" data-id="5" aria-label="Wishlist">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </button>
+              <button class="pa-btn quickview-btn" data-id="5" aria-label="Quick view">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="product-info">
+            <div class="product-top-row">
+              <span class="product-brand">Wrangler</span>
+              <span class="product-size">W32 L30</span>
+            </div>
+            <h3 class="product-name">Vintage Washed<br/>Slim Denim</h3>
+            <div class="product-price-row">
+              <span class="product-price">KSh 1,800</span>
+              <span class="product-original">KSh 6,000</span>
+            </div>
+            <button class="add-to-cart" data-id="5">Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="accessories" data-id="6" data-price="950" data-name="Vintage Canvas Tote" data-brand="Generic">
+          <div class="product-img-wrap">
+            <div class="product-img pi-6"></div>
+            <div class="product-badges">
+              <span class="badge-condition mint">Mint</span>
+              <span class="badge-hot">&#128683; Last One</span>
+            </div>
+            <div class="product-actions">
+              <button class="pa-btn wishlist-btn" data-id="6" aria-label="Wishlist">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </button>
+              <button class="pa-btn quickview-btn" data-id="6" aria-label="Quick view">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="product-info">
+            <div class="product-top-row">
+              <span class="product-brand">Vintage</span>
+              <span class="product-size">One Size</span>
+            </div>
+            <h3 class="product-name">Heavy Canvas<br/>Tote Bag</h3>
+            <div class="product-price-row">
+              <span class="product-price">KSh 950</span>
+              <span class="product-original">KSh 2,500</span>
+            </div>
+            <button class="add-to-cart" data-id="6">Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="tops" data-id="7" data-price="2100" data-name="Champion Reverse Weave Hoodie" data-brand="Champion">
+          <div class="product-img-wrap">
+            <div class="product-img pi-7"></div>
+            <div class="product-badges">
+              <span class="badge-condition good">Good</span>
+            </div>
+            <div class="product-actions">
+              <button class="pa-btn wishlist-btn" data-id="7" aria-label="Wishlist">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </button>
+              <button class="pa-btn quickview-btn" data-id="7" aria-label="Quick view">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="product-info">
+            <div class="product-top-row">
+              <span class="product-brand">Champion</span>
+              <span class="product-size">Size XL</span>
+            </div>
+            <h3 class="product-name">Reverse Weave<br/>Grey Hoodie</h3>
+            <div class="product-price-row">
+              <span class="product-price">KSh 2,100</span>
+              <span class="product-original">KSh 7,000</span>
+            </div>
+            <button class="add-to-cart" data-id="7">Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="product-card" data-category="footwear" data-id="8" data-price="3800" data-name="Adidas Samba OG" data-brand="Adidas">
+          <div class="product-img-wrap">
+            <div class="product-img pi-8"></div>
+            <div class="product-badges">
+              <span class="badge-condition mint">Mint</span>
+              <span class="badge-hot">&#128293; Hot</span>
+            </div>
+            <div class="product-actions">
+              <button class="pa-btn wishlist-btn" data-id="8" aria-label="Wishlist">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </button>
+              <button class="pa-btn quickview-btn" data-id="8" aria-label="Quick view">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="product-info">
+            <div class="product-top-row">
+              <span class="product-brand">Adidas</span>
+              <span class="product-size">Size UK 8</span>
+            </div>
+            <h3 class="product-name">Samba OG<br/>Black Gum</h3>
+            <div class="product-price-row">
+              <span class="product-price">KSh 3,800</span>
+              <span class="product-original">KSh 12,000</span>
+            </div>
+            <button class="add-to-cart" data-id="8">Add to Cart</button>
+          </div>
+        </div>
+
+      </div>
+      <div class="load-more-row">
+        <button class="btn-outline" id="loadMore">Load More Items</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROMO BANNER -->
+  <section class="promo-section">
+    <div class="promo-inner">
+      <div class="promo-text">
+        <p class="promo-eyebrow">Limited Time</p>
+        <h2>Up to <em>70% Off</em><br/>Curated Drops</h2>
+        <p class="promo-sub">New items every Friday. Follow us to never miss a drop.</p>
+        <a href="#" class="btn-primary light">Shop the Sale</a>
+      </div>
+      <div class="promo-visual">
+        <div class="promo-circle"></div>
+        <div class="promo-tag-1">&#128640; Just Dropped</div>
+        <div class="promo-tag-2">Free Nairobi Delivery</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEW ARRIVALS -->
+  <section class="new-arrivals" id="new">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-eyebrow">Fresh This Week</p>
+        <h2 class="section-title">New <em>Arrivals</em></h2>
+      </div>
+      <div class="arrivals-scroll">
+        <div class="arrival-item" data-id="9" data-price="2400" data-name="The North Face Fleece">
+          <div class="arrival-img ai-1"></div>
+          <div class="arrival-info">
+            <span class="arrival-brand">The North Face</span>
+            <span class="arrival-name">Denali Fleece Jacket</span>
+            <span class="arrival-price">KSh 2,400</span>
+            <button class="arrival-cart" data-id="9">+ Cart</button>
+          </div>
+        </div>
+        <div class="arrival-item" data-id="10" data-price="1600" data-name="Tommy Hilfiger Tee">
+          <div class="arrival-img ai-2"></div>
+          <div class="arrival-info">
+            <span class="arrival-brand">Tommy Hilfiger</span>
+            <span class="arrival-name">Classic Logo Tee</span>
+            <span class="arrival-price">KSh 1,600</span>
+            <button class="arrival-cart" data-id="10">+ Cart</button>
+          </div>
+        </div>
+        <div class="arrival-item" data-id="11" data-price="6800" data-name="Jordan 1 Retro High">
+          <div class="arrival-img ai-3"></div>
+          <div class="arrival-info">
+            <span class="arrival-brand">Jordan Brand</span>
+            <span class="arrival-name">Air Jordan 1 Retro High</span>
+            <span class="arrival-price">KSh 6,800</span>
+            <button class="arrival-cart" data-id="11">+ Cart</button>
+          </div>
+        </div>
+        <div class="arrival-item" data-id="12" data-price="1100" data-name="Carhartt Beanie">
+          <div class="arrival-img ai-4"></div>
+          <div class="arrival-info">
+            <span class="arrival-brand">Carhartt</span>
+            <span class="arrival-name">WIP Watch Beanie</span>
+            <span class="arrival-price">KSh 1,100</span>
+            <button class="arrival-cart" data-id="12">+ Cart</button>
+          </div>
+        </div>
+        <div class="arrival-item" data-id="13" data-price="3500" data-name="Columbia Rain Jacket">
+          <div class="arrival-img ai-5"></div>
+          <div class="arrival-info">
+            <span class="arrival-brand">Columbia</span>
+            <span class="arrival-name">Watertight Rain Jacket</span>
+            <span class="arrival-price">KSh 3,500</span>
+            <button class="arrival-cart" data-id="13">+ Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST SECTION -->
+  <section class="trust-section" id="about">
+    <div class="container">
+      <div class="trust-grid">
+        <div class="trust-text">
+          <p class="section-eyebrow">Why Amazani</p>
+          <h2 class="section-title">Thrift done<br/><em>right.</em></h2>
+          <p class="trust-body">Every item that arrives at Amazani goes through our 12-point inspection before it ever reaches your hands. We believe pre-loved fashion should feel premium &mdash; because it is.</p>
+          <a href="#" class="btn-primary">Our Process</a>
+        </div>
+        <div class="trust-pillars">
+          <div class="pillar">
+            <div class="pillar-icon">&#10003;</div>
+            <h4>Authenticated</h4>
+            <p>Every item verified by our team against 12 quality checkpoints.</p>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">&#9854;</div>
+            <h4>Eco-Conscious</h4>
+            <p>Extending garment life reduces landfill waste and carbon footprint.</p>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">&#8987;</div>
+            <h4>Fast Delivery</h4>
+            <p>Nairobi same-day. Rest of Kenya within 3 days via G4S courier.</p>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">&#8635;</div>
+            <h4>Easy Returns</h4>
+            <p>7-day hassle-free return policy. No questions asked.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter-section">
+    <div class="newsletter-inner">
+      <div class="nl-icon">&#9993;</div>
+      <h2>Stay in the <em>Loop</em></h2>
+      <p>Get first access to new drops, exclusive deals, and styling tips. No spam.</p>
+      <form class="nl-form" id="nlForm">
+        <input type="email" placeholder="Your email address" class="nl-input" required />
+        <button type="submit" class="btn-primary">Subscribe</button>
+      </form>
+      <p class="nl-note">&#128274; We respect your privacy. Unsubscribe anytime.</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#" class="footer-logo">
+          <svg class="logo-svg" viewBox="0 0 60 40" fill="none">
+            <path d="M14 36 C14 36 4 28 3 18 C2 8 8 3 13 4 C18 5 20 10 19 17 C18 24 15 30 16 36" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+            <path d="M46 36 C46 36 56 28 57 18 C58 8 52 3 47 4 C42 5 40 10 41 17 C42 24 45 30 44 36" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+            <path d="M16 36 Q30 30 44 36" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
+          </svg>
+          Amazani
+        </a>
+        <p>Kenya's most trusted curated thrift platform. Based in Nairobi, shipping nationwide.</p>
+        <div class="social-links">
+          <a href="#" class="social-link" aria-label="Instagram">&#128248;</a>
+          <a href="#" class="social-link" aria-label="TikTok">&#127925;</a>
+          <a href="#" class="social-link" aria-label="WhatsApp">&#128241;</a>
+          <a href="#" class="social-link" aria-label="Twitter">&#120143;</a>
+        </div>
+      </div>
+      <div class="footer-links-group">
+        <h5>Shop</h5>
+        <ul>
+          <li><a href="#">All Items</a></li>
+          <li><a href="#">Footwear</a></li>
+          <li><a href="#">Tops &amp; Shirts</a></li>
+          <li><a href="#">Bottoms</a></li>
+          <li><a href="#">Outerwear</a></li>
+          <li><a href="#">Accessories</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-group">
+        <h5>Help</h5>
+        <ul>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Shipping &amp; Delivery</a></li>
+          <li><a href="#">Returns Policy</a></li>
+          <li><a href="#">Size Guide</a></li>
+          <li><a href="#">Authentication Guide</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-group">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#">Our Story</a></li>
+          <li><a href="#">Sell With Us</a></li>
+          <li><a href="#">Sustainability</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Amazani. All rights reserved. Nairobi, Kenya.</p>
+      <div class="payment-icons">
+        <span class="payment-icon">M-PESA</span>
+        <span class="payment-icon">VISA</span>
+        <span class="payment-icon">MASTERCARD</span>
+        <span class="payment-icon">AIRTEL</span>
+      </div>
+      <div class="footer-legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CART DRAWER -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <h3>Your Cart <span id="cartItemCount">(0 items)</span></h3>
+      <button class="cart-close" id="cartClose">&times;</button>
+    </div>
+    <div class="cart-body" id="cartBody">
+      <div class="cart-empty" id="cartEmpty">
+        <div class="cart-empty-icon">&#128092;</div>
+        <p>Your cart is empty</p>
+        <a href="#shop" class="btn-primary" id="cartShopLink">Start Shopping</a>
+      </div>
+      <div class="cart-items" id="cartItems"></div>
+    </div>
+    <div class="cart-footer" id="cartFooter" style="display:none">
+      <div class="cart-subtotal">
+        <span>Subtotal</span>
+        <span id="cartSubtotal">KSh 0</span>
+      </div>
+      <div class="cart-delivery-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        Free delivery on orders above KSh 2,000
+      </div>
+      <button class="btn-primary full">Checkout via M-Pesa</button>
+      <button class="btn-outline full" id="continueShopping">Continue Shopping</button>
+    </div>
+  </div>
+
+  <!-- QUICK VIEW MODAL -->
+  <div class="modal-overlay" id="modalOverlay"></div>
+  <div class="quick-modal" id="quickModal">
+    <button class="modal-close" id="modalClose">&times;</button>
+    <div class="modal-content" id="modalContent"></div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="amazani-main.js"></script>
+</body>
+</html>

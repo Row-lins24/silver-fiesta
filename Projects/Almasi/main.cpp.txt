@@ -1,0 +1,230 @@
+#include <iostream>
+#include <vector>
+#include <string>
+#include <algorithm>
+#include <iomanip>
+
+// --- BOOK CLASS ---
+class Book {
+private:
+    std::string title;
+    std::string author;
+    std::string isbn;
+    bool isAvailable;
+
+public:
+    Book(std::string t, std::string a, std::string i) 
+        : title(t), author(a), isbn(i), isAvailable(true) {}
+
+    // Getters
+    std::string getTitle() const { return title; }
+    std::string getAuthor() const { return author; }
+    std::string getISBN() const { return isbn; }
+    bool getAvailability() const { return isAvailable; }
+
+    // Setters
+    void setAvailability(bool status) { isAvailable = status; }
+
+    // Display info
+    void display() const {
+        std::cout << "ISBN: " << std::setw(13) << std::left << isbn 
+                  << " | Title: " << std::setw(30) << title 
+                  << " | Author: " << std::setw(20) << author 
+                  << " | Available: " << (isAvailable ? "Yes" : "No") << std::endl;
+    }
+};
+
+// --- USER CLASS ---
+class User {
+private:
+    int userId;
+    std::string name;
+    std::vector<std::string> borrowedBooksISBN; // Stores ISBNs of borrowed books
+
+public:
+    User(int id, std::string n) : userId(id), name(n) {}
+
+    int getId() const { return userId; }
+    std::string getName() const { return name; }
+
+    void borrowBook(std::string isbn) {
+        borrowedBooksISBN.push_back(isbn);
+    }
+
+    void returnBook(std::string isbn) {
+        auto it = std::find(borrowedBooksISBN.begin(), borrowedBooksISBN.end(), isbn);
+        if (it != borrowedBooksISBN.end()) {
+            borrowedBooksISBN.erase(it);
+        }
+    }
+
+    void display() const {
+        std::cout << "ID: " << userId << " | Name: " << name 
+                  << " | Books Borrowed: " << borrowedBooksISBN.size() << std::endl;
+    }
+};
+
+// --- LIBRARY CLASS ---
+class Library {
+private:
+    std::vector<Book> books;
+    std::vector<User> users;
+
+public:
+    // --- Book Management ---
+    void addBook(const Book& book) {
+        // Check for duplicate ISBN
+        for (const auto& b : books) {
+            if (b.getISBN() == book.getISBN()) {
+                std::cout << "[Error] Book with ISBN " << book.getISBN() << " already exists.\n";
+                return;
+            }
+        }
+        books.push_back(book);
+        std::cout << "[Success] Book '" << book.getTitle() << "' added.\n";
+    }
+
+    void removeBook(std::string isbn) {
+        auto it = std::remove_if(books.begin(), books.end(), 
+            [&isbn](const Book& b) { return b.getISBN() == isbn; });
+        
+        if (it != books.end()) {
+            books.erase(it, books.end());
+            std::cout << "[Success] Book removed.\n";
+        } else {
+            std::cout << "[Error] Book not found.\n";
+        }
+    }
+
+    // --- Search Functionality ---
+    Book* searchByISBN(std::string isbn) {
+        for (auto& b : books) {
+            if (b.getISBN() == isbn) return &b;
+        }
+        return nullptr;
+    }
+
+    void searchByTitle(std::string title) {
+        bool found = false;
+        std::cout << "\n--- Search Results for Title: " << title << " ---\n";
+        for (const auto& b : books) {
+            if (b.getTitle().find(title) != std::string::npos) { // Simple substring match
+                b.display();
+                found = true;
+            }
+        }
+        if (!found) std::cout << "No books found.\n";
+    }
+
+    // --- User Management ---
+    void addUser(const User& user) {
+        users.push_back(user);
+        std::cout << "[Success] User " << user.getName() << " added.\n";
+    }
+
+    User* getUser(int id) {
+        for (auto& u : users) {
+            if (u.getId() == id) return &u;
+        }
+        return nullptr;
+    }
+
+    // --- Transaction Management ---
+    void borrowBook(int userId, std::string isbn) {
+        User* user = getUser(userId);
+        Book* book = searchByISBN(isbn);
+
+        if (!user) {
+            std::cout << "[Error] User not found.\n";
+            return;
+        }
+        if (!book) {
+            std::cout << "[Error] Book not found.\n";
+            return;
+        }
+        if (!book->getAvailability()) {
+            std::cout << "[Error] Book is currently unavailable.\n";
+            return;
+        }
+
+        book->setAvailability(false);
+        user->borrowBook(isbn);
+        std::cout << "[Success] '" << book->getTitle() << "' borrowed by " << user->getName() << ".\n";
+    }
+
+    void returnBook(int userId, std::string isbn) {
+        User* user = getUser(userId);
+        Book* book = searchByISBN(isbn);
+
+        if (user && book) {
+            book->setAvailability(true);
+            user->returnBook(isbn);
+            std::cout << "[Success] '" << book->getTitle() << "' returned by " << user->getName() << ".\n";
+        } else {
+            std::cout << "[Error] Invalid User ID or ISBN.\n";
+        }
+    }
+};
+
+// --- TEST SUITE (Main Function) ---
+void runTests() {
+    Library lib;
+    std::cout << "=================================\n";
+    std::cout << "   LIBRARY SYSTEM TEST SUITE     \n";
+    std::cout << "=================================\n\n";
+
+    // 1. Setup Data
+    std::cout << "Test 1: Adding Books & Users...\n";
+    lib.addBook(Book("The Great Gatsby", "F. Scott Fitzgerald", "9780743273565"));
+    lib.addBook(Book("1984", "George Orwell", "9780451524935"));
+    lib.addBook(Book("Clean Code", "Robert C. Martin", "9780132350884"));
+    lib.addUser(User(101, "Alice Smith"));
+    lib.addUser(User(102, "Bob Jones"));
+    std::cout << "---------------------------------\n";
+
+    // 2. Positive Test: Borrowing
+    std::cout << "Test 2: Borrowing '1984' (Positive Scenario)...\n";
+    lib.borrowBook(101, "9780451524935");
+    
+    // Check if availability updated
+    Book* b = lib.searchByISBN("9780451524935");
+    if (b && !b->getAvailability()) std::cout << "-> VERIFIED: Book marked unavailable.\n";
+    else std::cout << "-> FAILED: Book status incorrect.\n";
+    std::cout << "---------------------------------\n";
+
+    // 3. Negative Test: Borrowing Unavailable Book
+    std::cout << "Test 3: Bob tries to borrow '1984' (Negative Scenario)...\n";
+    lib.borrowBook(102, "9780451524935"); // Should fail
+    std::cout << "---------------------------------\n";
+
+    // 4. Negative Test: Invalid ISBN
+    std::cout << "Test 4: Borrowing non-existent ISBN (Negative Scenario)...\n";
+    lib.borrowBook(101, "000000000"); // Should fail
+    std::cout << "---------------------------------\n";
+
+    // 5. Positive Test: Returning
+    std::cout << "Test 5: Alice returns '1984' (Positive Scenario)...\n";
+    lib.returnBook(101, "9780451524935");
+    
+    // Check availability
+    if (b && b->getAvailability()) std::cout << "-> VERIFIED: Book marked available.\n";
+    else std::cout << "-> FAILED: Book status incorrect.\n";
+    std::cout << "---------------------------------\n";
+
+    // 6. Search Test
+    std::cout << "Test 6: Searching for 'Code'...\n";
+    lib.searchByTitle("Code");
+    std::cout << "---------------------------------\n";
+
+    // 7. Remove Book Test
+    std::cout << "Test 7: Removing 'The Great Gatsby'...\n";
+    lib.removeBook("9780743273565");
+    if (lib.searchByISBN("9780743273565") == nullptr) std::cout << "-> VERIFIED: Book removed.\n";
+    else std::cout << "-> FAILED: Book still exists.\n";
+    std::cout << "---------------------------------\n";
+}
+
+int main() {
+    runTests();
+    return 0;
+}

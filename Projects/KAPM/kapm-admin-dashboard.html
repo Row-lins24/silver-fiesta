@@ -1,0 +1,1829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KAPM — Admin Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0f1a;
+    --surface: #101928;
+    --surface2: #16213a;
+    --surface3: #1e2d4a;
+    --border: rgba(100,160,255,0.10);
+    --border2: rgba(100,160,255,0.18);
+    --accent: #3b82f6;
+    --accent2: #60a5fa;
+    --accent3: #93c5fd;
+    --gold: #f59e0b;
+    --green: #10b981;
+    --red: #ef4444;
+    --orange: #f97316;
+    --purple: #8b5cf6;
+    --text: #e2eaf8;
+    --text2: #8fa5c8;
+    --text3: #4d6a96;
+    --glow: 0 0 40px rgba(59,130,246,0.15);
+    --radius: 14px;
+    --radius-sm: 8px;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    overflow-x: hidden;
+  }
+
+  /* Background mesh */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 600px 400px at 20% 10%, rgba(59,130,246,0.07) 0%, transparent 70%),
+      radial-gradient(ellipse 400px 600px at 80% 80%, rgba(139,92,246,0.05) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ─── SIDEBAR ─── */
+  .sidebar {
+    width: 240px;
+    flex-shrink: 0;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0; left: 0; bottom: 0;
+    z-index: 100;
+    padding: 0 0 20px;
+  }
+
+  .logo {
+    padding: 28px 20px 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  .logo-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .logo-icon {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, var(--accent), var(--purple));
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Serif Display', serif;
+    font-size: 15px;
+    color: #fff;
+    box-shadow: 0 4px 16px rgba(59,130,246,0.4);
+  }
+  .logo-text { line-height: 1; }
+  .logo-text strong {
+    display: block;
+    font-family: 'DM Serif Display', serif;
+    font-size: 17px;
+    color: var(--text);
+    letter-spacing: 0.02em;
+  }
+  .logo-text span {
+    font-size: 10px;
+    color: var(--text3);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 500;
+  }
+
+  .nav-section {
+    padding: 16px 12px 4px;
+  }
+  .nav-label {
+    font-size: 9.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--text3);
+    padding: 0 8px;
+    margin-bottom: 4px;
+  }
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 10px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 13.5px;
+    font-weight: 400;
+    color: var(--text2);
+    transition: all 0.18s;
+    margin-bottom: 1px;
+    position: relative;
+  }
+  .nav-item:hover { background: var(--surface2); color: var(--text); }
+  .nav-item.active {
+    background: rgba(59,130,246,0.13);
+    color: var(--accent2);
+    font-weight: 500;
+  }
+  .nav-item.active::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 20%; bottom: 20%;
+    width: 3px;
+    background: var(--accent);
+    border-radius: 0 2px 2px 0;
+  }
+  .nav-icon { font-size: 16px; width: 20px; text-align: center; }
+  .nav-badge {
+    margin-left: auto;
+    font-size: 10px;
+    font-family: 'DM Mono', monospace;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 20px;
+    padding: 1px 6px;
+    font-weight: 500;
+  }
+  .nav-badge.red { background: var(--red); }
+  .nav-badge.gold { background: var(--gold); color: #111; }
+
+  .sidebar-footer {
+    margin-top: auto;
+    padding: 12px;
+    border-top: 1px solid var(--border);
+  }
+  .admin-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    border-radius: var(--radius-sm);
+    background: var(--surface2);
+    cursor: pointer;
+    transition: background 0.18s;
+  }
+  .admin-card:hover { background: var(--surface3); }
+  .admin-avatar {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--green), var(--accent));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .admin-info { flex: 1; min-width: 0; }
+  .admin-name { font-size: 12.5px; font-weight: 500; color: var(--text); }
+  .admin-role { font-size: 10.5px; color: var(--text3); }
+  .admin-dots { font-size: 16px; color: var(--text3); }
+
+  /* ─── MAIN ─── */
+  .main {
+    margin-left: 240px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    position: relative;
+    z-index: 1;
+  }
+
+  .topbar {
+    background: rgba(10,15,26,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 28px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  .topbar-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    color: var(--text);
+    flex: 1;
+  }
+  .topbar-title span { color: var(--accent2); font-style: italic; }
+
+  .topbar-actions { display: flex; align-items: center; gap: 10px; }
+
+  .search-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 7px 12px;
+    font-size: 13px;
+    color: var(--text2);
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+  .search-box:hover { border-color: var(--border2); }
+  .search-box input {
+    background: none; border: none; outline: none;
+    color: var(--text); font-size: 13px; width: 160px;
+    font-family: 'Outfit', sans-serif;
+  }
+  .search-box input::placeholder { color: var(--text3); }
+
+  .icon-btn {
+    width: 36px; height: 36px;
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    font-size: 17px;
+    color: var(--text2);
+    transition: all 0.18s;
+    position: relative;
+  }
+  .icon-btn:hover { background: var(--surface2); color: var(--text); border-color: var(--border2); }
+  .notif-dot {
+    position: absolute;
+    top: 5px; right: 5px;
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--red);
+    border: 1.5px solid var(--bg);
+  }
+
+  .date-chip {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--text3);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 4px 10px;
+  }
+
+  /* ─── PAGE CONTENT ─── */
+  .content { padding: 28px; }
+
+  /* Page tabs */
+  .page { display: none; }
+  .page.active { display: block; animation: fadeIn 0.3s ease; }
+  @keyframes fadeIn { from { opacity:0; transform: translateY(6px); } to { opacity:1; transform: translateY(0); } }
+
+  /* ─── STAT CARDS ─── */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, border-color 0.2s;
+    cursor: default;
+  }
+  .stat-card:hover { transform: translateY(-2px); border-color: var(--border2); }
+  .stat-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    border-radius: 0 0 var(--radius) var(--radius);
+  }
+  .stat-card.blue::after { background: var(--accent); }
+  .stat-card.green::after { background: var(--green); }
+  .stat-card.gold::after { background: var(--gold); }
+  .stat-card.purple::after { background: var(--purple); }
+
+  .stat-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 14px; }
+  .stat-label { font-size: 12px; font-weight: 500; color: var(--text2); text-transform: uppercase; letter-spacing: 0.06em; }
+  .stat-icon {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .stat-icon.blue { background: rgba(59,130,246,0.12); }
+  .stat-icon.green { background: rgba(16,185,129,0.12); }
+  .stat-icon.gold { background: rgba(245,158,11,0.12); }
+  .stat-icon.purple { background: rgba(139,92,246,0.12); }
+
+  .stat-value {
+    font-family: 'DM Serif Display', serif;
+    font-size: 34px;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .stat-sub { font-size: 12px; color: var(--text3); display: flex; align-items: center; gap: 5px; }
+  .stat-sub .up { color: var(--green); }
+  .stat-sub .down { color: var(--red); }
+
+  /* ─── GRID LAYOUTS ─── */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+  .grid-3 { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; margin-bottom: 20px; }
+  .grid-4 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+
+  /* ─── PANEL ─── */
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .panel-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .panel-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 16px;
+    color: var(--text);
+  }
+  .panel-title span { color: var(--text2); font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 400; margin-left: 8px; }
+  .panel-body { padding: 20px; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: var(--radius-sm);
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    transition: all 0.18s;
+    font-family: 'Outfit', sans-serif;
+  }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: var(--accent2); }
+  .btn-ghost { background: var(--surface2); color: var(--text2); border: 1px solid var(--border); }
+  .btn-ghost:hover { background: var(--surface3); color: var(--text); }
+  .btn-sm { padding: 5px 10px; font-size: 11.5px; }
+
+  /* ─── CHART BAR ─── */
+  .chart-area { height: 180px; display: flex; align-items: flex-end; gap: 6px; padding-top: 10px; }
+  .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; height: 100%; justify-content: flex-end; }
+  .bar {
+    width: 100%;
+    border-radius: 4px 4px 0 0;
+    background: var(--accent);
+    opacity: 0.75;
+    transition: opacity 0.2s, height 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    cursor: pointer;
+  }
+  .bar:hover { opacity: 1; }
+  .bar.green { background: var(--green); }
+  .bar.gold { background: var(--gold); }
+  .bar-label { font-size: 10px; color: var(--text3); font-family: 'DM Mono', monospace; }
+
+  /* ─── LINE CHART ─── */
+  .line-chart { width: 100%; height: 100px; }
+
+  /* ─── MEMBER TABLE ─── */
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; }
+  thead th {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text3);
+    padding: 10px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  tbody tr {
+    border-bottom: 1px solid rgba(100,160,255,0.05);
+    transition: background 0.15s;
+    cursor: pointer;
+  }
+  tbody tr:hover { background: var(--surface2); }
+  tbody tr:last-child { border-bottom: none; }
+  td {
+    padding: 12px 16px;
+    font-size: 13px;
+    color: var(--text);
+    vertical-align: middle;
+  }
+  .member-row { display: flex; align-items: center; gap: 10px; }
+  .member-av {
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .member-name { font-weight: 500; font-size: 13px; }
+  .member-email { font-size: 11px; color: var(--text3); }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 9px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 500;
+    gap: 4px;
+  }
+  .badge::before { content: '●'; font-size: 7px; }
+  .badge.active { background: rgba(16,185,129,0.12); color: var(--green); }
+  .badge.pending { background: rgba(245,158,11,0.12); color: var(--gold); }
+  .badge.expired { background: rgba(239,68,68,0.12); color: var(--red); }
+  .badge.paid { background: rgba(59,130,246,0.12); color: var(--accent2); }
+  .badge.free { background: rgba(139,92,246,0.12); color: var(--purple); }
+
+  .actions { display: flex; gap: 6px; }
+  .action-btn {
+    width: 28px; height: 28px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--surface2);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.15s;
+    color: var(--text2);
+  }
+  .action-btn:hover { background: var(--surface3); color: var(--text); }
+
+  /* ─── ACTIVITY FEED ─── */
+  .activity-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(100,160,255,0.05);
+  }
+  .activity-item:last-child { border-bottom: none; }
+  .activity-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    margin-top: 5px;
+    flex-shrink: 0;
+  }
+  .activity-content { flex: 1; }
+  .activity-text { font-size: 13px; color: var(--text); line-height: 1.4; }
+  .activity-text strong { color: var(--accent2); }
+  .activity-time { font-size: 11px; color: var(--text3); margin-top: 2px; font-family: 'DM Mono', monospace; }
+
+  /* ─── DONUT CHART ─── */
+  .donut-wrap { display: flex; align-items: center; gap: 24px; }
+  .donut-svg { flex-shrink: 0; }
+  .donut-legend { display: flex; flex-direction: column; gap: 10px; }
+  .legend-item { display: flex; align-items: center; gap: 8px; font-size: 12.5px; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+  .legend-val { margin-left: auto; font-family: 'DM Mono', monospace; font-size: 12px; color: var(--text2); }
+
+  /* ─── EVENTS LIST ─── */
+  .event-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(100,160,255,0.05);
+  }
+  .event-item:last-child { border-bottom: none; }
+  .event-date {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    background: var(--surface2);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+  }
+  .event-day { font-family: 'DM Serif Display', serif; font-size: 18px; line-height: 1; color: var(--accent2); }
+  .event-mon { font-size: 9px; text-transform: uppercase; color: var(--text3); font-weight: 600; letter-spacing: 0.05em; }
+  .event-info { flex: 1; }
+  .event-name { font-size: 13px; font-weight: 500; color: var(--text); }
+  .event-meta { font-size: 11px; color: var(--text3); margin-top: 2px; }
+  .event-count {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--text3);
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2px 8px;
+  }
+
+  /* ─── REFERRAL ─── */
+  .referral-stat {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 11px 0;
+    border-bottom: 1px solid rgba(100,160,255,0.05);
+  }
+  .referral-stat:last-child { border-bottom: none; }
+  .ref-info { display: flex; align-items: center; gap: 10px; }
+  .ref-rank {
+    width: 22px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--text3);
+    text-align: right;
+  }
+  .ref-name { font-size: 13px; font-weight: 500; }
+  .ref-count { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--text2); }
+  .ref-bar-wrap { flex: 1; height: 4px; background: var(--surface2); border-radius: 2px; margin: 0 16px; }
+  .ref-bar { height: 100%; border-radius: 2px; background: linear-gradient(90deg, var(--accent), var(--purple)); }
+
+  /* ─── QUICK STATS ROW ─── */
+  .mini-stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-bottom: 20px; }
+  .mini-stat {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .mini-icon { font-size: 22px; }
+  .mini-val { font-family: 'DM Mono', monospace; font-size: 18px; font-weight: 500; color: var(--text); }
+  .mini-lab { font-size: 11px; color: var(--text3); }
+
+  /* ─── REVENUE SECTION ─── */
+  .revenue-breakdown { display: flex; flex-direction: column; gap: 10px; }
+  .rev-item { display: flex; align-items: center; gap: 12px; }
+  .rev-label { font-size: 12.5px; color: var(--text2); width: 130px; flex-shrink: 0; }
+  .rev-track { flex: 1; height: 6px; background: var(--surface2); border-radius: 3px; overflow: hidden; }
+  .rev-fill { height: 100%; border-radius: 3px; }
+  .rev-amount { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--text); width: 70px; text-align: right; }
+
+  /* ─── NOTIFICATION PANEL ─── */
+  .notif-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(100,160,255,0.05);
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  .notif-item:hover { opacity: 0.8; }
+  .notif-item:last-child { border-bottom: none; }
+  .notif-icon {
+    width: 34px; height: 34px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+  .notif-text { flex: 1; }
+  .notif-title { font-size: 12.5px; font-weight: 500; color: var(--text); }
+  .notif-sub { font-size: 11.5px; color: var(--text3); margin-top: 2px; }
+  .notif-time { font-size: 10.5px; color: var(--text3); font-family: 'DM Mono', monospace; flex-shrink: 0; }
+  .unread-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    margin-top: 5px;
+    flex-shrink: 0;
+  }
+
+  /* ─── SECTION HEADER ─── */
+  .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: var(--text);
+  }
+  .section-title span { color: var(--accent2); font-style: italic; }
+  .breadcrumb { font-size: 12px; color: var(--text3); margin-top: 2px; }
+  .breadcrumb span { color: var(--text2); }
+
+  /* ─── SCROLLBAR ─── */
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: var(--surface); }
+  ::-webkit-scrollbar-thumb { background: var(--surface3); border-radius: 3px; }
+
+  /* Progress ring */
+  .ring-wrap { position: relative; display: inline-flex; align-items: center; justify-content: center; }
+  .ring-label { position: absolute; text-align: center; }
+  .ring-val { font-family: 'DM Mono', monospace; font-size: 16px; font-weight: 500; display: block; }
+  .ring-sub { font-size: 9px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.06em; }
+
+  /* ─── FORM ELEMENTS ─── */
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+  .form-group { display: flex; flex-direction: column; gap: 5px; }
+  label { font-size: 11.5px; font-weight: 500; color: var(--text2); text-transform: uppercase; letter-spacing: 0.06em; }
+  input[type=text], input[type=email], select, textarea {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 9px 12px;
+    font-size: 13px;
+    color: var(--text);
+    font-family: 'Outfit', sans-serif;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+  select option { background: var(--surface2); }
+  textarea { resize: vertical; min-height: 80px; }
+
+  /* ─── FADE IN ANIMATIONS ─── */
+  .stat-card { animation: slideUp 0.5s ease both; }
+  .stat-card:nth-child(1) { animation-delay: 0.05s; }
+  .stat-card:nth-child(2) { animation-delay: 0.1s; }
+  .stat-card:nth-child(3) { animation-delay: 0.15s; }
+  .stat-card:nth-child(4) { animation-delay: 0.2s; }
+  @keyframes slideUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ─── RESPONSIVE HINT ─── */
+  @media (max-width: 1100px) {
+    .stats-grid { grid-template-columns: repeat(2,1fr); }
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="logo">
+    <div class="logo-badge">
+      <div class="logo-icon">K</div>
+      <div class="logo-text">
+        <strong>KAPM</strong>
+        <span>Admin Portal</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-label">Overview</div>
+    <div class="nav-item active" onclick="showPage('dashboard')">
+      <span class="nav-icon">⬡</span> Dashboard
+    </div>
+    <div class="nav-item" onclick="showPage('analytics')">
+      <span class="nav-icon">◎</span> Analytics
+    </div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-label">Members</div>
+    <div class="nav-item" onclick="showPage('members')">
+      <span class="nav-icon">◈</span> All Members
+      <span class="nav-badge">1,284</span>
+    </div>
+    <div class="nav-item" onclick="showPage('approvals')">
+      <span class="nav-icon">◉</span> Approvals
+      <span class="nav-badge red">14</span>
+    </div>
+    <div class="nav-item" onclick="showPage('subscriptions')">
+      <span class="nav-icon">◑</span> Subscriptions
+    </div>
+    <div class="nav-item" onclick="showPage('referrals')">
+      <span class="nav-icon">⬗</span> Referrals
+      <span class="nav-badge gold">7</span>
+    </div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-label">Platform</div>
+    <div class="nav-item" onclick="showPage('events')">
+      <span class="nav-icon">◷</span> Events & Training
+    </div>
+    <div class="nav-item" onclick="showPage('jobs')">
+      <span class="nav-icon">◫</span> Jobs Board
+    </div>
+    <div class="nav-item" onclick="showPage('forums')">
+      <span class="nav-icon">◎</span> Forums
+    </div>
+    <div class="nav-item" onclick="showPage('resources')">
+      <span class="nav-icon">◱</span> Resources
+    </div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-label">Finance</div>
+    <div class="nav-item" onclick="showPage('revenue')">
+      <span class="nav-icon">◈</span> Revenue
+    </div>
+    <div class="nav-item" onclick="showPage('billing')">
+      <span class="nav-icon">◑</span> Billing & Invoices
+    </div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-label">System</div>
+    <div class="nav-item" onclick="showPage('notifications')">
+      <span class="nav-icon">◎</span> Notifications
+      <span class="nav-badge">5</span>
+    </div>
+    <div class="nav-item" onclick="showPage('settings')">
+      <span class="nav-icon">◰</span> Settings
+    </div>
+  </div>
+
+  <div class="sidebar-footer">
+    <div class="admin-card">
+      <div class="admin-avatar">SA</div>
+      <div class="admin-info">
+        <div class="admin-name">Super Admin</div>
+        <div class="admin-role">System Administrator</div>
+      </div>
+      <div class="admin-dots">⋯</div>
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="topbar-title" id="topbar-title">Dashboard <span>Overview</span></div>
+    <div class="topbar-actions">
+      <div class="search-box">
+        <span>🔍</span>
+        <input type="text" placeholder="Search members, events…">
+      </div>
+      <div class="date-chip" id="live-date"></div>
+      <div class="icon-btn" onclick="showPage('notifications')">
+        🔔
+        <div class="notif-dot"></div>
+      </div>
+      <div class="icon-btn">⚙</div>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- ════════════════════ DASHBOARD ════════════════════ -->
+    <div class="page active" id="page-dashboard">
+      <div class="section-header">
+        <div>
+          <div class="section-title">Good morning, <span>Admin</span> 👋</div>
+          <div class="breadcrumb">Here's what's happening across <span>KAPM</span> today</div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-ghost">📥 Export Report</button>
+          <button class="btn btn-primary">+ Add Member</button>
+        </div>
+      </div>
+
+      <!-- STAT CARDS -->
+      <div class="stats-grid">
+        <div class="stat-card blue">
+          <div class="stat-header">
+            <div class="stat-label">Total Members</div>
+            <div class="stat-icon blue">👥</div>
+          </div>
+          <div class="stat-value">1,284</div>
+          <div class="stat-sub"><span class="up">▲ 12%</span> vs last month</div>
+        </div>
+        <div class="stat-card green">
+          <div class="stat-header">
+            <div class="stat-label">Active Subscriptions</div>
+            <div class="stat-icon green">✅</div>
+          </div>
+          <div class="stat-value">947</div>
+          <div class="stat-sub"><span class="up">▲ 8.3%</span> renewal rate 94%</div>
+        </div>
+        <div class="stat-card gold">
+          <div class="stat-header">
+            <div class="stat-label">Monthly Revenue</div>
+            <div class="stat-icon gold">💰</div>
+          </div>
+          <div class="stat-value">KSh 842K</div>
+          <div class="stat-sub"><span class="up">▲ 23%</span> vs last month</div>
+        </div>
+        <div class="stat-card purple">
+          <div class="stat-header">
+            <div class="stat-label">Pending Approvals</div>
+            <div class="stat-icon purple">⏳</div>
+          </div>
+          <div class="stat-value">14</div>
+          <div class="stat-sub"><span class="down">↻ 3 urgent</span> action needed</div>
+        </div>
+      </div>
+
+      <!-- CHARTS ROW -->
+      <div class="grid-3" style="grid-template-columns: 2fr 1fr;">
+        <!-- Bar Chart -->
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-title">Member Registrations <span>Last 12 months</span></div>
+            <div style="display:flex;gap:6px;">
+              <button class="btn btn-ghost btn-sm">Monthly</button>
+              <button class="btn btn-ghost btn-sm">Quarterly</button>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div class="chart-area" id="bar-chart"></div>
+            <div style="display:flex;gap:6px;margin-top:8px;" id="bar-labels"></div>
+          </div>
+        </div>
+
+        <!-- Subscription Donut -->
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-title">Subscription <span>Split</span></div>
+          </div>
+          <div class="panel-body">
+            <div class="donut-wrap" style="flex-direction:column;gap:16px;">
+              <svg class="donut-svg" width="130" height="130" viewBox="0 0 130 130">
+                <circle cx="65" cy="65" r="52" fill="none" stroke="var(--surface2)" stroke-width="16"/>
+                <circle cx="65" cy="65" r="52" fill="none" stroke="#3b82f6" stroke-width="16"
+                  stroke-dasharray="196 131" stroke-dashoffset="0" stroke-linecap="round"/>
+                <circle cx="65" cy="65" r="52" fill="none" stroke="#10b981" stroke-width="16"
+                  stroke-dasharray="98 229" stroke-dashoffset="-196" stroke-linecap="round"/>
+                <circle cx="65" cy="65" r="52" fill="none" stroke="#8b5cf6" stroke-width="16"
+                  stroke-dasharray="33 294" stroke-dashoffset="-294" stroke-linecap="round"/>
+                <text x="65" y="59" text-anchor="middle" fill="#e2eaf8" font-family="DM Serif Display" font-size="20">1,284</text>
+                <text x="65" y="75" text-anchor="middle" fill="#4d6a96" font-family="Outfit" font-size="10">members</text>
+              </svg>
+              <div class="donut-legend" style="width:100%;">
+                <div class="legend-item"><div class="legend-dot" style="background:var(--accent)"></div> Annual Plan <span class="legend-val">602</span></div>
+                <div class="legend-item"><div class="legend-dot" style="background:var(--green)"></div> Monthly <span class="legend-val">345</span></div>
+                <div class="legend-item"><div class="legend-dot" style="background:var(--purple)"></div> Trial / Free <span class="legend-val">337</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RECENT MEMBERS + ACTIVITY -->
+      <div class="grid-2">
+        <!-- Recent Members -->
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-title">Recent Members <span>Latest registrations</span></div>
+            <button class="btn btn-ghost btn-sm" onclick="showPage('members')">View all →</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Member</th>
+                  <th>Plan</th>
+                  <th>Status</th>
+                  <th>Joined</th>
+                </tr>
+              </thead>
+              <tbody id="recent-members"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Activity Feed -->
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-title">Activity Feed <span>Live</span></div>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <div style="width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 2s infinite;"></div>
+              <span style="font-size:11px;color:var(--green);">Live</span>
+            </div>
+          </div>
+          <div class="panel-body" id="activity-feed"></div>
+        </div>
+      </div>
+
+      <!-- EVENTS + REVENUE BREAKDOWN -->
+      <div class="grid-2">
+        <!-- Upcoming Events -->
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-title">Upcoming Events <span>This month</span></div>
+            <button class="btn btn-ghost btn-sm" onclick="showPage('events')">Manage →</button>
+          </div>
+          <div class="panel-body" id="dash-events"></div>
+        </div>
+
+        <!-- Revenue Breakdown -->
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-title">Revenue Breakdown <span>April 2026</span></div>
+          </div>
+          <div class="panel-body">
+            <div style="font-family:'DM Serif Display',serif;font-size:28px;margin-bottom:4px;">KSh 842,500</div>
+            <div style="font-size:12px;color:var(--green);margin-bottom:18px;">▲ 23% from last month</div>
+            <div class="revenue-breakdown">
+              <div class="rev-item">
+                <div class="rev-label">Annual Subscriptions</div>
+                <div class="rev-track"><div class="rev-fill" style="width:65%;background:var(--accent);"></div></div>
+                <div class="rev-amount">KSh 547K</div>
+              </div>
+              <div class="rev-item">
+                <div class="rev-label">Monthly Subscriptions</div>
+                <div class="rev-track"><div class="rev-fill" style="width:28%;background:var(--green);"></div></div>
+                <div class="rev-amount">KSh 236K</div>
+              </div>
+              <div class="rev-item">
+                <div class="rev-label">Event Tickets</div>
+                <div class="rev-track"><div class="rev-fill" style="width:12%;background:var(--gold);"></div></div>
+                <div class="rev-amount">KSh 41K</div>
+              </div>
+              <div class="rev-item">
+                <div class="rev-label">Job Listings</div>
+                <div class="rev-track"><div class="rev-fill" style="width:5%;background:var(--purple);"></div></div>
+                <div class="rev-amount">KSh 18.5K</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════════════ MEMBERS PAGE ════════════════════ -->
+    <div class="page" id="page-members">
+      <div class="section-header">
+        <div>
+          <div class="section-title">All <span>Members</span></div>
+          <div class="breadcrumb">Dashboard / <span>Members</span></div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-ghost">📥 Export CSV</button>
+          <button class="btn btn-ghost">🔍 Filter</button>
+          <button class="btn btn-primary">+ Add Member</button>
+        </div>
+      </div>
+
+      <div class="mini-stats">
+        <div class="mini-stat"><div class="mini-icon">👥</div><div><div class="mini-val">1,284</div><div class="mini-lab">Total Members</div></div></div>
+        <div class="mini-stat"><div class="mini-icon">✅</div><div><div class="mini-val">947</div><div class="mini-lab">Active</div></div></div>
+        <div class="mini-stat"><div class="mini-icon">⏳</div><div><div class="mini-val">14</div><div class="mini-lab">Pending Approval</div></div></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">Member Directory</div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <select style="font-size:12px;padding:5px 10px;">
+              <option>All Plans</option>
+              <option>Annual</option>
+              <option>Monthly</option>
+              <option>Free</option>
+            </select>
+            <select style="font-size:12px;padding:5px 10px;">
+              <option>All Status</option>
+              <option>Active</option>
+              <option>Pending</option>
+              <option>Expired</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Member</th>
+                <th>Plan</th>
+                <th>Status</th>
+                <th>Referrals</th>
+                <th>Joined</th>
+                <th>Expires</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="all-members-table"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════════════ APPROVALS ════════════════════ -->
+    <div class="page" id="page-approvals">
+      <div class="section-header">
+        <div>
+          <div class="section-title">Pending <span>Approvals</span></div>
+          <div class="breadcrumb">Dashboard / <span>Approvals</span> — 14 awaiting review</div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-ghost" onclick="alert('All 14 applications approved!')">✅ Approve All</button>
+          <button class="btn btn-ghost" style="color:var(--red);border-color:rgba(239,68,68,0.3)">❌ Reject Selected</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">Membership Applications <span>Requires verification</span></div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Applicant</th>
+                <th>Profession</th>
+                <th>Plan Applied</th>
+                <th>Documents</th>
+                <th>Applied On</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="approvals-table"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════════════ SUBSCRIPTIONS ════════════════════ -->
+    <div class="page" id="page-subscriptions">
+      <div class="section-header">
+        <div>
+          <div class="section-title">Subscription <span>Management</span></div>
+          <div class="breadcrumb">Dashboard / <span>Subscriptions</span></div>
+        </div>
+        <button class="btn btn-primary">+ Create Plan</button>
+      </div>
+
+      <div class="stats-grid" style="grid-template-columns:repeat(3,1fr);">
+        <div class="stat-card blue">
+          <div class="stat-header"><div class="stat-label">Active</div><div class="stat-icon blue">✅</div></div>
+          <div class="stat-value">947</div>
+          <div class="stat-sub"><span class="up">▲ 8%</span> this month</div>
+        </div>
+        <div class="stat-card gold">
+          <div class="stat-header"><div class="stat-label">Expiring Soon</div><div class="stat-icon gold">⚠️</div></div>
+          <div class="stat-value">63</div>
+          <div class="stat-sub">Within <span class="down">30 days</span></div>
+        </div>
+        <div class="stat-card purple">
+          <div class="stat-header"><div class="stat-label">Expired</div><div class="stat-icon purple">❌</div></div>
+          <div class="stat-value">274</div>
+          <div class="stat-sub"><span class="down">↻ Send reminders</span></div>
+        </div>
+      </div>
+
+      <!-- Plans -->
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:20px;">
+        <div class="panel" style="border-top:3px solid var(--text3);">
+          <div class="panel-body">
+            <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--text3);margin-bottom:8px;">Free Trial</div>
+            <div style="font-family:'DM Serif Display',serif;font-size:28px;">KSh 0</div>
+            <div style="font-size:12px;color:var(--text3);margin-bottom:16px;">/ 30 days</div>
+            <div style="font-size:12.5px;color:var(--text2);line-height:1.8;">✓ Limited forum access<br>✓ Job board view<br>✗ Events<br>✗ Resource center</div>
+            <div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-family:'DM Mono',monospace;font-size:12px;color:var(--text3);">337 members</span>
+              <button class="btn btn-ghost btn-sm">Edit Plan</button>
+            </div>
+          </div>
+        </div>
+        <div class="panel" style="border-top:3px solid var(--accent);">
+          <div class="panel-body">
+            <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--accent2);margin-bottom:8px;">Monthly Member</div>
+            <div style="font-family:'DM Serif Display',serif;font-size:28px;">KSh 2,500</div>
+            <div style="font-size:12px;color:var(--text3);margin-bottom:16px;">/ month</div>
+            <div style="font-size:12.5px;color:var(--text2);line-height:1.8;">✓ Full forum access<br>✓ Job board<br>✓ Events registration<br>✓ Resource center</div>
+            <div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-family:'DM Mono',monospace;font-size:12px;color:var(--text3);">345 members</span>
+              <button class="btn btn-ghost btn-sm">Edit Plan</button>
+            </div>
+          </div>
+        </div>
+        <div class="panel" style="border-top:3px solid var(--gold);">
+          <div class="panel-body">
+            <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--gold);margin-bottom:8px;">Annual Member ⭐</div>
+            <div style="font-family:'DM Serif Display',serif;font-size:28px;">KSh 25,000</div>
+            <div style="font-size:12px;color:var(--text3);margin-bottom:16px;">/ year (save 17%)</div>
+            <div style="font-size:12.5px;color:var(--text2);line-height:1.8;">✓ Everything in Monthly<br>✓ CPD certificates<br>✓ Referral commissions<br>✓ Priority support</div>
+            <div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-family:'DM Mono',monospace;font-size:12px;color:var(--text3);">602 members</span>
+              <button class="btn btn-ghost btn-sm">Edit Plan</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════════════ EVENTS ════════════════════ -->
+    <div class="page" id="page-events">
+      <div class="section-header">
+        <div>
+          <div class="section-title">Events & <span>Training</span></div>
+          <div class="breadcrumb">Dashboard / <span>Events</span></div>
+        </div>
+        <button class="btn btn-primary" onclick="showModal('event-modal')">+ Create Event</button>
+      </div>
+
+      <div class="mini-stats">
+        <div class="mini-stat"><div class="mini-icon">📅</div><div><div class="mini-val">8</div><div class="mini-lab">Upcoming Events</div></div></div>
+        <div class="mini-stat"><div class="mini-icon">👤</div><div><div class="mini-val">1,140</div><div class="mini-lab">Total Registrations</div></div></div>
+        <div class="mini-stat"><div class="mini-icon">🏅</div><div><div class="mini-val">283</div><div class="mini-lab">Certificates Issued</div></div></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">All Events</div>
+          <div style="display:flex;gap:6px;">
+            <button class="btn btn-ghost btn-sm">All</button>
+            <button class="btn btn-ghost btn-sm">Upcoming</button>
+            <button class="btn btn-ghost btn-sm">Past</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Event</th>
+                <th>Date</th>
+                <th>Type</th>
+                <th>Registered</th>
+                <th>Revenue</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="events-table"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════════════ REFERRALS ════════════════════ -->
+    <div class="page" id="page-referrals">
+      <div class="section-header">
+        <div>
+          <div class="section-title">Referral <span>System</span></div>
+          <div class="breadcrumb">Dashboard / <span>Referrals</span></div>
+        </div>
+        <button class="btn btn-ghost">⚙ Configure Rewards</button>
+      </div>
+
+      <div class="stats-grid" style="grid-template-columns:repeat(4,1fr);">
+        <div class="stat-card blue">
+          <div class="stat-header"><div class="stat-label">Total Referrals</div><div class="stat-icon blue">🔗</div></div>
+          <div class="stat-value">312</div>
+          <div class="stat-sub"><span class="up">▲ 18%</span> this month</div>
+        </div>
+        <div class="stat-card green">
+          <div class="stat-header"><div class="stat-label">Successful</div><div class="stat-icon green">✅</div></div>
+          <div class="stat-value">247</div>
+          <div class="stat-sub">Conversion <span class="up">79%</span></div>
+        </div>
+        <div class="stat-card gold">
+          <div class="stat-header"><div class="stat-label">Rewards Paid</div><div class="stat-icon gold">💸</div></div>
+          <div class="stat-value">KSh 92K</div>
+          <div class="stat-sub">247 payouts</div>
+        </div>
+        <div class="stat-card purple">
+          <div class="stat-header"><div class="stat-label">Pending Rewards</div><div class="stat-icon purple">⏳</div></div>
+          <div class="stat-value">KSh 18K</div>
+          <div class="stat-sub"><span class="down">7 pending</span></div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-title">Top Referrers <span>All time</span></div>
+          </div>
+          <div class="panel-body" id="referral-leaderboard"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-title">Reward Configuration</div>
+          </div>
+          <div class="panel-body">
+            <div style="display:flex;flex-direction:column;gap:14px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:12px;background:var(--surface2);border-radius:var(--radius-sm);border:1px solid var(--border);">
+                <div><div style="font-size:13px;font-weight:500;">Monthly Member Referral</div><div style="font-size:11px;color:var(--text3);">Per successful referral</div></div>
+                <div style="font-family:'DM Mono',monospace;font-size:15px;color:var(--green);">KSh 500</div>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:12px;background:var(--surface2);border-radius:var(--radius-sm);border:1px solid var(--border);">
+                <div><div style="font-size:13px;font-weight:500;">Annual Member Referral</div><div style="font-size:11px;color:var(--text3);">Per successful referral</div></div>
+                <div style="font-family:'DM Mono',monospace;font-size:15px;color:var(--gold);">KSh 2,500</div>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:12px;background:var(--surface2);border-radius:var(--radius-sm);border:1px solid var(--border);">
+                <div><div style="font-size:13px;font-weight:500;">Fraud Detection</div><div style="font-size:11px;color:var(--text3);">Auto-block duplicates</div></div>
+                <div style="color:var(--green);font-size:12px;font-weight:500;">● ENABLED</div>
+              </div>
+              <button class="btn btn-primary" style="width:100%;justify-content:center;">Save Configuration</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════════════ REVENUE ════════════════════ -->
+    <div class="page" id="page-revenue">
+      <div class="section-header">
+        <div>
+          <div class="section-title">Revenue <span>Overview</span></div>
+          <div class="breadcrumb">Dashboard / <span>Finance / Revenue</span></div>
+        </div>
+        <button class="btn btn-ghost">📥 Download Statement</button>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card blue"><div class="stat-header"><div class="stat-label">This Month</div><div class="stat-icon blue">📈</div></div><div class="stat-value">KSh 842K</div><div class="stat-sub"><span class="up">▲ 23%</span></div></div>
+        <div class="stat-card green"><div class="stat-header"><div class="stat-label">This Year</div><div class="stat-icon green">💰</div></div><div class="stat-value">KSh 7.2M</div><div class="stat-sub"><span class="up">▲ 31%</span> YoY</div></div>
+        <div class="stat-card gold"><div class="stat-header"><div class="stat-label">Avg / Member</div><div class="stat-icon gold">👤</div></div><div class="stat-value">KSh 5,600</div><div class="stat-sub">Annual average</div></div>
+        <div class="stat-card purple"><div class="stat-header"><div class="stat-label">MRR</div><div class="stat-icon purple">🔄</div></div><div class="stat-value">KSh 708K</div><div class="stat-sub">Recurring base</div></div>
+      </div>
+      <div class="panel">
+        <div class="panel-header"><div class="panel-title">Monthly Revenue <span>2025–2026</span></div></div>
+        <div class="panel-body">
+          <div class="chart-area" id="revenue-chart" style="height:220px;"></div>
+          <div id="revenue-labels" style="display:flex;gap:6px;margin-top:8px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════════════ BILLING ════════════════════ -->
+    <div class="page" id="page-billing">
+      <div class="section-header">
+        <div>
+          <div class="section-title">Billing & <span>Invoices</span></div>
+          <div class="breadcrumb">Dashboard / <span>Finance / Billing</span></div>
+        </div>
+        <button class="btn btn-primary">+ Generate Invoice</button>
+      </div>
+      <div class="panel">
+        <div class="panel-header"><div class="panel-title">Recent Transactions</div></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Invoice #</th><th>Member</th><th>Plan</th><th>Amount</th><th>Method</th><th>Date</th><th>Status</th></tr></thead>
+            <tbody id="billing-table"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════════════ NOTIFICATIONS ════════════════════ -->
+    <div class="page" id="page-notifications">
+      <div class="section-header">
+        <div>
+          <div class="section-title">Notification <span>Centre</span></div>
+          <div class="breadcrumb">Dashboard / <span>Notifications</span></div>
+        </div>
+        <button class="btn btn-ghost">Mark all as read</button>
+      </div>
+      <div class="panel">
+        <div class="panel-body" id="notif-list"></div>
+      </div>
+    </div>
+
+    <!-- ════════════════════ JOBS ════════════════════ -->
+    <div class="page" id="page-jobs">
+      <div class="section-header">
+        <div>
+          <div class="section-title">Jobs <span>Board</span></div>
+          <div class="breadcrumb">Dashboard / <span>Jobs</span></div>
+        </div>
+        <button class="btn btn-primary">+ Post Job</button>
+      </div>
+      <div class="mini-stats">
+        <div class="mini-stat"><div class="mini-icon">💼</div><div><div class="mini-val">38</div><div class="mini-lab">Active Listings</div></div></div>
+        <div class="mini-stat"><div class="mini-icon">📨</div><div><div class="mini-val">412</div><div class="mini-lab">Applications This Month</div></div></div>
+        <div class="mini-stat"><div class="mini-icon">✅</div><div><div class="mini-val">24</div><div class="mini-lab">Placements Made</div></div></div>
+      </div>
+      <div class="panel">
+        <div class="panel-header"><div class="panel-title">Active Job Listings</div></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Role</th><th>Company</th><th>Type</th><th>Applications</th><th>Posted</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="jobs-table"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════════════ FORUMS ════════════════════ -->
+    <div class="page" id="page-forums">
+      <div class="section-header">
+        <div>
+          <div class="section-title">Discussion <span>Forums</span></div>
+          <div class="breadcrumb">Dashboard / <span>Forums</span></div>
+        </div>
+        <button class="btn btn-ghost">⚙ Moderate</button>
+      </div>
+      <div class="mini-stats">
+        <div class="mini-stat"><div class="mini-icon">💬</div><div><div class="mini-val">847</div><div class="mini-lab">Total Posts</div></div></div>
+        <div class="mini-stat"><div class="mini-icon">🔥</div><div><div class="mini-val">34</div><div class="mini-lab">Active Threads</div></div></div>
+        <div class="mini-stat"><div class="mini-icon">🚩</div><div><div class="mini-val">3</div><div class="mini-lab">Flagged Posts</div></div></div>
+      </div>
+      <div class="panel">
+        <div class="panel-body">
+          <div id="forum-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════════════ RESOURCES ════════════════════ -->
+    <div class="page" id="page-resources">
+      <div class="section-header">
+        <div>
+          <div class="section-title">Resource <span>Centre</span></div>
+          <div class="breadcrumb">Dashboard / <span>Resources</span></div>
+        </div>
+        <button class="btn btn-primary">+ Upload Resource</button>
+      </div>
+      <div class="panel">
+        <div class="panel-body">
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;" id="resources-grid"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════════════ ANALYTICS ════════════════════ -->
+    <div class="page" id="page-analytics">
+      <div class="section-header">
+        <div>
+          <div class="section-title">Platform <span>Analytics</span></div>
+          <div class="breadcrumb">Dashboard / <span>Analytics</span></div>
+        </div>
+        <select style="font-size:12px;padding:7px 12px;"><option>Last 30 days</option><option>Last 90 days</option><option>This year</option></select>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card blue"><div class="stat-header"><div class="stat-label">Page Views</div><div class="stat-icon blue">👁</div></div><div class="stat-value">84,320</div><div class="stat-sub"><span class="up">▲ 14%</span></div></div>
+        <div class="stat-card green"><div class="stat-header"><div class="stat-label">Unique Visitors</div><div class="stat-icon green">🌐</div></div><div class="stat-value">21,840</div><div class="stat-sub"><span class="up">▲ 9%</span></div></div>
+        <div class="stat-card gold"><div class="stat-header"><div class="stat-label">Avg Session</div><div class="stat-icon gold">⏱</div></div><div class="stat-value">4m 32s</div><div class="stat-sub">↑ 18 seconds</div></div>
+        <div class="stat-card purple"><div class="stat-header"><div class="stat-label">Bounce Rate</div><div class="stat-icon purple">↩</div></div><div class="stat-value">28.4%</div><div class="stat-sub"><span class="up">↓ 3.2%</span> improved</div></div>
+      </div>
+      <div class="panel">
+        <div class="panel-header"><div class="panel-title">Traffic Overview <span>Daily visitors</span></div></div>
+        <div class="panel-body">
+          <div class="chart-area" id="analytics-chart" style="height:220px;"></div>
+          <div id="analytics-labels" style="display:flex;gap:6px;margin-top:8px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════════════ SETTINGS ════════════════════ -->
+    <div class="page" id="page-settings">
+      <div class="section-header">
+        <div>
+          <div class="section-title">System <span>Settings</span></div>
+          <div class="breadcrumb">Dashboard / <span>Settings</span></div>
+        </div>
+        <button class="btn btn-primary">💾 Save Changes</button>
+      </div>
+      <div class="grid-2">
+        <div class="panel">
+          <div class="panel-header"><div class="panel-title">Organisation Info</div></div>
+          <div class="panel-body">
+            <div class="form-row">
+              <div class="form-group"><label>Organisation Name</label><input type="text" value="KAPM"></div>
+              <div class="form-group"><label>Contact Email</label><input type="email" value="admin@kapm.or.ke"></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label>Phone</label><input type="text" value="+254 700 000 000"></div>
+              <div class="form-group"><label>Website</label><input type="text" value="https://kapm.or.ke"></div>
+            </div>
+            <div class="form-group" style="margin-bottom:14px;"><label>Address</label><textarea>Nairobi, Kenya</textarea></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-header"><div class="panel-title">Automation Settings</div></div>
+          <div class="panel-body">
+            <div style="display:flex;flex-direction:column;gap:14px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <div><div style="font-size:13px;font-weight:500;">Welcome Email on Registration</div><div style="font-size:11px;color:var(--text3);">Send onboarding email automatically</div></div>
+                <div style="width:40px;height:22px;background:var(--green);border-radius:11px;cursor:pointer;position:relative;"><div style="width:18px;height:18px;background:#fff;border-radius:50%;position:absolute;right:2px;top:2px;"></div></div>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <div><div style="font-size:13px;font-weight:500;">Subscription Reminders</div><div style="font-size:11px;color:var(--text3);">7 days before expiry</div></div>
+                <div style="width:40px;height:22px;background:var(--green);border-radius:11px;cursor:pointer;position:relative;"><div style="width:18px;height:18px;background:#fff;border-radius:50%;position:absolute;right:2px;top:2px;"></div></div>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <div><div style="font-size:13px;font-weight:500;">Auto Billing Confirmations</div><div style="font-size:11px;color:var(--text3);">Invoice on payment</div></div>
+                <div style="width:40px;height:22px;background:var(--green);border-radius:11px;cursor:pointer;position:relative;"><div style="width:18px;height:18px;background:#fff;border-radius:50%;position:absolute;right:2px;top:2px;"></div></div>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <div><div style="font-size:13px;font-weight:500;">Fraud Detection on Referrals</div><div style="font-size:11px;color:var(--text3);">Block duplicate accounts</div></div>
+                <div style="width:40px;height:22px;background:var(--green);border-radius:11px;cursor:pointer;position:relative;"><div style="width:18px;height:18px;background:#fff;border-radius:50%;position:absolute;right:2px;top:2px;"></div></div>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <div><div style="font-size:13px;font-weight:500;">Email Marketing Automation</div><div style="font-size:11px;color:var(--text3);">Newsletter & campaign sends</div></div>
+                <div style="width:40px;height:22px;background:var(--surface3);border-radius:11px;cursor:pointer;position:relative;"><div style="width:18px;height:18px;background:#fff;border-radius:50%;position:absolute;left:2px;top:2px;"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-header"><div class="panel-title">Payment Gateway Configuration</div></div>
+        <div class="panel-body">
+          <div class="form-row">
+            <div class="form-group"><label>M-Pesa Paybill</label><input type="text" value="247247"></div>
+            <div class="form-group"><label>M-Pesa Account</label><input type="text" value="KAPM"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>PayPal Client ID</label><input type="text" value="••••••••••••••••••••"></div>
+            <div class="form-group"><label>Currency Default</label><select><option>KES — Kenyan Shilling</option><option>USD — US Dollar</option></select></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+</main>
+
+<!-- EVENT CREATE MODAL -->
+<div id="event-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:999;align-items:center;justify-content:center;">
+  <div style="background:var(--surface);border:1px solid var(--border2);border-radius:var(--radius);width:500px;max-width:95%;max-height:90vh;overflow-y:auto;">
+    <div style="padding:20px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+      <div style="font-family:'DM Serif Display',serif;font-size:18px;">Create New Event</div>
+      <div onclick="hideModal('event-modal')" style="cursor:pointer;font-size:20px;color:var(--text3);">✕</div>
+    </div>
+    <div style="padding:20px;">
+      <div class="form-group" style="margin-bottom:14px;"><label>Event Title</label><input type="text" placeholder="e.g. Annual CPD Conference 2026"></div>
+      <div class="form-row">
+        <div class="form-group"><label>Event Type</label><select><option>Seminar</option><option>Workshop</option><option>Webinar</option><option>Conference</option></select></div>
+        <div class="form-group"><label>Format</label><select><option>In-Person</option><option>Virtual (Zoom)</option><option>Hybrid</option></select></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Start Date</label><input type="text" placeholder="DD/MM/YYYY"></div>
+        <div class="form-group"><label>End Date</label><input type="text" placeholder="DD/MM/YYYY"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Ticket Price (KSh)</label><input type="text" placeholder="0 for free"></div>
+        <div class="form-group"><label>Max Attendees</label><input type="text" placeholder="100"></div>
+      </div>
+      <div class="form-group" style="margin-bottom:14px;"><label>Description</label><textarea placeholder="Describe the event…"></textarea></div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;">
+        <button class="btn btn-ghost" onclick="hideModal('event-modal')">Cancel</button>
+        <button class="btn btn-primary" onclick="hideModal('event-modal');alert('Event created successfully!')">Create Event</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+@keyframes pulse { 0%,100%{opacity:1}50%{opacity:0.4} }
+</style>
+
+<script>
+// ─── NAV ───
+const pageNames = {
+  dashboard:'Dashboard Overview', members:'All Members', approvals:'Pending Approvals',
+  subscriptions:'Subscriptions', referrals:'Referral System', events:'Events & Training',
+  jobs:'Jobs Board', forums:'Discussion Forums', resources:'Resource Centre',
+  revenue:'Revenue Overview', billing:'Billing & Invoices', notifications:'Notifications',
+  analytics:'Platform Analytics', settings:'System Settings'
+};
+
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  const navItems = document.querySelectorAll('.nav-item');
+  navItems.forEach(n => { if(n.textContent.toLowerCase().includes(id.split('-')[0])) n.classList.add('active'); });
+  const parts = (pageNames[id]||'').split(' ');
+  document.getElementById('topbar-title').innerHTML = parts.slice(0,-1).join(' ') + ' <span>' + parts.slice(-1) + '</span>';
+}
+
+// ─── DATE ───
+function updateDate() {
+  const d = new Date();
+  document.getElementById('live-date').textContent = d.toLocaleDateString('en-KE',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+}
+updateDate();
+
+// ─── MODAL ───
+function showModal(id) { document.getElementById(id).style.display='flex'; }
+function hideModal(id) { document.getElementById(id).style.display='none'; }
+
+// ─── DATA ───
+const NAMES = ['Amina Ochieng','Brian Kamau','Catherine Wanjiru','David Mwangi','Esther Akinyi',
+  'Francis Otieno','Grace Njoroge','Henry Kiprop','Irene Waweru','James Mutua',
+  'Kelvin Omondi','Linda Ndungu','Martin Gitau','Nancy Cherop','Oscar Nzau'];
+const PLANS = ['Annual','Annual','Monthly','Free','Annual','Monthly','Annual','Monthly','Free','Annual','Annual','Monthly','Annual','Free','Monthly'];
+const STATUS = ['active','active','active','pending','active','expired','active','active','pending','active','active','active','pending','expired','active'];
+const COLORS = ['#3b82f6','#10b981','#f59e0b','#ef4444','#8b5cf6','#f97316','#06b6d4','#84cc16'];
+
+const memberData = NAMES.map((n,i) => ({
+  id: 'KPM-'+(1000+i),
+  name: n, email: n.toLowerCase().replace(' ','.')+`@example.com`,
+  plan: PLANS[i], status: STATUS[i],
+  refs: Math.floor(Math.random()*15),
+  joined: `${String(Math.floor(Math.random()*28)+1).padStart(2,'0')}/${String(Math.floor(Math.random()*12)+1).padStart(2,'0')}/2025`,
+  expires: `${String(Math.floor(Math.random()*28)+1).padStart(2,'0')}/${String(Math.floor(Math.random()*12)+1).padStart(2,'0')}/2027`,
+  color: COLORS[i % COLORS.length]
+}));
+
+// ─── RECENT MEMBERS ───
+(function(){
+  const tbody = document.getElementById('recent-members');
+  memberData.slice(0,6).forEach(m => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><div class="member-row">
+        <div class="member-av" style="background:${m.color}">${m.name[0]}</div>
+        <div><div class="member-name">${m.name}</div><div class="member-email">${m.email}</div></div>
+      </div></td>
+      <td><span class="badge ${m.plan==='Annual'?'paid':m.plan==='Monthly'?'active':'free'}">${m.plan}</span></td>
+      <td><span class="badge ${m.status}">${m.status}</span></td>
+      <td style="color:var(--text3);font-size:12px;">${m.joined}</td>
+    `;
+    tbody.appendChild(tr);
+  });
+})();
+
+// ─── ALL MEMBERS TABLE ───
+(function(){
+  const tbody = document.getElementById('all-members-table');
+  memberData.forEach((m,i) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td style="font-family:'DM Mono',monospace;font-size:11px;color:var(--text3);">${m.id}</td>
+      <td><div class="member-row">
+        <div class="member-av" style="background:${m.color}">${m.name[0]}</div>
+        <div><div class="member-name">${m.name}</div><div class="member-email">${m.email}</div></div>
+      </div></td>
+      <td><span class="badge ${m.plan==='Annual'?'paid':m.plan==='Monthly'?'active':'free'}">${m.plan}</span></td>
+      <td><span class="badge ${m.status}">${m.status}</span></td>
+      <td style="font-family:'DM Mono',monospace;font-size:12px;text-align:center;">${m.refs}</td>
+      <td style="color:var(--text3);font-size:12px;">${m.joined}</td>
+      <td style="color:var(--text3);font-size:12px;">${m.expires}</td>
+      <td><div class="actions">
+        <div class="action-btn" title="View">👁</div>
+        <div class="action-btn" title="Edit">✏️</div>
+        <div class="action-btn" title="Delete" style="color:var(--red);">🗑</div>
+      </div></td>
+    `;
+    tbody.appendChild(tr);
+  });
+})();
+
+// ─── APPROVALS ───
+(function(){
+  const pending = memberData.filter(m => m.status === 'pending');
+  const tbody = document.getElementById('approvals-table');
+  const profs = ['Project Manager','Civil Engineer','Quantity Surveyor','Architect','Site Manager'];
+  pending.forEach((m,i) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><div class="member-row">
+        <div class="member-av" style="background:${m.color}">${m.name[0]}</div>
+        <div><div class="member-name">${m.name}</div><div class="member-email">${m.email}</div></div>
+      </div></td>
+      <td style="font-size:12.5px;">${profs[i%profs.length]}</td>
+      <td><span class="badge paid">${m.plan}</span></td>
+      <td><span class="badge active">✓ Uploaded</span></td>
+      <td style="color:var(--text3);font-size:12px;">${m.joined}</td>
+      <td><div class="actions">
+        <div class="action-btn" style="color:var(--green);" onclick="this.closest('tr').style.opacity=0.3;this.closest('tr').style.pointerEvents='none';">✓</div>
+        <div class="action-btn" style="color:var(--red);" onclick="this.closest('tr').style.opacity=0.3;this.closest('tr').style.pointerEvents='none';">✕</div>
+        <div class="action-btn">👁</div>
+      </div></td>
+    `;
+    tbody.appendChild(tr);
+  });
+})();
+
+// ─── BAR CHART ───
+function buildBarChart(containerId, labelId, data, labels, color='blue') {
+  const max = Math.max(...data);
+  const chart = document.getElementById(containerId);
+  const labelsEl = document.getElementById(labelId);
+  data.forEach((v,i) => {
+    const col = document.createElement('div');
+    col.className = 'bar-col';
+    const bar = document.createElement('div');
+    bar.className = `bar ${color}`;
+    bar.style.height = '0px';
+    bar.title = `${labels[i]}: ${v}`;
+    col.appendChild(bar);
+    chart.appendChild(col);
+    setTimeout(() => { bar.style.height = Math.round((v/max)*160) + 'px'; }, 100 + i*40);
+  });
+  if(labelsEl) labels.forEach(l => {
+    const span = document.createElement('div');
+    span.style = 'flex:1;text-align:center;font-size:9.5px;color:var(--text3);font-family:DM Mono,monospace;';
+    span.textContent = l;
+    labelsEl.appendChild(span);
+  });
+}
+
+const months = ['May','Jun','Jul','Aug','Sep','Oct','Nov','Dec','Jan','Feb','Mar','Apr'];
+const regData = [48,62,55,78,91,83,104,97,112,88,131,124];
+buildBarChart('bar-chart','bar-labels',regData,months,'blue');
+
+const revenueData = [520,610,580,720,810,760,890,840,920,780,1010,970];
+buildBarChart('revenue-chart','revenue-labels',revenueData,months,'gold');
+
+const analyticsData = [1200,1450,1300,1800,2100,1900,2400,2200,2600,2100,3100,2900];
+buildBarChart('analytics-chart','analytics-labels',analyticsData,months,'green');
+
+// ─── ACTIVITY ───
+(function(){
+  const feed = document.getElementById('activity-feed');
+  const acts = [
+    {color:'var(--green)',text:'<strong>Amina Ochieng</strong> completed registration and paid Annual subscription',time:'2 min ago'},
+    {color:'var(--accent)',text:'<strong>Brian Kamau</strong> referred a new member — reward of KSh 2,500 allocated',time:'18 min ago'},
+    {color:'var(--gold)',text:'<strong>Event:</strong> CPD Seminar — 3 new registrations this hour',time:'34 min ago'},
+    {color:'var(--purple)',text:'<strong>David Mwangi</strong> submitted membership application — awaiting review',time:'1 hr ago'},
+    {color:'var(--red)',text:'<strong>Grace Njoroge\'s</strong> subscription expired — reminder sent automatically',time:'2 hr ago'},
+    {color:'var(--green)',text:'M-Pesa payment of <strong>KSh 25,000</strong> confirmed from Oscar Nzau',time:'3 hr ago'},
+  ];
+  acts.forEach(a => {
+    const div = document.createElement('div');
+    div.className = 'activity-item';
+    div.innerHTML = `<div class="activity-dot" style="background:${a.color};"></div>
+      <div class="activity-content"><div class="activity-text">${a.text}</div><div class="activity-time">${a.time}</div></div>`;
+    feed.appendChild(div);
+  });
+})();
+
+// ─── EVENTS ───
+(function(){
+  const evts = [
+    {day:'12',mon:'Apr',name:'CPD Seminar — Project Risk',meta:'Virtual · Zoom · 3 hrs',count:'84/100'},
+    {day:'19',mon:'Apr',name:'Construction Law Workshop',meta:'In-Person · Nairobi · Full day',count:'47/60'},
+    {day:'26',mon:'Apr',name:'Quantity Surveying Masterclass',meta:'Hybrid · 2 hrs',count:'102/150'},
+    {day:'03',mon:'May',name:'Annual KAPM Conference 2026',meta:'In-Person · KICC · 2 days',count:'231/400'},
+  ];
+  const dashEvents = document.getElementById('dash-events');
+  if(dashEvents) evts.forEach(e => {
+    dashEvents.innerHTML += `<div class="event-item">
+      <div class="event-date"><div class="event-day">${e.day}</div><div class="event-mon">${e.mon}</div></div>
+      <div class="event-info"><div class="event-name">${e.name}</div><div class="event-meta">${e.meta}</div></div>
+      <div class="event-count">${e.count}</div>
+    </div>`;
+  });
+
+  // Events table
+  const tbody = document.getElementById('events-table');
+  if(tbody) {
+    const fullEvts = [
+      ...evts,
+      {day:'28',mon:'Mar',name:'Site Safety Training',meta:'In-Person · Completed',count:'56/60',done:true},
+      {day:'15',mon:'Mar',name:'BIM Fundamentals Webinar',meta:'Virtual · Completed',count:'130/150',done:true},
+    ];
+    fullEvts.forEach(e => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td><div style="font-weight:500;font-size:13px;">${e.name}</div><div style="font-size:11px;color:var(--text3);">${e.meta}</div></td>
+        <td style="font-family:'DM Mono',monospace;font-size:12px;color:var(--text3);">${e.day} ${e.mon} 2026</td>
+        <td><span class="badge paid">Seminar</span></td>
+        <td style="font-family:'DM Mono',monospace;font-size:12px;">${e.count}</td>
+        <td style="font-family:'DM Mono',monospace;font-size:12px;color:var(--green);">KSh ${Math.floor(Math.random()*50+5)}K</td>
+        <td><span class="badge ${e.done?'expired':'active'}">${e.done?'Completed':'Upcoming'}</span></td>
+        <td><div class="actions"><div class="action-btn">👁</div><div class="action-btn">✏️</div></div></td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+})();
+
+// ─── REFERRALS ───
+(function(){
+  const lb = document.getElementById('referral-leaderboard');
+  const refs = [
+    {name:'Brian Kamau',count:23},{name:'Oscar Nzau',count:18},{name:'Linda Ndungu',count:15},
+    {name:'Kelvin Omondi',count:12},{name:'Martin Gitau',count:9},{name:'Amina Ochieng',count:7}
+  ];
+  const max = refs[0].count;
+  refs.forEach((r,i) => {
+    lb.innerHTML += `<div class="referral-stat">
+      <div class="ref-info">
+        <div class="ref-rank">${i+1}</div>
+        <div class="member-av" style="background:${COLORS[i]};width:26px;height:26px;font-size:10px;display:flex;align-items:center;justify-content:center;border-radius:50%;color:#fff;font-weight:600;">${r.name[0]}</div>
+        <div class="ref-name">${r.name}</div>
+      </div>
+      <div class="ref-bar-wrap"><div class="ref-bar" style="width:${Math.round(r.count/max*100)}%;"></div></div>
+      <div class="ref-count">${r.count} refs</div>
+    </div>`;
+  });
+})();
+
+// ─── BILLING ───
+(function(){
+  const tbody = document.getElementById('billing-table');
+  const methods = ['M-Pesa','PayPal','M-Pesa','M-Pesa','PayPal','M-Pesa'];
+  memberData.slice(0,8).forEach((m,i) => {
+    const tr = document.createElement('tr');
+    const inv = `INV-2026-${String(1000+i).padStart(4,'0')}`;
+    const amount = m.plan==='Annual'?'25,000':m.plan==='Monthly'?'2,500':'0';
+    tr.innerHTML = `
+      <td style="font-family:'DM Mono',monospace;font-size:12px;color:var(--accent2);">${inv}</td>
+      <td><div class="member-row"><div class="member-av" style="background:${m.color};width:26px;height:26px;font-size:10px;">${m.name[0]}</div><div style="font-size:13px;">${m.name}</div></div></td>
+      <td><span class="badge ${m.plan==='Annual'?'paid':m.plan==='Monthly'?'active':'free'}">${m.plan}</span></td>
+      <td style="font-family:'DM Mono',monospace;font-size:13px;color:var(--green);">KSh ${amount}</td>
+      <td><span class="badge active">${methods[i%methods.length]}</span></td>
+      <td style="font-size:12px;color:var(--text3);">${m.joined}</td>
+      <td><span class="badge ${m.status==='active'?'active':'pending'}">Confirmed</span></td>
+    `;
+    tbody.appendChild(tr);
+  });
+})();
+
+// ─── NOTIFICATIONS ───
+(function(){
+  const notifs = [
+    {icon:'👤',bg:'rgba(59,130,246,0.12)',title:'New Membership Application',sub:'David Mwangi applied for Annual membership — review required',time:'2m',unread:true},
+    {icon:'💰',bg:'rgba(16,185,129,0.12)',title:'Payment Received',sub:'M-Pesa — KSh 25,000 from Oscar Nzau (Annual renewal)',time:'18m',unread:true},
+    {icon:'⚠️',bg:'rgba(245,158,11,0.12)',title:'Subscription Expiring Soon',sub:'63 members have subscriptions expiring in the next 30 days',time:'1h',unread:true},
+    {icon:'🔗',bg:'rgba(139,92,246,0.12)',title:'Referral Reward Pending',sub:'7 referral rewards pending payout — total KSh 18,000',time:'2h',unread:true},
+    {icon:'📅',bg:'rgba(239,68,68,0.12)',title:'Event Registration Full',sub:'CPD Seminar on Project Risk reached capacity (100/100)',time:'4h',unread:false},
+    {icon:'🚩',bg:'rgba(239,68,68,0.12)',title:'Forum Post Flagged',sub:'3 posts in the Discussion Forum have been flagged for moderation',time:'6h',unread:false},
+  ];
+  const list = document.getElementById('notif-list');
+  notifs.forEach(n => {
+    list.innerHTML += `<div class="notif-item">
+      ${n.unread?'<div class="unread-dot"></div>':'<div style="width:7px;"></div>'}
+      <div class="notif-icon" style="background:${n.bg}">${n.icon}</div>
+      <div class="notif-text"><div class="notif-title">${n.title}</div><div class="notif-sub">${n.sub}</div></div>
+      <div class="notif-time">${n.time}</div>
+    </div>`;
+  });
+})();
+
+// ─── JOBS ───
+(function(){
+  const jobs = [
+    {role:'Senior Project Manager',co:'Apex Builders Ltd',type:'Full-time',apps:28,posted:'01 Apr 2026'},
+    {role:'Quantity Surveyor',co:'Kenya Power Corp',type:'Contract',apps:19,posted:'02 Apr 2026'},
+    {role:'Civil Engineer',co:'Urban Infrastructure Co',type:'Full-time',apps:34,posted:'29 Mar 2026'},
+    {role:'Site Supervisor',co:'Buildcon Ltd',type:'Part-time',apps:12,posted:'28 Mar 2026'},
+    {role:'BIM Specialist',co:'Nairobi Arch Studio',type:'Contract',apps:8,posted:'25 Mar 2026'},
+  ];
+  const tbody = document.getElementById('jobs-table');
+  jobs.forEach(j => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td style="font-weight:500;">${j.role}</td>
+      <td style="font-size:12.5px;color:var(--text2);">${j.co}</td>
+      <td><span class="badge ${j.type==='Full-time'?'active':j.type==='Contract'?'paid':'pending'}">${j.type}</span></td>
+      <td style="font-family:'DM Mono',monospace;font-size:12px;">${j.apps}</td>
+      <td style="font-size:12px;color:var(--text3);">${j.posted}</td>
+      <td><span class="badge active">Active</span></td>
+      <td><div class="actions"><div class="action-btn">👁</div><div class="action-btn">✏️</div><div class="action-btn" style="color:var(--red);">🗑</div></div></td>
+    `;
+    tbody.appendChild(tr);
+  });
+})();
+
+// ─── FORUMS ───
+(function(){
+  const threads = [
+    {title:'Best practices for BOQ preparation in 2026?',replies:23,views:412,flag:false,last:'2h ago'},
+    {title:'Navigating NCA registration requirements',replies:18,views:289,flag:false,last:'4h ago'},
+    {title:'M-Pesa vs PayPal for international project payments',replies:31,views:540,flag:true,last:'6h ago'},
+    {title:'Recommended CPD providers for structural engineering',replies:9,views:167,flag:false,last:'1d ago'},
+    {title:'Dispute resolution clauses in construction contracts',replies:14,views:293,flag:false,last:'2d ago'},
+  ];
+  const list = document.getElementById('forum-list');
+  threads.forEach(t => {
+    list.innerHTML += `<div style="display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid rgba(100,160,255,0.05);">
+      <div style="flex:1;">
+        <div style="font-size:13.5px;font-weight:500;color:var(--text);">${t.flag?'🚩 ':''}<span style="color:${t.flag?'var(--red)':'inherit'}">${t.title}</span></div>
+        <div style="font-size:11px;color:var(--text3);margin-top:3px;">${t.replies} replies · ${t.views} views · Last post ${t.last}</div>
+      </div>
+      <div class="actions">
+        ${t.flag?`<div class="action-btn" style="color:var(--red);">🗑</div>`:''}
+        <div class="action-btn">👁</div>
+      </div>
+    </div>`;
+  });
+})();
+
+// ─── RESOURCES ───
+(function(){
+  const res = [
+    {icon:'📄',name:'NCA Registration Guide 2026',type:'PDF',size:'2.4 MB',dl:347},
+    {icon:'📊',name:'BOQ Template — Building Works',type:'XLSX',size:'1.1 MB',dl:892},
+    {icon:'📋',name:'Standard Contract Template',type:'DOCX',size:'890 KB',dl:654},
+    {icon:'🎥',name:'CPD Webinar — Risk Management',type:'MP4',size:'148 MB',dl:212},
+    {icon:'📄',name:'Project Closeout Checklist',type:'PDF',size:'540 KB',dl:423},
+    {icon:'📊',name:'Site Valuation Report Template',type:'XLSX',size:'780 KB',dl:289},
+  ];
+  const grid = document.getElementById('resources-grid');
+  res.forEach(r => {
+    grid.innerHTML += `<div style="background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);padding:16px;cursor:pointer;transition:border-color 0.2s;" onmouseover="this.style.borderColor='var(--border2)'" onmouseout="this.style.borderColor='var(--border)'">
+      <div style="font-size:28px;margin-bottom:10px;">${r.icon}</div>
+      <div style="font-size:13px;font-weight:500;margin-bottom:4px;">${r.name}</div>
+      <div style="font-size:11px;color:var(--text3);">${r.type} · ${r.size}</div>
+      <div style="margin-top:12px;display:flex;align-items:center;justify-content:space-between;">
+        <span style="font-size:11px;color:var(--text3);">⬇ ${r.dl} downloads</span>
+        <div class="actions">
+          <div class="action-btn">⬇</div>
+          <div class="action-btn" style="color:var(--red);">🗑</div>
+        </div>
+      </div>
+    </div>`;
+  });
+})();
+</script>
+</body>
+</html>

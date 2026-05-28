@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>KAPM | Complete Membership & Referral System</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* Custom colors from the image (earthy tones) */
+    :root {
+      --earth-green: #2C5F2D;
+      --ginger-orange: #FFB347;
+      --basil-light: #97BC62;
+      --cream-bg: #FEFAE0;
+      --warm-sand: #FAF3E0;
+    }
+    body { background: var(--cream-bg); font-family: 'Inter', system-ui, sans-serif; }
+    .bg-earth-green { background-color: var(--earth-green); }
+    .bg-ginger-orange { background-color: var(--ginger-orange); }
+    .text-earth-green { color: var(--earth-green); }
+    .text-ginger-orange { color: var(--ginger-orange); }
+    .btn-primary { background-color: var(--earth-green); transition: 0.2s; }
+    .btn-primary:hover { background-color: #1e451f; }
+    .btn-secondary { background-color: var(--ginger-orange); transition: 0.2s; }
+    .btn-secondary:hover { background-color: #e6952c; }
+    .card-hover { transition: all 0.2s ease; }
+    .card-hover:hover { transform: translateY(-4px); box-shadow: 0 10px 20px -5px rgba(0,0,0,0.1); }
+    /* Sidebar scroll */
+    .sidebar-scroll { overflow-y: auto; scrollbar-width: thin; }
+    /* Mobile drawer transition */
+    .mobile-menu { transition: transform 0.3s ease-in-out; }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- ========== DESKTOP SIDEBAR (visible on md+) ========== -->
+  <aside class="fixed inset-y-0 left-0 w-72 bg-white shadow-xl z-40 hidden md:flex flex-col sidebar-scroll border-r border-[#D4A373]/30">
+    <div class="p-6 border-b border-stone-100">
+      <div class="flex items-center gap-2">
+        <div class="w-10 h-10 bg-earth-green rounded-full flex items-center justify-center shadow-md">
+          <i class="fas fa-users text-white text-xl"></i>
+        </div>
+        <div>
+          <h1 class="text-2xl font-extrabold"><span class="text-earth-green">KAPM</span><span class="text-ginger-orange">·</span><span class="text-stone-700">ecosystem</span></h1>
+          <p class="text-[11px] font-medium text-stone-500 -mt-1">membership · referral · intelligence</p>
+        </div>
+      </div>
+    </div>
+    <nav class="flex-1 p-5 space-y-1" id="sidebarNav">
+      <!-- Dynamic menu will be injected by JS based on role -->
+    </nav>
+    <div class="p-4 text-center text-xs text-stone-400 border-t border-stone-100" id="sidebarFooter">
+      <i class="fas fa-leaf text-earth-green"></i> pure from earth · smart ecosystem
+    </div>
+  </aside>
+
+  <!-- ========== MOBILE HEADER & DRAWER ========== -->
+  <header class="md:hidden sticky top-0 z-50 bg-white/90 backdrop-blur-md shadow-sm border-b border-[#D4A373]/30 px-5 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-2">
+      <div class="w-8 h-8 bg-earth-green rounded-full flex items-center justify-center"><i class="fas fa-users text-white text-sm"></i></div>
+      <h1 class="text-xl font-bold"><span class="text-earth-green">KAPM</span><span class="text-ginger-orange">·</span>ecosystem</h1>
+    </div>
+    <button id="mobileMenuBtn" class="text-2xl text-stone-700"><i class="fas fa-bars"></i></button>
+  </header>
+  <div id="mobileDrawer" class="fixed inset-0 z-50 bg-black/50 hidden transition-opacity">
+    <div class="absolute inset-y-0 left-0 w-72 bg-white shadow-xl transform -translate-x-full transition-transform duration-300 mobile-menu">
+      <div class="p-5 border-b border-stone-100 flex justify-between items-center">
+        <span class="font-bold text-stone-800">KAPM Menu</span>
+        <button id="closeDrawerBtn" class="text-stone-500"><i class="fas fa-times text-xl"></i></button>
+      </div>
+      <nav class="p-4 space-y-1" id="mobileNav"></nav>
+    </div>
+  </div>
+
+  <!-- ========== MAIN CONTENT ========== -->
+  <main class="md:ml-72" id="mainContent">
+    <!-- Dynamic content will be loaded here -->
+    <div class="flex items-center justify-center min-h-[80vh]">
+      <div class="text-center p-8">
+        <i class="fas fa-spinner fa-pulse text-4xl text-earth-green"></i>
+        <p class="mt-4 text-stone-600">Loading system...</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- ========== MODAL FOR FORMS / DETAILS ========== -->
+  <div id="globalModal" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 invisible opacity-0 transition-all duration-300 p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[85vh] overflow-y-auto shadow-2xl p-6 relative">
+      <button id="closeModalBtn" class="absolute top-4 right-5 text-gray-500 hover:text-black text-2xl">&times;</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script>
+    // -------------------- DATA MODELS (localStorage) --------------------
+    let currentUser = null;
+    let users = [];        // { id, name, email, password, role, referralCode, referredBy, subscriptionStatus, createdAt }
+    let events = [];       // { id, title, date, location, type, maxAttendees, registrations, certificates, trainer }
+    let jobs = [];         // { id, title, company, location, description, postedBy, createdAt }
+    let forumPosts = [];   // { id, title, content, authorId, createdAt, comments }
+    let portfolios = [];   // { id, userId, projectTitle, description, imageUrl }
+    let referrals = [];    // { id, referrerId, referredUserId, rewardPoints, status, createdAt }
+    let resourceItems = [];// { id, title, type, url, description }
+    let eventRegistrations = []; // { id, eventId, userId, attended, certificateIssued }
+
+    // Initialize demo data
+    function initData() {
+      if (!localStorage.getItem('kapm_users')) {
+        // Admin user
+        users = [
+          { id: 1, name: "Admin User", email: "admin@kapm.org", password: "admin123", role: "admin", referralCode: "ADMIN_REF", referredBy: null, subscriptionStatus: "active", createdAt: new Date().toISOString() },
+          { id: 2, name: "John Member", email: "member@kapm.org", password: "member123", role: "member", referralCode: "MEMBER_ABC", referredBy: null, subscriptionStatus: "active", createdAt: new Date().toISOString() },
+          { id: 3, name: "Guest Demo", email: "guest@kapm.org", password: "guest123", role: "guest", referralCode: "GUEST_XYZ", referredBy: null, subscriptionStatus: "inactive", createdAt: new Date().toISOString() }
+        ];
+        localStorage.setItem('kapm_users', JSON.stringify(users));
+        // Events
+        events = [
+          { id: 1, title: "AI in Membership Automation", date: "2025-04-10", location: "Virtual (Zoom)", type: "webinar", maxAttendees: 50, registrations: [], certificates: [], trainer: "Dr. Smith" },
+          { id: 2, title: "Referral Engine Masterclass", date: "2025-04-15", location: "KAPM Hall", type: "workshop", maxAttendees: 30, registrations: [], certificates: [], trainer: "Jane Doe" }
+        ];
+        localStorage.setItem('kapm_events', JSON.stringify(events));
+        // Jobs
+        jobs = [
+          { id: 1, title: "Senior Full Stack Developer", company: "TechCorp", location: "Remote", description: "Build KAPM next-gen platform.", postedBy: 1, createdAt: new Date().toISOString() },
+          { id: 2, title: "Marketing Lead", company: "KAPM", location: "Nairobi", description: "Drive membership growth.", postedBy: 1, createdAt: new Date().toISOString() }
+        ];
+        localStorage.setItem('kapm_jobs', JSON.stringify(jobs));
+        // Forum posts
+        forumPosts = [
+          { id: 1, title: "Best practices for member retention", content: "What strategies work?", authorId: 2, createdAt: new Date().toISOString(), comments: [] }
+        ];
+        localStorage.setItem('kapm_forum', JSON.stringify(forumPosts));
+        // Portfolios
+        portfolios = [
+          { id: 1, userId: 2, projectTitle: "KAPM Referral Dashboard", description: "Built with React and Node.js", imageUrl: "" }
+        ];
+        localStorage.setItem('kapm_portfolio', JSON.stringify(portfolios));
+        // Referrals
+        referrals = [];
+        localStorage.setItem('kapm_referrals', JSON.stringify(referrals));
+        // Resource center
+        resourceItems = [
+          { id: 1, title: "Membership Handbook 2025", type: "PDF", url: "#", description: "Complete guide to KAPM benefits." },
+          { id: 2, title: "Referral Marketing Template", type: "DOCX", url: "#", description: "Customizable template." }
+        ];
+        localStorage.setItem('kapm_resources', JSON.stringify(resourceItems));
+        // Event registrations
+        eventRegistrations = [];
+        localStorage.setItem('kapm_registrations', JSON.stringify(eventRegistrations));
+      } else {
+        users = JSON.parse(localStorage.getItem('kapm_users'));
+        events = JSON.parse(localStorage.getItem('kapm_events'));
+        jobs = JSON.parse(localStorage.getItem('kapm_jobs'));
+        forumPosts = JSON.parse(localStorage.getItem('kapm_forum'));
+        portfolios = JSON.parse(localStorage.getItem('kapm_portfolio'));
+        referrals = JSON.parse(localStorage.getItem('kapm_referrals'));
+        resourceItems = JSON.parse(localStorage.getItem('kapm_resources'));
+        eventRegistrations = JSON.parse(localStorage.getItem('kapm_registrations'));
+      }
+    }
+
+    // Helper functions
+    function saveAllData() {
+      localStorage.setItem('kapm_users', JSON.stringify(users));
+      localStorage.setItem('kapm_events', JSON.stringify(events));
+      localStorage.setItem('kapm_jobs', JSON.stringify(jobs));
+      localStorage.setItem('kapm_forum', JSON.stringify(forumPosts));
+      localStorage.setItem('kapm_portfolio', JSON.stringify(portfolios));
+      localStorage.setItem('kapm_referrals', JSON.stringify(referrals));
+      localStorage.setItem('kapm_resources', JSON.stringify(resourceItems));
+      localStorage.setItem('kapm_registrations', JSON.stringify(eventRegistrations));
+    }
+
+    // Authentication
+    function login(email, password) {
+      const user = users.find(u => u.email === email && u.password === password);
+      if (user) {
+        currentUser = { ...user };
+        localStorage.setItem('kapm_currentUser', JSON.stringify(currentUser));
+        renderApp();
+        return true;
+      }
+      return false;
+    }
+    function register(name, email, password, referralCode = null) {
+      if (users.find(u => u.email === email)) return false;
+      let referredBy = null;
+      if (referralCode) {
+        const referrer = users.find(u => u.referralCode === referralCode);
+        if (referrer) referredBy = referrer.id;
+      }
+      const newId = users.length + 1;
+      const newUser = {
+        id: newId, name, email, password, role: "member",
+        referralCode: `REF_${Math.random().toString(36).substring(2, 8).toUpperCase()}`,
+        referredBy, subscriptionStatus: "active", createdAt: new Date().toISOString()
+      };
+      users.push(newUser);
+      saveAllData();
+      // If referred, create referral record
+      if (referredBy) {
+        const newReferral = {
+          id: referrals.length + 1, referrerId: referredBy, referredUserId: newId,
+          rewardPoints: 100, status: "completed", createdAt: new Date().toISOString()
+        };
+        referrals.push(newReferral);
+        saveAllData();
+        // Simulate reward allocation notification
+        setTimeout(() => alert(`Referral reward: 100 points added to referrer!`), 500);
+      }
+      return true;
+    }
+    function logout() {
+      currentUser = null;
+      localStorage.removeItem('kapm_currentUser');
+      renderApp();
+    }
+
+    // Render the main application based on current user
+    function renderApp() {
+      if (!currentUser) {
+        renderAuthScreen();
+        return;
+      }
+      // Build sidebar/mobile nav based on role
+      const navItems = getNavItems(currentUser.role);
+      const sidebarNav = document.getElementById('sidebarNav');
+      const mobileNav = document.getElementById('mobileNav');
+      sidebarNav.innerHTML = navItems.map(item => `<a href="#" data-section="${item.section}" class="flex items-center gap-3 px-4 py-3 rounded-xl text-stone-700 hover:bg-earth-green/10 hover:text-earth-green transition group"><i class="${item.icon} w-5 text-ginger-orange group-hover:text-earth-green"></i><span class="font-medium">${item.label}</span></a>`).join('');
+      mobileNav.innerHTML = navItems.map(item => `<a href="#" data-section="${item.section}" class="flex items-center gap-3 px-4 py-3 rounded-xl text-stone-700 hover:bg-earth-green/10 transition"><i class="${item.icon} w-5 text-ginger-orange"></i>${item.label}</a>`).join('');
+      // Add event listeners to nav links
+      document.querySelectorAll('[data-section]').forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const section = link.getAttribute('data-section');
+          loadSection(section);
+          // Close mobile drawer if open
+          const drawer = document.getElementById('mobileDrawer');
+          if (drawer && !drawer.classList.contains('hidden')) closeDrawer();
+        });
+      });
+      // Load default section
+      loadSection('dashboard');
+    }
+
+    function getNavItems(role) {
+      const base = [
+        { section: 'dashboard', label: 'Dashboard', icon: 'fas fa-tachometer-alt' },
+        { section: 'portfolio', label: 'Project Portfolio', icon: 'fas fa-diagram-project' },
+        { section: 'forum', label: 'Discussion Forums', icon: 'fas fa-comments' },
+        { section: 'events', label: 'Events & Training', icon: 'fas fa-calendar-alt' },
+        { section: 'jobs', label: 'Job Board', icon: 'fas fa-briefcase' },
+        { section: 'referral', label: 'Referral System', icon: 'fas fa-link' },
+        { section: 'resources', label: 'Resource Center', icon: 'fas fa-folder-open' },
+        { section: 'automation', label: 'Automation', icon: 'fas fa-microchip' }
+      ];
+      if (role === 'admin') {
+        base.push({ section: 'admin', label: 'Admin Panel', icon: 'fas fa-user-shield' });
+      }
+      base.push({ section: 'profile', label: 'My Profile', icon: 'fas fa-user' });
+      base.push({ section: 'logout', label: 'Logout', icon: 'fas fa-sign-out-alt' });
+      return base;
+    }
+
+    function loadSection(section) {
+      if (section === 'logout') {
+        logout();
+        return;
+      }
+      const contentDiv = document.getElementById('mainContent');
+      if (!contentDiv) return;
+      switch(section) {
+        case 'dashboard': renderDashboard(contentDiv); break;
+        case 'portfolio': renderPortfolio(contentDiv); break;
+        case 'forum': renderForum(contentDiv); break;
+        case 'events': renderEvents(contentDiv); break;
+        case 'jobs': renderJobs(contentDiv); break;
+        case 'referral': renderReferral(contentDiv); break;
+        case 'resources': renderResources(contentDiv); break;
+        case 'automation': renderAutomation(contentDiv); break;
+        case 'admin': if (currentUser.role === 'admin') renderAdminPanel(contentDiv); else loadSection('dashboard'); break;
+        case 'profile': renderProfile(contentDiv); break;
+        default: renderDashboard(contentDiv);
+      }
+    }
+
+    // ---------- RENDER FUNCTIONS ----------
+    function renderDashboard(container) {
+      container.innerHTML = `
+        <div class="p-6 md:p-8">
+          <h2 class="text-3xl font-bold text-stone-800">Welcome, ${currentUser.name}!</h2>
+          <p class="text-stone-500 mt-1">Role: ${currentUser.role} | Membership: ${currentUser.subscriptionStatus}</p>
+          <div class="grid md:grid-cols-3 gap-6 mt-8">
+            <div class="bg-white p-5 rounded-2xl shadow card-hover"><i class="fas fa-calendar-check text-3xl text-ginger-orange"></i><h3 class="font-bold mt-2">Upcoming Events</h3><p class="text-sm">${events.length} upcoming</p><button onclick="loadSection('events')" class="mt-3 text-earth-green text-sm">View all →</button></div>
+            <div class="bg-white p-5 rounded-2xl shadow card-hover"><i class="fas fa-briefcase text-3xl text-ginger-orange"></i><h3 class="font-bold mt-2">Job Opportunities</h3><p class="text-sm">${jobs.length} open positions</p><button onclick="loadSection('jobs')" class="mt-3 text-earth-green text-sm">Browse →</button></div>
+            <div class="bg-white p-5 rounded-2xl shadow card-hover"><i class="fas fa-chart-line text-3xl text-ginger-orange"></i><h3 class="font-bold mt-2">Referral Stats</h3><p class="text-sm">You've referred ${referrals.filter(r => r.referrerId === currentUser.id).length} members</p><button onclick="loadSection('referral')" class="mt-3 text-earth-green text-sm">View →</button></div>
+          </div>
+          <div class="mt-8 bg-white p-6 rounded-2xl shadow">
+            <h3 class="font-bold text-xl">Recent Activity</h3>
+            <ul class="mt-3 space-y-2 text-stone-600">
+              <li><i class="fas fa-check-circle text-earth-green"></i> Membership active since ${new Date(currentUser.createdAt).toLocaleDateString()}</li>
+              <li><i class="fas fa-link"></i> Your referral link: <span class="font-mono text-sm">${currentUser.referralCode}</span></li>
+            </ul>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPortfolio(container) {
+      const userPortfolio = portfolios.filter(p => p.userId === currentUser.id);
+      container.innerHTML = `
+        <div class="p-6 md:p-8">
+          <div class="flex justify-between items-center"><h2 class="text-2xl font-bold">My Project Portfolio</h2><button id="addProjectBtn" class="btn-primary text-white px-4 py-2 rounded-full text-sm"><i class="fas fa-plus"></i> Add Project</button></div>
+          <div class="grid md:grid-cols-2 gap-6 mt-6" id="portfolioList">
+            ${userPortfolio.map(p => `<div class="bg-white p-5 rounded-xl shadow"><h3 class="font-bold text-lg">${p.projectTitle}</h3><p class="text-stone-600">${p.description}</p></div>`).join('') || '<p class="text-stone-500">No projects yet. Click "Add Project" to showcase your work.</p>'}
+          </div>
+        </div>
+      `;
+      document.getElementById('addProjectBtn')?.addEventListener('click', () => {
+        openModal(`
+          <h2 class="text-2xl font-bold">Add Portfolio Project</h2>
+          <form id="projectForm" class="mt-4 space-y-3">
+            <input type="text" placeholder="Project Title" id="projTitle" class="w-full border p-2 rounded" required>
+            <textarea placeholder="Description" id="projDesc" class="w-full border p-2 rounded" rows="3"></textarea>
+            <button type="submit" class="btn-primary text-white w-full py-2 rounded-full">Save Project</button>
+          </form>
+        `);
+        document.getElementById('projectForm')?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const title = document.getElementById('projTitle').value;
+          const desc = document.getElementById('projDesc').value;
+          if(title) {
+            portfolios.push({ id: portfolios.length+1, userId: currentUser.id, projectTitle: title, description: desc, imageUrl: "" });
+            saveAllData();
+            closeModal();
+            renderPortfolio(container);
+          }
+        });
+      });
+    }
+
+    function renderForum(container) {
+      container.innerHTML = `
+        <div class="p-6 md:p-8">
+          <div class="flex justify-between items-center"><h2 class="text-2xl font-bold">Discussion Forums</h2><button id="newPostBtn" class="btn-primary text-white px-4 py-2 rounded-full text-sm"><i class="fas fa-plus"></i> New Topic</button></div>
+          <div class="mt-6 space-y-4" id="forumPostsList">
+            ${forumPosts.map(post => `
+              <div class="bg-white p-5 rounded-xl shadow">
+                <h3 class="font-bold text-lg">${post.title}</h3>
+                <p class="text-stone-600">${post.content}</p>
+                <div class="mt-2 text-xs text-stone-400">Posted by ${users.find(u=>u.id===post.authorId)?.name} on ${new Date(post.createdAt).toLocaleDateString()}</div>
+                <button class="mt-2 text-earth-green text-sm viewComments" data-id="${post.id}"><i class="fas fa-comment"></i> ${post.comments?.length || 0} comments</button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+      document.getElementById('newPostBtn')?.addEventListener('click', () => {
+        openModal(`
+          <h2 class="text-2xl font-bold">Create New Topic</h2>
+          <form id="topicForm" class="mt-4 space-y-3">
+            <input type="text" placeholder="Title" id="topicTitle" class="w-full border p-2 rounded" required>
+            <textarea placeholder="Content" id="topicContent" class="w-full border p-2 rounded" rows="4"></textarea>
+            <button type="submit" class="btn-primary text-white w-full py-2 rounded-full">Post</button>
+          </form>
+        `);
+        document.getElementById('topicForm')?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const title = document.getElementById('topicTitle').value;
+          const content = document.getElementById('topicContent').value;
+          if(title) {
+            forumPosts.push({ id: forumPosts.length+1, title, content, authorId: currentUser.id, createdAt: new Date().toISOString(), comments: [] });
+            saveAllData();
+            closeModal();
+            renderForum(container);
+          }
+        });
+      });
+      document.querySelectorAll('.viewComments').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const postId = parseInt(btn.getAttribute('data-id'));
+          const post = forumPosts.find(p => p.id === postId);
+          openModal(`
+            <h2 class="text-xl font-bold">${post.title}</h2>
+            <p class="mt-2">${post.content}</p>
+            <div class="mt-4"><h3 class="font-bold">Comments</h3>${(post.comments || []).map(c => `<div class="border-t py-2"><b>${c.author}</b>: ${c.text}</div>`).join('') || '<p>No comments yet.</p>'}
+            <textarea id="newComment" class="w-full border p-2 rounded mt-3" placeholder="Add a comment..."></textarea>
+            <button id="addCommentBtn" class="mt-2 btn-secondary text-white px-4 py-1 rounded-full">Post Comment</button>
+          `);
+          document.getElementById('addCommentBtn')?.addEventListener('click', () => {
+            const commentText = document.getElementById('newComment').value;
+            if(commentText) {
+              if(!post.comments) post.comments = [];
+              post.comments.push({ author: currentUser.name, text: commentText, date: new Date() });
+              saveAllData();
+              closeModal();
+              renderForum(container);
+            }
+          });
+        });
+      });
+    }
+
+    function renderEvents(container) {
+      container.innerHTML = `
+        <div class="p-6 md:p-8">
+          <div class="flex justify-between items-center"><h2 class="text-2xl font-bold">Events & Training</h2>${currentUser.role === 'admin' ? '<button id="createEventBtn" class="btn-primary text-white px-4 py-2 rounded-full text-sm"><i class="fas fa-plus"></i> Create Event</button>' : ''}</div>
+          <div class="grid md:grid-cols-2 gap-6 mt-6">
+            ${events.map(ev => `
+              <div class="bg-white p-5 rounded-xl shadow">
+                <h3 class="font-bold text-lg">${ev.title}</h3>
+                <p class="text-sm text-stone-600">${ev.date} | ${ev.location}</p>
+                <p>Trainer: ${ev.trainer}</p>
+                <button class="mt-2 text-earth-green text-sm registerEventBtn" data-id="${ev.id}"><i class="fas fa-ticket-alt"></i> Register</button>
+                ${currentUser.role === 'admin' ? `<button class="mt-2 ml-2 text-ginger-orange text-sm markAttendanceBtn" data-id="${ev.id}">Mark Attendance</button>` : ''}
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+      document.querySelectorAll('.registerEventBtn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const eventId = parseInt(btn.getAttribute('data-id'));
+          const event = events.find(e => e.id === eventId);
+          if(eventRegistrations.some(r => r.eventId === eventId && r.userId === currentUser.id)) {
+            alert("You are already registered.");
+            return;
+          }
+          eventRegistrations.push({ id: eventRegistrations.length+1, eventId, userId: currentUser.id, attended: false, certificateIssued: false });
+          saveAllData();
+          alert(`Registered for ${event.title}. Check-in reminder sent.`);
+        });
+      });
+      if(currentUser.role === 'admin') {
+        document.getElementById('createEventBtn')?.addEventListener('click', () => {
+          openModal(`
+            <h2 class="text-2xl font-bold">Create New Event</h2>
+            <form id="eventForm" class="mt-4 space-y-3">
+              <input type="text" placeholder="Title" id="evTitle" class="w-full border p-2 rounded" required>
+              <input type="date" id="evDate" class="w-full border p-2 rounded" required>
+              <input type="text" placeholder="Location" id="evLocation" class="w-full border p-2 rounded" required>
+              <input type="text" placeholder="Trainer" id="evTrainer" class="w-full border p-2 rounded" required>
+              <button type="submit" class="btn-primary text-white w-full py-2 rounded-full">Create Event</button>
+            </form>
+          `);
+          document.getElementById('eventForm')?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const newEvent = {
+              id: events.length+1,
+              title: document.getElementById('evTitle').value,
+              date: document.getElementById('evDate').value,
+              location: document.getElementById('evLocation').value,
+              type: "workshop",
+              maxAttendees: 100,
+              registrations: [],
+              certificates: [],
+              trainer: document.getElementById('evTrainer').value
+            };
+            events.push(newEvent);
+            saveAllData();
+            closeModal();
+            renderEvents(container);
+          });
+        });
+        document.querySelectorAll('.markAttendanceBtn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const eventId = parseInt(btn.getAttribute('data-id'));
+            const reg = eventRegistrations.find(r => r.eventId === eventId && r.userId === currentUser.id);
+            if(reg && !reg.attended) {
+              reg.attended = true;
+              saveAllData();
+              // Generate certificate
+              const cert = { userId: currentUser.id, eventId, issuedAt: new Date() };
+              alert(`Certificate generated for ${currentUser.name} in event ${events.find(e=>e.id===eventId).title}.`);
+            } else if(reg && reg.attended) alert("Attendance already marked.");
+            else alert("User not registered for this event.");
+          });
+        });
+      }
+    }
+
+    function renderJobs(container) {
+      container.innerHTML = `
+        <div class="p-6 md:p-8">
+          <div class="flex justify-between items-center"><h2 class="text-2xl font-bold">Job Opportunities</h2>${currentUser.role === 'admin' ? '<button id="addJobBtn" class="btn-primary text-white px-4 py-2 rounded-full text-sm"><i class="fas fa-plus"></i> Post Job</button>' : ''}</div>
+          <div class="grid md:grid-cols-2 gap-6 mt-6">
+            ${jobs.map(job => `
+              <div class="bg-white p-5 rounded-xl shadow">
+                <h3 class="font-bold text-lg">${job.title}</h3>
+                <p class="text-stone-600">${job.company} | ${job.location}</p>
+                <p class="text-sm">${job.description}</p>
+                <button class="mt-2 text-earth-green text-sm applyJobBtn" data-id="${job.id}">Apply Now</button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+      document.querySelectorAll('.applyJobBtn').forEach(btn => {
+        btn.addEventListener('click', () => alert("Application submitted! You will be contacted."));
+      });
+      if(currentUser.role === 'admin') {
+        document.getElementById('addJobBtn')?.addEventListener('click', () => {
+          openModal(`
+            <h2 class="text-2xl font-bold">Post New Job</h2>
+            <form id="jobForm" class="mt-4 space-y-3">
+              <input type="text" placeholder="Job Title" id="jobTitle" class="w-full border p-2 rounded" required>
+              <input type="text" placeholder="Company" id="jobCompany" class="w-full border p-2 rounded" required>
+              <input type="text" placeholder="Location" id="jobLocation" class="w-full border p-2 rounded" required>
+              <textarea placeholder="Description" id="jobDesc" class="w-full border p-2 rounded" rows="3"></textarea>
+              <button type="submit" class="btn-primary text-white w-full py-2 rounded-full">Post Job</button>
+            </form>
+          `);
+          document.getElementById('jobForm')?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            jobs.push({ id: jobs.length+1, title: document.getElementById('jobTitle').value, company: document.getElementById('jobCompany').value, location: document.getElementById('jobLocation').value, description: document.getElementById('jobDesc').value, postedBy: currentUser.id, createdAt: new Date().toISOString() });
+            saveAllData();
+            closeModal();
+            renderJobs(container);
+          });
+        });
+      }
+    }
+
+    function renderReferral(container) {
+      const userReferrals = referrals.filter(r => r.referrerId === currentUser.id);
+      const totalPoints = userReferrals.reduce((sum, r) => sum + (r.rewardPoints || 0), 0);
+      container.innerHTML = `
+        <div class="p-6 md:p-8">
+          <h2 class="text-2xl font-bold">Automatic Referral System</h2>
+          <div class="bg-white p-5 rounded-xl shadow mt-4">
+            <p><strong>Your Unique Referral Link:</strong></p>
+            <div class="flex gap-2 mt-2"><input type="text" id="refLink" value="https://kapm.org/join?ref=${currentUser.referralCode}" class="flex-1 border p-2 rounded" readonly><button id="copyLinkBtn" class="btn-primary text-white px-4 rounded">Copy</button></div>
+            <div class="grid grid-cols-2 gap-4 mt-6">
+              <div class="bg-gray-50 p-3 rounded"><span class="font-bold text-2xl text-ginger-orange">${userReferrals.length}</span><p>Successful Referrals</p></div>
+              <div class="bg-gray-50 p-3 rounded"><span class="font-bold text-2xl text-ginger-orange">${totalPoints}</span><p>Reward Points Earned</p></div>
+            </div>
+            <p class="text-sm mt-4"><i class="fas fa-shield-alt"></i> Fraud detection: each referral verified, duplicate accounts blocked.</p>
+          </div>
+        </div>
+      `;
+      document.getElementById('copyLinkBtn')?.addEventListener('click', () => {
+        const refInput = document.getElementById('refLink');
+        refInput.select(); document.execCommand('copy');
+        alert("Referral link copied!");
+      });
+    }
+
+    function renderResources(container) {
+      container.innerHTML = `
+        <div class="p-6 md:p-8">
+          <h2 class="text-2xl font-bold">Resource Center</h2>
+          <div class="grid md:grid-cols-2 gap-6 mt-6">
+            ${resourceItems.map(r => `<div class="bg-white p-5 rounded-xl shadow"><i class="fas fa-file-pdf text-2xl text-ginger-orange"></i><h3 class="font-bold">${r.title}</h3><p class="text-sm">${r.description}</p><a href="#" class="text-earth-green text-sm">Download</a></div>`).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAutomation(container) {
+      container.innerHTML = `
+        <div class="p-6 md:p-8">
+          <h2 class="text-2xl font-bold">Automation Suite</h2>
+          <div class="grid md:grid-cols-2 gap-6 mt-6">
+            <div class="bg-white p-5 rounded-xl shadow"><i class="fas fa-envelope-open-text text-3xl text-ginger-orange"></i><h3 class="font-bold">Automated Onboarding</h3><p>Welcome emails, profile wizard, verification workflows.</p></div>
+            <div class="bg-white p-5 rounded-xl shadow"><i class="fas fa-bell text-3xl text-ginger-orange"></i><h3 class="font-bold">Renewal Reminders</h3><p>Automated alerts before subscription expiry.</p></div>
+            <div class="bg-white p-5 rounded-xl shadow"><i class="fas fa-file-invoice-dollar text-3xl text-ginger-orange"></i><h3 class="font-bold">Auto Billing & Confirmations</h3><p>Invoices, M-Pesa/PayPal integration.</p></div>
+            <div class="bg-white p-5 rounded-xl shadow"><i class="fas fa-chart-line text-3xl text-ginger-orange"></i><h3 class="font-bold">Activity Reports</h3><p>Monthly engagement analytics for admins.</p></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAdminPanel(container) {
+      container.innerHTML = `
+        <div class="p-6 md:p-8">
+          <h2 class="text-2xl font-bold">Admin Panel</h2>
+          <div class="grid md:grid-cols-2 gap-6 mt-6">
+            <div class="bg-white p-5 rounded-xl shadow"><h3 class="font-bold">System Stats</h3><p>Total Members: ${users.length}</p><p>Total Events: ${events.length}</p><p>Total Referrals: ${referrals.length}</p><button id="viewReportsBtn" class="mt-3 btn-secondary text-white px-4 py-1 rounded-full">Generate Report</button></div>
+            <div class="bg-white p-5 rounded-xl shadow"><h3 class="font-bold">Manage Users</h3><button id="manageUsersBtn" class="btn-primary text-white px-4 py-1 rounded-full">View/Edit Users</button></div>
+          </div>
+        </div>
+      `;
+      document.getElementById('viewReportsBtn')?.addEventListener('click', () => alert("Activity report generated: see console for demo data."));
+      document.getElementById('manageUsersBtn')?.addEventListener('click', () => {
+        openModal(`<h2 class="text-xl font-bold">User List</h2><ul class="mt-3">${users.map(u => `<li class="border-b py-2">${u.name} (${u.email}) - ${u.role}</li>`).join('')}</ul>`);
+      });
+    }
+
+    function renderProfile(container) {
+      container.innerHTML = `
+        <div class="p-6 md:p-8">
+          <h2 class="text-2xl font-bold">My Profile</h2>
+          <div class="bg-white p-6 rounded-xl shadow mt-4 max-w-md">
+            <p><strong>Name:</strong> ${currentUser.name}</p>
+            <p><strong>Email:</strong> ${currentUser.email}</p>
+            <p><strong>Role:</strong> ${currentUser.role}</p>
+            <p><strong>Subscription:</strong> ${currentUser.subscriptionStatus}</p>
+            <p><strong>Referral Code:</strong> ${currentUser.referralCode}</p>
+            <button id="updateProfileBtn" class="mt-4 btn-primary text-white px-4 py-2 rounded-full">Edit Profile</button>
+          </div>
+        </div>
+      `;
+      document.getElementById('updateProfileBtn')?.addEventListener('click', () => alert("Profile update form would appear. (Demo)"));
+    }
+
+    function renderAuthScreen() {
+      const main = document.getElementById('mainContent');
+      main.innerHTML = `
+        <div class="flex items-center justify-center min-h-screen p-6">
+          <div class="bg-white rounded-2xl shadow-xl p-8 max-w-md w-full">
+            <h2 class="text-3xl font-bold text-center text-earth-green">KAPM Ecosystem</h2>
+            <div class="mt-6 space-y-4">
+              <button id="showLoginBtn" class="w-full btn-primary text-white py-2 rounded-full">Login</button>
+              <button id="showRegisterBtn" class="w-full border border-earth-green text-earth-green py-2 rounded-full">Register</button>
+            </div>
+          </div>
+        </div>
+      `;
+      document.getElementById('showLoginBtn')?.addEventListener('click', () => showAuthForm('login'));
+      document.getElementById('showRegisterBtn')?.addEventListener('click', () => showAuthForm('register'));
+    }
+
+    function showAuthForm(type) {
+      openModal(`
+        <h2 class="text-2xl font-bold">${type === 'login' ? 'Login' : 'Register'}</h2>
+        <form id="authForm" class="mt-4 space-y-3">
+          ${type === 'register' ? '<input type="text" placeholder="Full Name" id="regName" class="w-full border p-2 rounded" required>' : ''}
+          <input type="email" placeholder="Email" id="authEmail" class="w-full border p-2 rounded" required>
+          <input type="password" placeholder="Password" id="authPassword" class="w-full border p-2 rounded" required>
+          ${type === 'register' ? '<input type="text" placeholder="Referral Code (optional)" id="refCode" class="w-full border p-2 rounded">' : ''}
+          <button type="submit" class="btn-primary text-white w-full py-2 rounded-full">${type === 'login' ? 'Login' : 'Register'}</button>
+        </form>
+      `);
+      const form = document.getElementById('authForm');
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('authEmail').value;
+        const password = document.getElementById('authPassword').value;
+        if(type === 'login') {
+          if(login(email, password)) { closeModal(); renderApp(); }
+          else alert("Invalid credentials.");
+        } else {
+          const name = document.getElementById('regName').value;
+          const refCode = document.getElementById('refCode')?.value;
+          if(register(name, email, password, refCode)) { closeModal(); renderApp(); }
+          else alert("Email already exists.");
+        }
+      });
+    }
+
+    // Modal helpers
+    function openModal(html) {
+      document.getElementById('modalContent').innerHTML = html;
+      document.getElementById('globalModal').classList.remove('invisible', 'opacity-0');
+    }
+    function closeModal() {
+      document.getElementById('globalModal').classList.add('invisible', 'opacity-0');
+    }
+    document.getElementById('closeModalBtn')?.addEventListener('click', closeModal);
+    window.closeModal = closeModal;
+    window.loadSection = loadSection; // for inline buttons
+
+    // Mobile drawer
+    function closeDrawer() {
+      const drawer = document.getElementById('mobileDrawer');
+      const panel = document.querySelector('#mobileDrawer .mobile-menu');
+      if(panel) panel.style.transform = 'translateX(-100%)';
+      setTimeout(() => drawer.classList.add('hidden'), 300);
+    }
+    document.getElementById('mobileMenuBtn')?.addEventListener('click', () => {
+      const drawer = document.getElementById('mobileDrawer');
+      drawer.classList.remove('hidden');
+      setTimeout(() => { document.querySelector('#mobileDrawer .mobile-menu').style.transform = 'translateX(0)'; }, 10);
+    });
+    document.getElementById('closeDrawerBtn')?.addEventListener('click', closeDrawer);
+    document.getElementById('mobileDrawer')?.addEventListener('click', (e) => { if(e.target === document.getElementById('mobileDrawer')) closeDrawer(); });
+
+    // Initialize
+    initData();
+    const storedUser = localStorage.getItem('kapm_currentUser');
+    if(storedUser) {
+      currentUser = JSON.parse(storedUser);
+      renderApp();
+    } else {
+      renderAuthScreen();
+    }
+  </script>
+</body>
+</html>

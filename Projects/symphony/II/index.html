@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jerry O. Rowlins — Full-Stack Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400;500&family=Cabinet+Grotesk:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="index.css">
+  <script src="https://kit.fontawesome.com/42e6cf258a.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+  <!-- Cursor -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+
+  <!-- Noise overlay -->
+  <div class="noise"></div>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="#home" class="nav-logo">
+        <img src="../images/Screenshot_20250328-184708_1.png" alt="ImJerry Logo" />
+      </a>
+      <ul class="nav-links" id="navmenu">
+        <li><a href="#home" class="nav-link">Home</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#services" class="nav-link">Services</a></li>
+        <li><a href="#work" class="nav-link">Work</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+      <a href="#contact" class="nav-cta">Let's build</a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="home" class="hero">
+    <div class="hero-bg">
+      <div class="hero-img-wrap">
+        <img src="../images/IMG_20250310_140631_1.jpg" alt="Jerry Rowlins" class="hero-photo" />
+        <div class="hero-img-glow"></div>
+      </div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        Available for work
+      </div>
+      <h1 class="hero-name">
+        <span class="line" style="--d:0">Jerry O.</span>
+        <span class="line accent" style="--d:1">Rowlins</span>
+      </h1>
+      <p class="hero-title">Full-Stack Developer</p>
+      <p class="hero-stack">React · Node.js · TypeScript · MySQL · tRPC · Drizzle ORM</p>
+      <p class="hero-desc">
+        I don't just write code — I build systems. From frontend UI/UX to backend architecture, database design, and API integration. Production-ready, from the ground up.
+      </p>
+      <div class="hero-actions">
+        <a href="#work" class="btn-primary">View My Work</a>
+        <a href="#contact" class="btn-ghost">Contact Me</a>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <span>scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="about">
+    <div class="section-label">/ 01 — About</div>
+    <div class="about-grid">
+      <div class="about-left">
+        <div class="about-img-frame">
+          <img src="../images/IMG_20250310_140631_1.jpg" alt="Jerry Rowlins" />
+          <div class="about-img-border"></div>
+        </div>
+        <div class="about-stats">
+          <div class="stat">
+            <span class="stat-num">30+</span>
+            <span class="stat-label">DB Tables<br>Designed</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">3+</span>
+            <span class="stat-label">Production<br>Projects</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">Full</span>
+            <span class="stat-label">Stack<br>Coverage</span>
+          </div>
+        </div>
+      </div>
+      <div class="about-right">
+        <h2 class="section-title">I build things<br><em>that work.</em></h2>
+        <p class="about-desc">
+          I'm a problem-solver at heart. My work spans the full product lifecycle — from wireframe to shipped feature. I recently led development of a full membership and project management platform for a professional association, covering role-based access control, M-Pesa payment integration, automated member onboarding, and a complex relational database.
+        </p>
+        <p class="about-desc">
+          Beyond code, I think like a product builder. I care about how things look, how they perform, and whether they actually serve the person using them.
+        </p>
+
+        <div class="tabs-wrapper">
+          <div class="tab-nav">
+            <button class="tab-btn active" data-tab="skills">Skills</button>
+            <button class="tab-btn" data-tab="experience">Experience</button>
+            <button class="tab-btn" data-tab="education">Education</button>
+          </div>
+
+          <div class="tab-panel active" id="tab-skills">
+            <div class="skills-grid">
+              <div class="skill-item">
+                <div class="skill-icon"><i class="fa-brands fa-react"></i></div>
+                <div>
+                  <strong>Frontend</strong>
+                  <span>React, TypeScript, Tailwind CSS, UI/UX Design</span>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-icon"><i class="fa-brands fa-node-js"></i></div>
+                <div>
+                  <strong>Backend</strong>
+                  <span>Node.js, Express, tRPC, Zod, REST APIs</span>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-icon"><i class="fa-solid fa-database"></i></div>
+                <div>
+                  <strong>Database</strong>
+                  <span>MySQL, Drizzle ORM, Schema Design, Normalization</span>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                <div>
+                  <strong>Security & Auth</strong>
+                  <span>RBAC, JWT, Cybersecurity Fundamentals</span>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-icon"><i class="fa-brands fa-git-alt"></i></div>
+                <div>
+                  <strong>Tooling</strong>
+                  <span>Git, GitHub, M-Pesa Integration, CI basics</span>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-icon"><i class="fa-solid fa-mobile-screen"></i></div>
+                <div>
+                  <strong>App Design</strong>
+                  <span>Android/iOS UI, Responsive Interfaces</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="tab-experience">
+            <div class="timeline">
+              <div class="timeline-item">
+                <div class="t-dot"></div>
+                <div class="t-content">
+                  <span class="t-date">Recent</span>
+                  <strong>Membership & Project Management Platform</strong>
+                  <p>Full-stack system for a professional association. Built RBAC, M-Pesa payment integration, automated onboarding flows, and designed a 30+ table relational database schema.</p>
+                </div>
+              </div>
+              <div class="timeline-item">
+                <div class="t-dot"></div>
+                <div class="t-content">
+                  <span class="t-date">Ongoing</span>
+                  <strong>Frontend & UI/UX Development</strong>
+                  <p>Crafting responsive, accessible interfaces with React, TypeScript, and Tailwind CSS across client and personal projects.</p>
+                </div>
+              </div>
+              <div class="timeline-item">
+                <div class="t-dot"></div>
+                <div class="t-content">
+                  <span class="t-date">Foundation</span>
+                  <strong>Web & App Design</strong>
+                  <p>Designed landing pages, UI mockups, and app interfaces for furniture retail, café, and mobile apps.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="tab-education">
+            <div class="timeline">
+              <div class="timeline-item">
+                <div class="t-dot"></div>
+                <div class="t-content">
+                  <span class="t-date">CS Fundamentals</span>
+                  <strong>Database Design & Normalization</strong>
+                  <p>Deep study of relational database theory, schema design, and query optimization.</p>
+                </div>
+              </div>
+              <div class="timeline-item">
+                <div class="t-dot"></div>
+                <div class="t-content">
+                  <span class="t-date">Self-directed</span>
+                  <strong>Full-Stack Engineering</strong>
+                  <p>Hands-on mastery of the modern JS/TS ecosystem — React, Node.js, tRPC, Drizzle ORM, and more through building real products.</p>
+                </div>
+              </div>
+              <div class="timeline-item">
+                <div class="t-dot"></div>
+                <div class="t-content">
+                  <span class="t-date">Security</span>
+                  <strong>Cybersecurity Fundamentals</strong>
+                  <p>Formal study of security principles applied to web application development.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-socials">
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+          <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="services">
+    <div class="section-label">/ 02 — Services</div>
+    <h2 class="section-title">What I Build</h2>
+    <div class="services-grid">
+      <div class="service-card" style="--i:0">
+        <div class="sc-num">01</div>
+        <i class="fa-solid fa-layer-group sc-icon"></i>
+        <h3>Full-Stack Web Apps</h3>
+        <p>End-to-end application development. Frontend UI, backend APIs, database design, auth systems, and third-party integrations like M-Pesa — all under one roof.</p>
+        <div class="sc-tags">
+          <span>React</span><span>Node.js</span><span>tRPC</span><span>MySQL</span>
+        </div>
+      </div>
+      <div class="service-card featured" style="--i:1">
+        <div class="sc-num">02</div>
+        <i class="fa-solid fa-database sc-icon"></i>
+        <h3>Backend & Database Architecture</h3>
+        <p>Complex schemas, normalized tables, RESTful and RPC APIs, role-based access control, and business logic that scales. I've designed 30+ table systems from scratch.</p>
+        <div class="sc-tags">
+          <span>Express</span><span>Drizzle ORM</span><span>Zod</span><span>RBAC</span>
+        </div>
+      </div>
+      <div class="service-card" style="--i:2">
+        <div class="sc-num">03</div>
+        <i class="fa-solid fa-pen-ruler sc-icon"></i>
+        <h3>UI/UX & Web Design</h3>
+        <p>Clean, conversion-focused interfaces built with Tailwind CSS. Mobile-first, accessible, and designed with real users in mind — not just pixels.</p>
+        <div class="sc-tags">
+          <span>TypeScript</span><span>Tailwind</span><span>Responsive</span>
+        </div>
+      </div>
+      <div class="service-card" style="--i:3">
+        <div class="sc-num">04</div>
+        <i class="fa-brands fa-app-store sc-icon"></i>
+        <h3>Landing Pages & Portfolios</h3>
+        <p>Fast, modern, memorable landing pages and portfolio sites. Built to represent you or your brand with the quality your work deserves.</p>
+        <div class="sc-tags">
+          <span>HTML/CSS</span><span>React</span><span>Performance</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section id="work" class="work-section">
+    <div class="section-label">/ 03 — Work</div>
+    <h2 class="section-title">Selected Projects</h2>
+    <div class="work-grid">
+
+      <div class="work-card wide">
+        <div class="wc-img">
+          <img src="../images/e1faa947ccd20889aed2d8797ccb3f6c_1.jpg" alt="Trends Furniture" />
+          <div class="wc-overlay"></div>
+        </div>
+        <div class="wc-info">
+          <div class="wc-tags"><span>UI/UX</span><span>Mobile App</span><span>E-Commerce</span></div>
+          <h3>Trends Furniture</h3>
+          <p>A sleek furniture retail interface — browse, discover, and purchase stylish pieces for every room. Designed for both mobile and web.</p>
+          <a href="https://furniturepalace.co.ke/" target="_blank" class="wc-link">
+            View Project <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="work-card">
+        <div class="wc-img">
+          <img src="../images/a6f064a579898322c98047e832e55a4b_1.jpg" alt="Weather Now" />
+          <div class="wc-overlay"></div>
+        </div>
+        <div class="wc-info">
+          <div class="wc-tags"><span>App Design</span><span>UI/UX</span></div>
+          <h3>Weather Now</h3>
+          <p>Accurate, real-time weather updates and forecasts. A clean, glassy mobile UI for daily planning.</p>
+          <a href="https://play.google.com/store/apps/details?id=com.storevn.weather.forecast" target="_blank" class="wc-link">
+            View Project <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="work-card">
+        <div class="wc-img">
+          <img src="../images/992c9276e692162b471b507b6dea8364_1.jpg" alt="Maverick Cafe" />
+          <div class="wc-overlay"></div>
+        </div>
+        <div class="wc-info">
+          <div class="wc-tags"><span>Web Design</span><span>Brand</span></div>
+          <h3>Maverick Café</h3>
+          <p>A warm, inviting digital presence for a café — delicious coffee, fresh pastries, and a cozy online experience to match.</p>
+          <a href="https://g.co/kgs/Vw91umi" target="_blank" class="wc-link">
+            View Project <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </a>
+        </div>
+      </div>
+
+    </div>
+    <a href="#contact" class="btn-primary center-btn">Start a Project</a>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+    <div class="section-label">/ 04 — Contact</div>
+    <div class="contact-grid">
+      <div class="contact-left">
+        <h2 class="section-title">Let's build<br><em>something real.</em></h2>
+        <p class="contact-desc">I'm available for web application development, landing pages, backend systems, database design, and API development. I work with focus, communicate clearly, and deliver.</p>
+        <div class="contact-info">
+          <a href="mailto:jerryrowlins24@gmail.com" class="ci-item">
+            <i class="fa-solid fa-envelope"></i>
+            <span>jerryrowlins24@gmail.com</span>
+          </a>
+          <a href="tel:0110563865" class="ci-item">
+            <i class="fa-solid fa-phone"></i>
+            <span>0110 563 865</span>
+          </a>
+        </div>
+        <div class="contact-socials">
+          <a href="#"><i class="fa-brands fa-facebook"></i></a>
+          <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+          <a href="#"><i class="fa-brands fa-github"></i></a>
+        </div>
+        <a href="../images/Jerry Rowlins CV.docx" class="btn-ghost" download>
+          <i class="fa-solid fa-download"></i> Download CV
+        </a>
+      </div>
+      <div class="contact-right">
+        <form class="contact-form" id="contactForm">
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" name="name" placeholder="John Doe" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="john@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" name="subject" placeholder="Project inquiry..." />
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" placeholder="Tell me about your project..." required></textarea>
+          </div>
+          <button type="submit" class="btn-primary full-width">
+            Send Message <i class="fa-solid fa-paper-plane"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <img src="../images/Screenshot_20250328-184708_1.png" alt="ImJerry" class="footer-logo" />
+      <p>© 2025 Jerry O. Rowlins · Full-Stack Developer · All Rights Reserved.</p>
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#work">Work</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="index.js"></script>
+</body>
+</html>

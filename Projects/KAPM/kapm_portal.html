@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>KAPM – Member Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;900&family=Nunito+Sans:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    /* KAPM Brand */
+    --kapm-green:      #1A6B3C;
+    --kapm-green-mid:  #228B50;
+    --kapm-green-lite: #E8F5EE;
+    --kapm-navy:       #1C2B4A;
+    --kapm-navy-mid:   #243460;
+    --kapm-red:        #C0392B;
+    --kapm-gold:       #C9901A;
+    --kapm-gold-lite:  #F5C842;
+
+    /* Brown Left Nav */
+    --nav-bg:          #2A1608;
+    --nav-mid:         #3D1F0A;
+    --nav-accent:      #5C2E10;
+    --nav-border:      #4A2410;
+    --nav-hover:       #6B3518;
+    --nav-text:        #A07858;
+    --nav-text-active: #F0D9BE;
+    --nav-gold:        #D4A053;
+
+    /* Page */
+    --bg:              #F4F6F4;
+    --surface:         #FFFFFF;
+    --border:          #DDE5DD;
+    --border-lite:     #EEF3EE;
+    --text-dark:       #111C11;
+    --text-mid:        #2F4A2F;
+    --text-muted:      #6B8A6B;
+
+    --nav-w: 256px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text-dark);
+    display: flex;
+    min-height: 100vh;
+  }
+
+  /* ══ SIDENAV ══════════════════════════════════ */
+  .sidenav {
+    width: var(--nav-w);
+    background: var(--nav-bg);
+    position: fixed; top: 0; left: 0; bottom: 0;
+    display: flex; flex-direction: column;
+    overflow-y: auto;
+    z-index: 100;
+    border-right: 1px solid var(--nav-border);
+  }
+  .sidenav::-webkit-scrollbar { width: 3px; }
+  .sidenav::-webkit-scrollbar-thumb { background: var(--nav-accent); }
+
+  /* Brand */
+  .brand {
+    padding: 20px 18px;
+    border-bottom: 1px solid var(--nav-border);
+    display: flex; align-items: center; gap: 12px;
+  }
+  /* Logo circle replicating KAPM emblem */
+  .logo-mark {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--kapm-green), #0E4A28);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    border: 2px solid var(--nav-gold);
+    position: relative;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.4);
+  }
+  .logo-mark-inner {
+    width: 28px; height: 28px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 1px;
+  }
+  .logo-bar { height: 3px; border-radius: 1px; }
+  .lb1 { width: 18px; background: #F5C842; }
+  .lb2 { width: 22px; background: #FFFFFF; }
+  .lb3 { width: 18px; background: var(--kapm-red); }
+  .brand-text { display: flex; flex-direction: column; }
+  .brand-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; font-weight: 900;
+    color: var(--nav-gold);
+    letter-spacing: 1px; line-height: 1;
+  }
+  .brand-tagline {
+    font-size: 8.5px; font-weight: 600;
+    color: var(--nav-text);
+    letter-spacing: 1.2px; text-transform: uppercase;
+    margin-top: 3px; line-height: 1.3;
+  }
+
+  /* User chip */
+  .user-chip {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--nav-border);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .u-avatar {
+    width: 34px; height: 34px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--kapm-green), var(--kapm-green-mid));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700; color: #FFF;
+    flex-shrink: 0; border: 1px solid var(--nav-border);
+  }
+  .u-info { flex: 1; min-width: 0; }
+  .u-name {
+    font-size: 12px; font-weight: 700; color: var(--nav-text-active);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .u-role {
+    font-size: 9px; text-transform: uppercase; letter-spacing: 1px;
+    color: var(--nav-gold);
+  }
+  .u-online {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: #4CAF50;
+    box-shadow: 0 0 5px rgba(76,175,80,0.8);
+  }
+
+  /* Nav groups */
+  .nav-group { padding: 16px 0 4px; }
+  .nav-group-label {
+    font-size: 8px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--nav-accent);
+    padding: 0 18px 8px;
+  }
+  .nav-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 9px 18px;
+    cursor: pointer;
+    border-left: 3px solid transparent;
+    transition: all 0.18s;
+    position: relative;
+  }
+  .nav-item:hover { background: rgba(255,255,255,0.04); border-left-color: var(--nav-hover); }
+  .nav-item.active { background: rgba(26,107,60,0.18); border-left-color: var(--kapm-green-mid); }
+  .nav-item .icon { width: 16px; height: 16px; color: var(--nav-text); flex-shrink: 0; transition: color 0.18s; }
+  .nav-item:hover .icon { color: var(--nav-text-active); }
+  .nav-item.active .icon { color: #6CD99A; }
+  .nav-item .label { font-size: 12.5px; color: var(--nav-text); flex: 1; transition: color 0.18s; }
+  .nav-item:hover .label { color: var(--nav-text-active); }
+  .nav-item.active .label { color: var(--nav-text-active); font-weight: 600; }
+  .nav-badge {
+    font-size: 9px; font-weight: 700;
+    background: var(--kapm-green);
+    color: #FFF;
+    padding: 1px 6px; border-radius: 8px;
+  }
+  .nav-badge.amber { background: var(--kapm-gold); color: var(--nav-bg); }
+
+  /* Membership tier strip in nav */
+  .nav-tier-card {
+    margin: 0 14px 14px;
+    background: linear-gradient(135deg, var(--nav-mid), var(--nav-accent));
+    border: 1px solid var(--nav-border);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .nav-tier-label { font-size: 9px; color: var(--nav-text); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 3px; }
+  .nav-tier-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px; font-weight: 700;
+    color: var(--nav-gold);
+  }
+  .nav-tier-exp { font-size: 10px; color: var(--nav-text); margin-top: 2px; }
+  .nav-tier-bar { height: 3px; background: rgba(255,255,255,0.1); border-radius: 2px; margin-top: 8px; }
+  .nav-tier-fill { height: 3px; border-radius: 2px; background: linear-gradient(90deg, var(--kapm-green), #4CAF50); }
+
+  .nav-footer {
+    margin-top: auto;
+    padding: 12px 18px;
+    border-top: 1px solid var(--nav-border);
+  }
+  .nav-contact-info { margin-bottom: 12px; }
+  .nc-line { font-size: 9.5px; color: var(--nav-text); line-height: 1.6; }
+  .nc-line span { color: var(--nav-text-active); }
+  .sign-out-btn {
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--nav-border);
+    border-radius: 7px;
+    padding: 8px 12px;
+    cursor: pointer;
+    width: 100%;
+    font-family: 'Nunito Sans', sans-serif;
+    transition: all 0.18s;
+  }
+  .sign-out-btn:hover { background: rgba(192,57,43,0.12); border-color: #7D2820; }
+  .sign-out-btn span { font-size: 11px; color: var(--nav-text); }
+  .sign-out-btn:hover span { color: #E07060; }
+
+  /* ══ MAIN ═════════════════════════════════════ */
+  .main { margin-left: var(--nav-w); flex: 1; display: flex; flex-direction: column; }
+
+  /* Topbar */
+  .topbar {
+    height: 60px;
+    background: var(--kapm-navy);
+    display: flex; align-items: center;
+    padding: 0 28px; gap: 16px;
+    position: sticky; top: 0; z-index: 50;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  }
+  .topbar-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px; font-weight: 700;
+    color: #FFF;
+    flex: 1;
+    letter-spacing: 0.3px;
+  }
+  .topbar-title em { color: var(--kapm-gold-lite); font-style: normal; }
+
+  .breadcrumb {
+    font-size: 11px; color: rgba(255,255,255,0.4);
+    display: flex; align-items: center; gap: 6px;
+  }
+  .breadcrumb span { color: rgba(255,255,255,0.7); }
+
+  .search-wrap {
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 8px;
+    padding: 6px 14px;
+    width: 220px;
+  }
+  .search-wrap input {
+    background: none; border: none; outline: none;
+    font-size: 12px; color: #FFF; width: 100%;
+    font-family: 'Nunito Sans', sans-serif;
+  }
+  .search-wrap input::placeholder { color: rgba(255,255,255,0.3); }
+
+  .topbar-actions { display: flex; gap: 10px; }
+  .t-icon-btn {
+    width: 34px; height: 34px; border-radius: 7px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.1);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; color: rgba(255,255,255,0.7);
+    position: relative; transition: all 0.18s;
+  }
+  .t-icon-btn:hover { background: rgba(255,255,255,0.15); color: #FFF; }
+  .notif-pip {
+    position: absolute; top: 5px; right: 5px;
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--kapm-gold-lite);
+    border: 1.5px solid var(--kapm-navy);
+  }
+
+  .add-btn {
+    background: var(--kapm-green);
+    border: none; border-radius: 7px;
+    padding: 7px 16px;
+    font-size: 12px; font-weight: 700;
+    color: #FFF;
+    cursor: pointer;
+    display: flex; align-items: center; gap: 6px;
+    font-family: 'Nunito Sans', sans-serif;
+    transition: all 0.18s;
+  }
+  .add-btn:hover { background: var(--kapm-green-mid); transform: translateY(-1px); }
+
+  /* Page */
+  .page { padding: 28px 28px 40px; flex: 1; }
+
+  .page-header {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    margin-bottom: 24px;
+  }
+  .pg-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px; font-weight: 700;
+    color: var(--kapm-navy);
+    line-height: 1;
+  }
+  .pg-sub { font-size: 12px; color: var(--text-muted); margin-top: 5px; }
+  .date-pill {
+    font-size: 11px; color: var(--text-muted);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 5px 14px; border-radius: 20px;
+  }
+
+  /* ── Stat Cards ── */
+  .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 24px; }
+  .scard {
+    background: var(--surface);
+    border-radius: 10px;
+    padding: 18px 18px 16px;
+    border: 1px solid var(--border);
+    position: relative; overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .scard:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.08); }
+  .scard::after {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    border-radius: 10px 10px 0 0;
+  }
+  .scard.g::after { background: linear-gradient(90deg, var(--kapm-green), #4CAF50); }
+  .scard.n::after { background: linear-gradient(90deg, var(--kapm-navy), var(--kapm-navy-mid)); }
+  .scard.go::after { background: linear-gradient(90deg, var(--kapm-gold), var(--kapm-gold-lite)); }
+  .scard.r::after { background: linear-gradient(90deg, var(--kapm-red), #E74C3C); }
+
+  .scard-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); }
+  .scard-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px; font-weight: 700;
+    color: var(--kapm-navy);
+    line-height: 1; margin: 6px 0 3px;
+  }
+  .scard-delta { font-size: 11px; }
+  .scard-delta.up { color: var(--kapm-green); }
+  .scard-delta.down { color: var(--kapm-red); }
+  .scard-icon {
+    position: absolute; right: 14px; top: 16px;
+    width: 38px; height: 38px; border-radius: 9px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .scard.g .scard-icon { background: var(--kapm-green-lite); color: var(--kapm-green); }
+  .scard.n .scard-icon { background: rgba(28,43,74,0.08); color: var(--kapm-navy); }
+  .scard.go .scard-icon { background: rgba(201,144,26,0.1); color: var(--kapm-gold); }
+  .scard.r .scard-icon { background: rgba(192,57,43,0.08); color: var(--kapm-red); }
+
+  /* ── Main Content Grid ── */
+  .main-grid { display: grid; grid-template-columns: 1fr 320px; gap: 18px; margin-bottom: 18px; }
+  .card {
+    background: var(--surface);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+  .ch {
+    padding: 16px 18px 12px;
+    border-bottom: 1px solid var(--border-lite);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .ch-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px; font-weight: 700;
+    color: var(--kapm-navy);
+  }
+  .ch-action { font-size: 11px; color: var(--kapm-green); cursor: pointer; font-weight: 700; }
+  .ch-action:hover { color: var(--kapm-navy); }
+  .cb { padding: 14px 18px; }
+
+  /* ── Member Table ── */
+  .mtable { width: 100%; border-collapse: collapse; }
+  .mtable th {
+    font-size: 9px; font-weight: 700; letter-spacing: 1.3px; text-transform: uppercase;
+    color: var(--text-muted); text-align: left;
+    padding: 8px 10px; border-bottom: 1px solid var(--border-lite);
+  }
+  .mtable td {
+    padding: 10px 10px; font-size: 12.5px;
+    border-bottom: 1px solid var(--border-lite);
+    vertical-align: middle;
+  }
+  .mtable tr:last-child td { border-bottom: none; }
+  .mtable tbody tr:hover td { background: var(--kapm-green-lite); }
+
+  .mname-cell { display: flex; align-items: center; gap: 9px; }
+  .av {
+    width: 28px; height: 28px; border-radius: 50%;
+    font-size: 10px; font-weight: 800; color: #FFF;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .av-g  { background: linear-gradient(135deg, var(--kapm-green), #3A9E64); }
+  .av-n  { background: linear-gradient(135deg, var(--kapm-navy), #3A5298); }
+  .av-go { background: linear-gradient(135deg, var(--kapm-gold), var(--kapm-gold-lite)); }
+  .av-r  { background: linear-gradient(135deg, var(--kapm-red), #E74C3C); }
+  .av-m  { background: linear-gradient(135deg, #6B3A8A, #9B59B6); }
+
+  .pill {
+    font-size: 10px; font-weight: 700;
+    padding: 2px 9px; border-radius: 10px; display: inline-block;
+  }
+  .pill.active  { background: var(--kapm-green-lite); color: var(--kapm-green); }
+  .pill.pending { background: rgba(201,144,26,0.1); color: #7A5800; }
+  .pill.expired { background: rgba(192,57,43,0.08); color: var(--kapm-red); }
+
+  .tier-tag {
+    font-size: 9.5px; font-weight: 700; letter-spacing: 0.5px;
+    padding: 2px 8px; border-radius: 8px;
+  }
+  .tier-tag.full       { background: rgba(28,43,74,0.08); color: var(--kapm-navy); }
+  .tier-tag.associate  { background: var(--kapm-green-lite); color: var(--kapm-green); }
+  .tier-tag.corporate  { background: rgba(201,144,26,0.12); color: #7A5800; }
+
+  /* ── Events ── */
+  .ev-item { display: flex; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--border-lite); }
+  .ev-item:last-child { border-bottom: none; }
+  .ev-datebox {
+    width: 40px; flex-shrink: 0;
+    background: var(--kapm-green-lite);
+    border: 1px solid rgba(26,107,60,0.15);
+    border-radius: 8px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 5px;
+  }
+  .ev-datebox .mo { font-size: 8px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--kapm-green); }
+  .ev-datebox .dy { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: var(--kapm-navy); line-height: 1; }
+  .ev-info { flex: 1; }
+  .ev-name { font-size: 12.5px; font-weight: 700; color: var(--text-dark); }
+  .ev-meta { font-size: 10.5px; color: var(--text-muted); margin-top: 1px; }
+  .ev-tag {
+    font-size: 9px; font-weight: 700; padding: 1px 7px; border-radius: 6px;
+    display: inline-block; margin-top: 3px;
+  }
+  .ev-tag.virtual  { background: rgba(28,43,74,0.08); color: var(--kapm-navy); }
+  .ev-tag.physical { background: var(--kapm-green-lite); color: var(--kapm-green); }
+  .ev-tag.paid     { background: rgba(201,144,26,0.12); color: #7A5800; }
+
+  /* ── Bottom Grid ── */
+  .bot-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; }
+
+  /* ── Membership Tiers ── */
+  .tier-cards { display: flex; flex-direction: column; gap: 10px; }
+  .tier-card {
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    padding: 12px 14px;
+    display: flex; align-items: center; gap: 12px;
+    cursor: pointer; transition: all 0.18s;
+  }
+  .tier-card:hover { border-color: var(--kapm-green); background: var(--kapm-green-lite); }
+  .tier-icon {
+    width: 36px; height: 36px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .tier-info { flex: 1; }
+  .tier-name { font-size: 13px; font-weight: 700; color: var(--kapm-navy); }
+  .tier-who  { font-size: 10px; color: var(--text-muted); }
+  .tier-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px; font-weight: 700;
+    color: var(--kapm-green);
+    text-align: right;
+  }
+  .tier-fee { font-size: 9px; color: var(--text-muted); text-align: right; }
+
+  /* ── Chart ── */
+  .chart-wrap { padding: 12px 0 0; }
+  .bars { display: flex; align-items: flex-end; gap: 5px; height: 140px; }
+  .bc { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; height: 100%; justify-content: flex-end; }
+  .bar-fill { width: 100%; border-radius: 4px 4px 0 0; cursor: pointer; transition: filter 0.2s; }
+  .bar-fill:hover { filter: brightness(1.15); }
+  .bc-lbl { font-size: 9px; color: var(--text-muted); }
+
+  /* ── Activity ── */
+  .act-list { display: flex; flex-direction: column; }
+  .act-row { display: flex; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--border-lite); }
+  .act-row:last-child { border-bottom: none; }
+  .act-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; margin-top: 4px; }
+  .act-body { flex: 1; }
+  .act-text { font-size: 12px; color: var(--text-dark); line-height: 1.4; }
+  .act-time { font-size: 10px; color: var(--text-muted); margin-top: 1px; }
+
+  /* ── Referral ── */
+  .ref-panel {
+    background: var(--kapm-navy);
+    border-radius: 10px;
+    padding: 18px;
+    position: relative; overflow: hidden;
+  }
+  .ref-panel::before {
+    content: ''; position: absolute;
+    top: -40px; right: -40px;
+    width: 130px; height: 130px; border-radius: 50%;
+    background: rgba(26,107,60,0.2);
+  }
+  .ref-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px; font-weight: 700;
+    color: var(--kapm-gold-lite); margin-bottom: 3px;
+  }
+  .ref-sub { font-size: 11px; color: rgba(255,255,255,0.45); margin-bottom: 14px; }
+  .ref-code-row {
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 7px; padding: 7px 12px;
+    margin-bottom: 14px;
+  }
+  .ref-code { font-size: 13px; font-weight: 800; letter-spacing: 3px; color: var(--kapm-gold-lite); flex: 1; }
+  .ref-copy {
+    font-size: 10px; font-weight: 800; letter-spacing: 0.5px;
+    background: var(--kapm-green); color: #FFF;
+    border: none; border-radius: 5px; padding: 4px 10px;
+    cursor: pointer; font-family: 'Nunito Sans', sans-serif;
+    transition: background 0.18s;
+  }
+  .ref-copy:hover { background: var(--kapm-green-mid); }
+  .ref-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .rs-item { text-align: center; }
+  .rs-val { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: #FFF; }
+  .rs-lbl { font-size: 9px; color: rgba(255,255,255,0.4); letter-spacing: 0.5px; }
+
+  /* ── About strip ── */
+  .about-strip {
+    background: var(--kapm-navy);
+    border-radius: 10px;
+    padding: 18px 20px;
+    display: flex; gap: 20px; align-items: center;
+    margin-bottom: 18px;
+    position: relative; overflow: hidden;
+  }
+  .about-strip::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+    background: linear-gradient(180deg, var(--kapm-green), #4CAF50);
+  }
+  .as-text { flex: 1; }
+  .as-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px; font-weight: 700; color: rgba(255,255,255,0.9);
+    margin-bottom: 3px;
+  }
+  .as-body { font-size: 11px; color: rgba(255,255,255,0.45); line-height: 1.5; }
+  .as-pillars {
+    display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap;
+  }
+  .as-pill {
+    font-size: 9px; font-weight: 700;
+    background: rgba(26,107,60,0.3);
+    border: 1px solid rgba(26,107,60,0.5);
+    color: #7CE8A8;
+    padding: 2px 10px; border-radius: 10px;
+    letter-spacing: 0.3px;
+  }
+  .as-founded {
+    text-align: right; flex-shrink: 0;
+  }
+  .as-year {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px; font-weight: 900;
+    color: rgba(255,255,255,0.08);
+    line-height: 1;
+  }
+  .as-est { font-size: 9px; color: rgba(255,255,255,0.35); letter-spacing: 1px; text-transform: uppercase; }
+
+  /* ── Scroll ── */
+  .scroll-box { max-height: 300px; overflow-y: auto; }
+  .scroll-box::-webkit-scrollbar { width: 3px; }
+  .scroll-box::-webkit-scrollbar-thumb { background: var(--border); }
+
+  /* ── Services mini ── */
+  .service-items { display: flex; flex-direction: column; gap: 8px; }
+  .svc-item {
+    display: flex; align-items: center; gap: 10px;
+    border: 1px solid var(--border-lite);
+    border-radius: 8px; padding: 9px 12px;
+    cursor: pointer; transition: all 0.18s;
+  }
+  .svc-item:hover { border-color: var(--kapm-green); background: var(--kapm-green-lite); }
+  .svc-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .svc-name { font-size: 12px; font-weight: 600; color: var(--text-dark); flex: 1; }
+  .svc-arr { font-size: 14px; color: var(--kapm-green); }
+
+  @media (max-width: 1280px) {
+    .stats-row { grid-template-columns: repeat(2,1fr); }
+    .main-grid, .bot-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══ SIDENAV ══ -->
+<aside class="sidenav">
+
+  <!-- Brand -->
+  <div class="brand">
+    <div class="logo-mark">
+      <div class="logo-mark-inner">
+        <div class="logo-bar lb1"></div>
+        <div class="logo-bar lb2"></div>
+        <div class="logo-bar lb3"></div>
+      </div>
+    </div>
+    <div class="brand-text">
+      <div class="brand-name">KAPM</div>
+      <div class="brand-tagline">Empowering Project<br>Managers to the Next Level</div>
+    </div>
+  </div>
+
+  <!-- User -->
+  <div class="user-chip">
+    <div class="u-avatar">LO</div>
+    <div class="u-info">
+      <div class="u-name">Leonard Opollo</div>
+      <div class="u-role">Chairman · Full Member</div>
+    </div>
+    <div class="u-online"></div>
+  </div>
+
+  <!-- Nav -->
+  <nav>
+    <div class="nav-group">
+      <div class="nav-group-label">Main</div>
+      <div class="nav-item active">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        <span class="label">Dashboard</span>
+      </div>
+      <div class="nav-item">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span class="label">Member Listing</span>
+        <span class="nav-badge">1,247</span>
+      </div>
+      <div class="nav-item">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span class="label">My Profile</span>
+      </div>
+      <div class="nav-item">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+        <span class="label">Membership &amp; Renewal</span>
+      </div>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-group-label">Community</div>
+      <div class="nav-item">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span class="label">Discussion Forums</span>
+        <span class="nav-badge">8</span>
+      </div>
+      <div class="nav-item">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span class="label">Events &amp; Training</span>
+        <span class="nav-badge">14</span>
+      </div>
+      <div class="nav-item">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+        <span class="label">Job &amp; Opportunity Board</span>
+      </div>
+      <div class="nav-item">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+        <span class="label">Resource Centre</span>
+      </div>
+      <div class="nav-item">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <span class="label">Project Portfolio</span>
+      </div>
+      <div class="nav-item">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        <span class="label">KAPM Newsletter</span>
+        <span class="nav-badge amber">New</span>
+      </div>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-group-label">Growth</div>
+      <div class="nav-item">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        <span class="label">Referral Program</span>
+      </div>
+      <div class="nav-item">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        <span class="label">Analytics &amp; Reports</span>
+      </div>
+      <div class="nav-item">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+        <span class="label">Certifications</span>
+      </div>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-group-label">Administration</div>
+      <div class="nav-item">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4"/><polyline points="4,8 12,13 20,8"/></svg>
+        <span class="label">Email Automation</span>
+      </div>
+      <div class="nav-item">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <span class="label">Board of Trustees</span>
+      </div>
+      <div class="nav-item">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span class="label">Settings</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Membership tier in nav -->
+  <div style="padding:0 14px 4px;">
+    <div class="nav-tier-card">
+      <div class="nav-tier-label">Current Plan</div>
+      <div class="nav-tier-name">Full Member</div>
+      <div class="nav-tier-exp">Renews Jan 15, 2027 · KES 5,000/yr</div>
+      <div class="nav-tier-bar"><div class="nav-tier-fill" style="width:68%"></div></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="nav-footer">
+    <div class="nav-contact-info">
+      <div class="nc-line">📍 <span>Buruburu Business Complex, 2nd Floor</span></div>
+      <div class="nc-line">☎ <span>+254 799 061 525</span></div>
+      <div class="nc-line">✉ <span>info@kapm.or.ke</span></div>
+    </div>
+    <button class="sign-out-btn">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#A07858" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      <span>Sign Out</span>
+    </button>
+  </div>
+</aside>
+
+<!-- ══ MAIN ══ -->
+<div class="main">
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="topbar-title">KAPM <em>Member Portal</em></div>
+    <div class="breadcrumb">Home <span>/ Dashboard</span></div>
+    <div class="search-wrap">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input placeholder="Search members, events, resources…"/>
+    </div>
+    <div class="topbar-actions">
+      <div class="t-icon-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <div class="notif-pip"></div>
+      </div>
+      <div class="t-icon-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      </div>
+      <button class="add-btn">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Add Member
+      </button>
+    </div>
+  </header>
+
+  <!-- Page -->
+  <main class="page">
+
+    <!-- Page header -->
+    <div class="page-header">
+      <div>
+        <div class="pg-title">Good morning, Leonard ✦</div>
+        <div class="pg-sub">Kenya Association of Project Managers — Est. 14 October 2011 · Buruburu Business Complex, Nairobi</div>
+      </div>
+      <div class="date-pill">Thursday, 26 March 2026</div>
+    </div>
+
+    <!-- About strip -->
+    <div class="about-strip">
+      <div class="as-text">
+        <div class="as-title">Kenya Association of Project Managers (KAPM)</div>
+        <div class="as-body">A professional body responsible for monitoring and evaluating the conduct of Project Managers and PM Firms in Kenya — providing leadership and policy direction in the project management sector.</div>
+        <div class="as-pillars">
+          <span class="as-pill">Project Finance</span>
+          <span class="as-pill">Monitoring &amp; Evaluation</span>
+          <span class="as-pill">PM Information Systems</span>
+          <span class="as-pill">Project Planning, Design &amp; Implementation</span>
+        </div>
+      </div>
+      <div class="as-founded">
+        <div class="as-year">2011</div>
+        <div class="as-est">Est. Oct 2011</div>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-row">
+      <div class="scard g">
+        <div class="scard-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <div class="scard-label">Total Members</div>
+        <div class="scard-val">1,247</div>
+        <div class="scard-delta up">▲ 8.4% this month</div>
+      </div>
+      <div class="scard n">
+        <div class="scard-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div>
+        <div class="scard-label">Active Subscriptions</div>
+        <div class="scard-val">1,089</div>
+        <div class="scard-delta up">▲ 3.1% this month</div>
+      </div>
+      <div class="scard go">
+        <div class="scard-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+        <div class="scard-label">Upcoming Events</div>
+        <div class="scard-val">14</div>
+        <div class="scard-delta up">▲ 2 added this week</div>
+      </div>
+      <div class="scard r">
+        <div class="scard-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+        <div class="scard-label">Revenue (KES)</div>
+        <div class="scard-val">2.4M</div>
+        <div class="scard-delta up">▲ 12.6% this quarter</div>
+      </div>
+    </div>
+
+    <!-- Main grid -->
+    <div class="main-grid">
+
+      <!-- Members table -->
+      <div class="card">
+        <div class="ch">
+          <div class="ch-title">Recent Members</div>
+          <div style="display:flex;gap:10px;align-items:center;">
+            <span style="font-size:11px;color:var(--text-muted);border:1px solid var(--border);border-radius:6px;padding:4px 12px;cursor:pointer;">Filter</span>
+            <span class="ch-action">View All →</span>
+          </div>
+        </div>
+        <div class="cb" style="padding:0 0 6px;">
+          <table class="mtable">
+            <thead>
+              <tr>
+                <th>Member</th>
+                <th>Tier</th>
+                <th>County</th>
+                <th>Joined</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><div class="mname-cell"><div class="av av-g">AK</div><div><div style="font-weight:700">Alice Kamau</div><div style="font-size:10px;color:var(--text-muted)">alice@email.com</div></div></div></td>
+                <td><span class="tier-tag full">Full Member</span></td>
+                <td style="font-size:11px;color:var(--text-muted)">Nairobi</td>
+                <td style="font-size:11px;color:var(--text-muted)">Jan 2026</td>
+                <td><span class="pill active">Active</span></td>
+              </tr>
+              <tr>
+                <td><div class="mname-cell"><div class="av av-n">BM</div><div><div style="font-weight:700">Brian Mutua</div><div style="font-size:10px;color:var(--text-muted)">b.mutua@pm.co.ke</div></div></div></td>
+                <td><span class="tier-tag associate">Associate</span></td>
+                <td style="font-size:11px;color:var(--text-muted)">Mombasa</td>
+                <td style="font-size:11px;color:var(--text-muted)">Mar 2026</td>
+                <td><span class="pill pending">Pending</span></td>
+              </tr>
+              <tr>
+                <td><div class="mname-cell"><div class="av av-go">FW</div><div><div style="font-weight:700">Faith Wanjiru</div><div style="font-size:10px;color:var(--text-muted)">faithw@corp.ke</div></div></div></td>
+                <td><span class="tier-tag full">Full Member</span></td>
+                <td style="font-size:11px;color:var(--text-muted)">Nakuru</td>
+                <td style="font-size:11px;color:var(--text-muted)">Feb 2026</td>
+                <td><span class="pill active">Active</span></td>
+              </tr>
+              <tr>
+                <td><div class="mname-cell"><div class="av av-r">DO</div><div><div style="font-weight:700">David Omondi</div><div style="font-size:10px;color:var(--text-muted)">domondi@infra.ke</div></div></div></td>
+                <td><span class="tier-tag corporate">Corporate</span></td>
+                <td style="font-size:11px;color:var(--text-muted)">Kisumu</td>
+                <td style="font-size:11px;color:var(--text-muted)">Nov 2024</td>
+                <td><span class="pill expired">Expired</span></td>
+              </tr>
+              <tr>
+                <td><div class="mname-cell"><div class="av av-m">GN</div><div><div style="font-weight:700">Grace Njeri</div><div style="font-size:10px;color:var(--text-muted)">grace.n@projects.ke</div></div></div></td>
+                <td><span class="tier-tag associate">Associate</span></td>
+                <td style="font-size:11px;color:var(--text-muted)">Nairobi</td>
+                <td style="font-size:11px;color:var(--text-muted)">Mar 2026</td>
+                <td><span class="pill active">Active</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Right: Events -->
+      <div class="card">
+        <div class="ch">
+          <div class="ch-title">Upcoming Events</div>
+          <span class="ch-action">Calendar →</span>
+        </div>
+        <div class="cb scroll-box" style="padding:4px 18px 10px;">
+          <div class="ev-item">
+            <div class="ev-datebox"><div class="mo">APR</div><div class="dy">03</div></div>
+            <div class="ev-info">
+              <div class="ev-name">PM Leadership Summit 2026</div>
+              <div class="ev-meta">Nairobi Serena Hotel · 9:00 AM</div>
+              <span class="ev-tag physical">Physical</span>
+              <span class="ev-tag paid">Paid · M-Pesa</span>
+            </div>
+          </div>
+          <div class="ev-item">
+            <div class="ev-datebox"><div class="mo">APR</div><div class="dy">10</div></div>
+            <div class="ev-info">
+              <div class="ev-name">Virtual PM in Today's Economy</div>
+              <div class="ev-meta">Zoom · 2:00 PM</div>
+              <span class="ev-tag virtual">Virtual · Free</span>
+            </div>
+          </div>
+          <div class="ev-item">
+            <div class="ev-datebox"><div class="mo">APR</div><div class="dy">17</div></div>
+            <div class="ev-info">
+              <div class="ev-name">PMP Exam Prep Workshop</div>
+              <div class="ev-meta">KAPM Training Centre · Full Day</div>
+              <span class="ev-tag physical">Physical</span>
+              <span class="ev-tag paid">Discounted for Members</span>
+            </div>
+          </div>
+          <div class="ev-item">
+            <div class="ev-datebox"><div class="mo">MAY</div><div class="dy">02</div></div>
+            <div class="ev-info">
+              <div class="ev-name">Risk Management Masterclass</div>
+              <div class="ev-meta">Google Meet · 10:00 AM</div>
+              <span class="ev-tag virtual">Webinar</span>
+            </div>
+          </div>
+          <div class="ev-item">
+            <div class="ev-datebox"><div class="mo">MAY</div><div class="dy">15</div></div>
+            <div class="ev-info">
+              <div class="ev-name">KAPM Annual General Meeting</div>
+              <div class="ev-meta">Nairobi · All Members</div>
+              <span class="ev-tag physical">Physical</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom grid -->
+    <div class="bot-grid">
+
+      <!-- Membership Tiers -->
+      <div class="card">
+        <div class="ch">
+          <div class="ch-title">Membership Plans</div>
+          <span class="ch-action">Register →</span>
+        </div>
+        <div class="cb">
+          <div class="tier-cards">
+            <div class="tier-card">
+              <div class="tier-icon" style="background:var(--kapm-green-lite);">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--kapm-green)" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+              </div>
+              <div class="tier-info">
+                <div class="tier-name">Associate Member</div>
+                <div class="tier-who">Diploma Holders &amp; Undergrad Students</div>
+              </div>
+              <div>
+                <div class="tier-price">KES 2,500</div>
+                <div class="tier-fee">+ KES 1,000 one-off</div>
+              </div>
+            </div>
+            <div class="tier-card" style="border-color:var(--kapm-green);background:var(--kapm-green-lite);">
+              <div class="tier-icon" style="background:rgba(26,107,60,0.15);">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--kapm-green)" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </div>
+              <div class="tier-info">
+                <div class="tier-name">Full Member</div>
+                <div class="tier-who">Graduates and Above</div>
+              </div>
+              <div>
+                <div class="tier-price">KES 5,000</div>
+                <div class="tier-fee">+ KES 1,000 one-off</div>
+              </div>
+            </div>
+            <div class="tier-card">
+              <div class="tier-icon" style="background:rgba(201,144,26,0.1);">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--kapm-gold)" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+              </div>
+              <div class="tier-info">
+                <div class="tier-name">Corporate Member</div>
+                <div class="tier-who">Project Management Firms</div>
+              </div>
+              <div>
+                <div class="tier-price" style="color:var(--kapm-gold)">KES 30,000</div>
+                <div class="tier-fee">+ KES 20,000 one-off</div>
+              </div>
+            </div>
+          </div>
+          <div style="margin-top:14px;padding:10px 12px;background:rgba(28,43,74,0.04);border-radius:8px;font-size:11px;color:var(--text-muted);line-height:1.5;">
+            💳 Payment: <strong>KCB Acc 1132809266</strong> &nbsp;|&nbsp; M-Pesa Paybill <strong>522522</strong>, Acc <strong>1132809266</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Growth chart + referral -->
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div class="card">
+          <div class="ch">
+            <div class="ch-title">Membership Growth</div>
+            <span style="font-size:10px;color:var(--text-muted)">Last 7 months</span>
+          </div>
+          <div class="cb" style="padding-top:6px;">
+            <div class="chart-wrap">
+              <div class="bars">
+                <div class="bc"><div class="bar-fill" style="height:52%;background:var(--border);"></div><div class="bc-lbl">Sep</div></div>
+                <div class="bc"><div class="bar-fill" style="height:60%;background:var(--border);"></div><div class="bc-lbl">Oct</div></div>
+                <div class="bc"><div class="bar-fill" style="height:55%;background:var(--border);"></div><div class="bc-lbl">Nov</div></div>
+                <div class="bc"><div class="bar-fill" style="height:68%;background:rgba(26,107,60,0.4);"></div><div class="bc-lbl">Dec</div></div>
+                <div class="bc"><div class="bar-fill" style="height:74%;background:rgba(26,107,60,0.55);"></div><div class="bc-lbl">Jan</div></div>
+                <div class="bc"><div class="bar-fill" style="height:82%;background:rgba(26,107,60,0.75);"></div><div class="bc-lbl">Feb</div></div>
+                <div class="bc"><div class="bar-fill" style="height:93%;background:linear-gradient(180deg,#4CAF50,var(--kapm-green));box-shadow:0 4px 12px rgba(26,107,60,0.4)"></div><div class="bc-lbl">Mar</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ref-panel">
+          <div class="ref-title">Referral Program</div>
+          <div class="ref-sub">Earn rewards for every member you bring in</div>
+          <div class="ref-code-row">
+            <div class="ref-code">KAPM-LO001</div>
+            <button class="ref-copy" onclick="this.textContent='Copied!';setTimeout(()=>this.textContent='Copy',2000)">Copy</button>
+          </div>
+          <div class="ref-stats">
+            <div class="rs-item"><div class="rs-val">14</div><div class="rs-lbl">Referrals</div></div>
+            <div class="rs-item"><div class="rs-val">9</div><div class="rs-lbl">Converted</div></div>
+            <div class="rs-item"><div class="rs-val">4,500</div><div class="rs-lbl">KES Earned</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Services + Activity -->
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div class="card">
+          <div class="ch">
+            <div class="ch-title">Our Services</div>
+            <span class="ch-action">View All →</span>
+          </div>
+          <div class="cb">
+            <div class="service-items">
+              <div class="svc-item">
+                <div class="svc-dot" style="background:var(--kapm-green)"></div>
+                <span class="svc-name">Project Management Consultancy</span>
+                <span class="svc-arr">›</span>
+              </div>
+              <div class="svc-item">
+                <div class="svc-dot" style="background:var(--kapm-navy)"></div>
+                <span class="svc-name">Training &amp; Certification</span>
+                <span class="svc-arr">›</span>
+              </div>
+              <div class="svc-item">
+                <div class="svc-dot" style="background:var(--kapm-gold)"></div>
+                <span class="svc-name">Research &amp; Publication Services</span>
+                <span class="svc-arr">›</span>
+              </div>
+              <div class="svc-item">
+                <div class="svc-dot" style="background:var(--kapm-red)"></div>
+                <span class="svc-name">County Coordination Network</span>
+                <span class="svc-arr">›</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="ch">
+            <div class="ch-title">Recent Activity</div>
+            <span class="ch-action">Clear</span>
+          </div>
+          <div class="cb scroll-box" style="max-height:200px;">
+            <div class="act-list">
+              <div class="act-row">
+                <div class="act-dot" style="background:var(--kapm-green)"></div>
+                <div class="act-body">
+                  <div class="act-text"><strong>Grace Njeri</strong> registered via referral KAPM-LO001</div>
+                  <div class="act-time">18 min ago</div>
+                </div>
+              </div>
+              <div class="act-row">
+                <div class="act-dot" style="background:var(--kapm-navy)"></div>
+                <div class="act-body">
+                  <div class="act-text">Invoice sent to <strong>David Omondi</strong> for renewal</div>
+                  <div class="act-time">1 hr ago</div>
+                </div>
+              </div>
+              <div class="act-row">
+                <div class="act-dot" style="background:var(--kapm-gold)"></div>
+                <div class="act-body">
+                  <div class="act-text">April newsletter scheduled for dispatch</div>
+                  <div class="act-time">3 hrs ago</div>
+                </div>
+              </div>
+              <div class="act-row">
+                <div class="act-dot" style="background:var(--kapm-red)"></div>
+                <div class="act-body">
+                  <div class="act-text"><strong>5 memberships</strong> expiring within 14 days</div>
+                  <div class="act-time">Today, 8:30 AM</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<script>
+  document.querySelectorAll('.nav-item').forEach(el => {
+    el.addEventListener('click', () => {
+      document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+      el.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>

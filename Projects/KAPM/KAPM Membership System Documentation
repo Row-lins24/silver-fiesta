@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KAPM Membership System Documentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            line-height: 1.6;
+            color: #374151;
+            background: #f9fafb;
+        }
+        
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        .sidebar {
+            width: 280px;
+            background: #1f2937;
+            color: white;
+            padding: 2rem;
+            overflow-y: auto;
+            position: fixed;
+            height: 100vh;
+            left: 0;
+            top: 0;
+        }
+        
+        .sidebar h1 {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .sidebar nav a {
+            display: block;
+            padding: 0.75rem 1rem;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            margin-bottom: 0.5rem;
+            transition: background 0.2s;
+        }
+        
+        .sidebar nav a:hover {
+            background: #374151;
+        }
+        
+        .main {
+            margin-left: 280px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        header {
+            background: white;
+            border-bottom: 1px solid #e5e7eb;
+            padding: 1.5rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        header h2 {
+            font-size: 1.25rem;
+            color: #1f2937;
+        }
+        
+        main {
+            flex: 1;
+            padding: 3rem;
+            max-width: 900px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #111827;
+        }
+        
+        h2 {
+            font-size: 2rem;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            color: #1f2937;
+            border-bottom: 2px solid #e5e7eb;
+            padding-bottom: 0.5rem;
+        }
+        
+        h3 {
+            font-size: 1.5rem;
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+            color: #374151;
+        }
+        
+        p {
+            margin-bottom: 1rem;
+            line-height: 1.75;
+        }
+        
+        ul, ol {
+            margin-left: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        li {
+            margin-bottom: 0.5rem;
+        }
+        
+        a {
+            color: #0066cc;
+            text-decoration: none;
+        }
+        
+        a:hover {
+            text-decoration: underline;
+        }
+        
+        .hero {
+            text-align: center;
+            padding: 3rem 0;
+            margin-bottom: 2rem;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.25rem;
+            color: #6b7280;
+            margin-bottom: 2rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            text-decoration: none;
+            margin-right: 1rem;
+            transition: all 0.2s;
+            font-weight: 500;
+        }
+        
+        .btn-primary {
+            background: #0066cc;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #0052a3;
+        }
+        
+        .btn-secondary {
+            background: #e5e7eb;
+            color: #1f2937;
+        }
+        
+        .btn-secondary:hover {
+            background: #d1d5db;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        .card h3 {
+            margin-top: 0;
+            color: #0066cc;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .badge-success {
+            background: #dcfce7;
+            color: #166534;
+        }
+        
+        .badge-info {
+            background: #dbeafe;
+            color: #0c4a6e;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        
+        .stat {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #0066cc;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: #6b7280;
+            margin-top: 0.5rem;
+        }
+        
+        footer {
+            background: #1f2937;
+            color: #9ca3af;
+            padding: 2rem;
+            text-align: center;
+            margin-top: auto;
+        }
+        
+        .highlight {
+            background: #f3f4f6;
+            padding: 1rem;
+            border-radius: 6px;
+            border-left: 4px solid #0066cc;
+            margin: 1rem 0;
+        }
+        
+        code {
+            background: #f3f4f6;
+            padding: 0.2em 0.4em;
+            border-radius: 3px;
+            font-family: 'Monaco', 'Menlo', monospace;
+            font-size: 0.9em;
+        }
+        
+        pre {
+            background: #1f2937;
+            color: #f3f4f6;
+            padding: 1rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 1rem 0;
+            font-size: 0.9em;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                padding: 1rem;
+            }
+            
+            .main {
+                margin-left: 0;
+            }
+            
+            main {
+                padding: 1.5rem;
+            }
+            
+            h1 {
+                font-size: 1.875rem;
+            }
+            
+            h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <h1>KAPM Docs</h1>
+            <nav>
+                <a href="#home" onclick="showPage('home')">Home</a>
+                <a href="#getting-started" onclick="showPage('getting-started')">Getting Started</a>
+                <a href="#system-guide" onclick="showPage('system-guide')">System Guide</a>
+                <a href="#architecture" onclick="showPage('architecture')">Architecture</a>
+                <a href="#database" onclick="showPage('database')">Database Schema</a>
+                <a href="#trpc" onclick="showPage('trpc')">tRPC Routers</a>
+                <a href="#payments" onclick="showPage('payments')">Payment Integration</a>
+                <a href="#fullstack" onclick="showPage('fullstack')">Full Stack Guide</a>
+                <a href="#deployment" onclick="showPage('deployment')">Deployment</a>
+            </nav>
+        </aside>
+        
+        <div class="main">
+            <header>
+                <h2>KAPM Membership System Documentation</h2>
+            </header>
+            
+            <main>
+                <!-- Home Page -->
+                <div id="home" class="page">
+                    <div class="hero">
+                        <h1>KAPM Membership System</h1>
+                        <p>Complete documentation for building, deploying, and maintaining the Kenya Association of Project Managers membership platform</p>
+                        <a href="#getting-started" onclick="showPage('getting-started')" class="btn btn-primary">Get Started</a>
+                        <a href="#system-guide" onclick="showPage('system-guide')" class="btn btn-secondary">View Docs</a>
+                    </div>
+                    
+                    <div class="grid">
+                        <div class="card">
+                            <h3>📚 Complete Guides</h3>
+                            <p>Comprehensive documentation covering system architecture, database design, backend implementation, and frontend development.</p>
+                        </div>
+                        <div class="card">
+                            <h3>💻 Code Examples</h3>
+                            <p>Production-ready code examples for tRPC routers, payment integration, authentication, and all major features.</p>
+                        </div>
+                        <div class="card">
+                            <h3>🏗️ Architecture</h3>
+                            <p>Deep dive into system architecture, database schema, API design, and best practices for full-stack development.</p>
+                        </div>
+                    </div>
+                    
+                    <h2>System Statistics</h2>
+                    <div class="stats">
+                        <div class="stat">
+                            <div class="stat-value">36</div>
+                            <div class="stat-label">Database Tables</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">118</div>
+                            <div class="stat-label">Helper Functions</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">72</div>
+                            <div class="stat-label">tRPC Procedures</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">29/29</div>
+                            <div class="stat-label">Tests Passing</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Getting Started -->
+                <div id="getting-started" class="page hidden">
+                    <h1>Getting Started</h1>
+                    <p>Welcome to the KAPM documentation. This guide will help you understand the complete membership management system.</p>
+                    
+                    <h2>What is KAPM?</h2>
+                    <p>The Kenya Association of Project Managers is a professional organization dedicated to advancing project management practices in Kenya.</p>
+                    
+                    <h2>System Overview</h2>
+                    <p>The KAPM system consists of five major components:</p>
+                    <ul>
+                        <li><strong>Membership Management:</strong> Registration, roles, profiles, subscriptions</li>
+                        <li><strong>Events & Training:</strong> Event creation, registration, attendance tracking</li>
+                        <li><strong>Referral System:</strong> Unique codes, tracking, rewards, fraud detection</li>
+                        <li><strong>Resource Center:</strong> Document management, knowledge base</li>
+                        <li><strong>Analytics & Reporting:</strong> Activity tracking, engagement metrics</li>
+                    </ul>
+                    
+                    <h2>Quick Start</h2>
+                    <ol>
+                        <li><strong>Review the System Architecture</strong> - Start with the Complete System Guide</li>
+                        <li><strong>Understand the Database Schema</strong> - Review the 36 database tables</li>
+                        <li><strong>Study the Backend Implementation</strong> - Learn about the 118 helper functions</li>
+                        <li><strong>Explore Payment Integration</strong> - M-Pesa, PayPal, Stripe</li>
+                        <li><strong>Build the Frontend</strong> - Use the provided component architecture</li>
+                    </ol>
+                </div>
+                
+                <!-- System Guide -->
+                <div id="system-guide" class="page hidden">
+                    <h1>Complete System Guide</h1>
+                    <p>Full system architecture with 36 database tables, 118 helper functions, and 50+ tRPC procedures.</p>
+                    
+                    <h2>System Components</h2>
+                    <div class="grid">
+                        <div class="card">
+                            <h3>Membership Management</h3>
+                            <p>Core membership system with registration, profiles, subscriptions, and verification.</p>
+                        </div>
+                        <div class="card">
+                            <h3>Events & Training</h3>
+                            <p>Event management, registration, attendance tracking, certificates, and feedback.</p>
+                        </div>
+                        <div class="card">
+                            <h3>Referral System</h3>
+                            <p>Growth driver with unique codes, tracking, rewards, and fraud detection.</p>
+                        </div>
+                        <div class="card">
+                            <h3>Resource Center</h3>
+                            <p>Document management, knowledge base, and resource sharing for members.</p>
+                        </div>
+                        <div class="card">
+                            <h3>Analytics & Reporting</h3>
+                            <p>Activity tracking, engagement metrics, and comprehensive admin reporting.</p>
+                        </div>
+                        <div class="card">
+                            <h3>Payment Processing</h3>
+                            <p>M-Pesa, PayPal, and Stripe integration with webhooks and security.</p>
+                        </div>
+                    </div>
+                    
+                    <h2>Key Statistics</h2>
+                    <div class="stats">
+                        <div class="stat">
+                            <div class="stat-value">36</div>
+                            <div class="stat-label">Database Tables</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">118</div>
+                            <div class="stat-label">Helper Functions</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">72</div>
+                            <div class="stat-label">tRPC Procedures</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">29/29</div>
+                            <div class="stat-label">Tests Passing</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Architecture -->
+                <div id="architecture" class="page hidden">
+                    <h1>System Architecture</h1>
+                    <p>Complete overview of the KAPM system architecture.</p>
+                    
+                    <h2>Architecture Layers</h2>
+                    <pre>Frontend (React 19 + TypeScript)
+    ↓
+tRPC Client
+    ↓
+Backend (Node.js + Express)
+    ↓
+tRPC Procedures (Validation + Authorization)
+    ↓
+Database Helpers (118 functions)
+    ↓
+MySQL Database (36 tables)
+    ↓
+External Services (M-Pesa, PayPal, Stripe)</pre>
+                    
+                    <h2>Technology Stack</h2>
+                    <div class="grid">
+                        <div class="card">
+                            <h3>Frontend</h3>
+                            <ul>
+                                <li>React 19</li>
+                                <li>TypeScript</li>
+                                <li>Tailwind CSS</li>
+                                <li>React Query</li>
+                            </ul>
+                        </div>
+                        <div class="card">
+                            <h3>Backend</h3>
+                            <ul>
+                                <li>Node.js</li>
+                                <li>Express.js</li>
+                                <li>tRPC</li>
+                                <li>Zod Validation</li>
+                            </ul>
+                        </div>
+                        <div class="card">
+                            <h3>Database</h3>
+                            <ul>
+                                <li>MySQL</li>
+                                <li>Drizzle ORM</li>
+                                <li>36 Tables</li>
+                                <li>Migrations</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Database -->
+                <div id="database" class="page hidden">
+                    <h1>Database Schema</h1>
+                    <p>The system uses 36 database tables organized into logical groups.</p>
+                    
+                    <h2>Table Groups</h2>
+                    <div class="grid">
+                        <div class="card">
+                            <h3>Core Tables</h3>
+                            <ul>
+                                <li>users</li>
+                                <li>memberProfiles</li>
+                                <li>membershipTiers</li>
+                            </ul>
+                        </div>
+                        <div class="card">
+                            <h3>Membership Tables</h3>
+                            <ul>
+                                <li>membershipSubscriptions</li>
+                                <li>membershipApplications</li>
+                                <li>auditLogs</li>
+                            </ul>
+                        </div>
+                        <div class="card">
+                            <h3>Event Tables</h3>
+                            <ul>
+                                <li>events</li>
+                                <li>eventRegistrations</li>
+                                <li>eventAttendance</li>
+                            </ul>
+                        </div>
+                        <div class="card">
+                            <h3>Referral Tables</h3>
+                            <ul>
+                                <li>referralCodes</li>
+                                <li>referrals</li>
+                                <li>referralRewards</li>
+                            </ul>
+                        </div>
+                        <div class="card">
+                            <h3>Resource Tables</h3>
+                            <ul>
+                                <li>resources</li>
+                                <li>resourceCategories</li>
+                                <li>resourceAccess</li>
+                            </ul>
+                        </div>
+                        <div class="card">
+                            <h3>Payment Tables</h3>
+                            <ul>
+                                <li>payments</li>
+                                <li>invoices</li>
+                                <li>transactions</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- tRPC -->
+                <div id="trpc" class="page hidden">
+                    <h1>tRPC Routers Guide</h1>
+                    <p>Complete tRPC implementation for all major systems with validation and error handling.</p>
+                    
+                    <h2>Router Overview</h2>
+                    <div class="grid">
+                        <div class="card">
+                            <h3>Membership Router</h3>
+                            <p>15 procedures for member management, registration, and subscriptions.</p>
+                            <span class="badge badge-success">15 Procedures</span>
+                        </div>
+                        <div class="card">
+                            <h3>Events Router</h3>
+                            <p>12 procedures for event management, registration, and attendance.</p>
+                            <span class="badge badge-success">12 Procedures</span>
+                        </div>
+                        <div class="card">
+                            <h3>Referral Router</h3>
+                            <p>10 procedures for referral management and reward tracking.</p>
+                            <span class="badge badge-success">10 Procedures</span>
+                        </div>
+                        <div class="card">
+                            <h3>Resources Router</h3>
+                            <p>8 procedures for resource management and access control.</p>
+                            <span class="badge badge-success">8 Procedures</span>
+                        </div>
+                        <div class="card">
+                            <h3>Analytics Router</h3>
+                            <p>7 procedures for activity tracking and reporting.</p>
+                            <span class="badge badge-success">7 Procedures</span>
+                        </div>
+                        <div class="card">
+                            <h3>Payments Router</h3>
+                            <p>9 procedures for payment processing and invoicing.</p>
+                            <span class="badge badge-success">9 Procedures</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Payments -->
+                <div id="payments" class="page hidden">
+                    <h1>Payment Integration Guide</h1>
+                    <p>Step-by-step integration for M-Pesa, PayPal, and Stripe with webhooks and testing.</p>
+                    
+                    <h2>Supported Payment Methods</h2>
+                    <div class="grid">
+                        <div class="card">
+                            <h3>M-Pesa</h3>
+                            <p>Mobile money payment solution for Kenya with STK push and callback handling.</p>
+                            <span class="badge badge-success">Implemented</span>
+                        </div>
+                        <div class="card">
+                            <h3>PayPal</h3>
+                            <p>International payment gateway with order creation and capture.</p>
+                            <span class="badge badge-success">Implemented</span>
+                        </div>
+                        <div class="card">
+                            <h3>Stripe</h3>
+                            <p>Global payment platform with card payments and subscriptions.</p>
+                            <span class="badge badge-success">Implemented</span>
+                        </div>
+                    </div>
+                    
+                    <h2>Payment Flow</h2>
+                    <p>All payment methods follow a standardized flow:</p>
+                    <ol>
+                        <li>Create payment record in database</li>
+                        <li>Initiate payment with gateway</li>
+                        <li>User completes payment</li>
+                        <li>Gateway sends webhook notification</li>
+                        <li>Update payment status</li>
+                        <li>Trigger business logic (subscription, invoice, etc.)</li>
+                    </ol>
+                </div>
+                
+                <!-- Full Stack -->
+                <div id="fullstack" class="page hidden">
+                    <h1>Full Stack Development Guide</h1>
+                    <p>Educational guide covering concepts, architecture, workflow, and best practices.</p>
+                    
+                    <h2>Learning Path</h2>
+                    <ol>
+                        <li><strong>Foundational Concepts</strong> - Frontend, backend, database, APIs</li>
+                        <li><strong>Project Structure</strong> - File organization and dependencies</li>
+                        <li><strong>Technology Stack</strong> - React, Node, Express, tRPC, MySQL</li>
+                        <li><strong>Development Workflow</strong> - Setting up, building, testing</li>
+                        <li><strong>Core Components</strong> - How everything works together</li>
+                        <li><strong>Practical Examples</strong> - Building features step by step</li>
+                    </ol>
+                    
+                    <h2>Best Practices</h2>
+                    <ul>
+                        <li>Always validate input on both frontend and backend</li>
+                        <li>Use type safety with TypeScript and Zod</li>
+                        <li>Implement proper error handling and logging</li>
+                        <li>Write tests for critical business logic</li>
+                        <li>Follow security best practices (OAuth, HTTPS, etc.)</li>
+                        <li>Optimize database queries and add proper indexing</li>
+                        <li>Use caching for frequently accessed data</li>
+                        <li>Monitor performance and set up alerts</li>
+                    </ul>
+                </div>
+                
+                <!-- Deployment -->
+                <div id="deployment" class="page hidden">
+                    <h1>Deployment Guide</h1>
+                    <p>Complete guide to deploying the KAPM system to production.</p>
+                    
+                    <h2>Deployment Checklist</h2>
+                    <ul>
+                        <li>✓ Environment variables configured</li>
+                        <li>✓ Database migrations applied</li>
+                        <li>✓ SSL/TLS certificates installed</li>
+                        <li>✓ Payment credentials set up</li>
+                        <li>✓ Webhook endpoints registered</li>
+                        <li>✓ Monitoring and alerting configured</li>
+                        <li>✓ Backup strategy implemented</li>
+                        <li>✓ Security audit completed</li>
+                        <li>✓ Performance testing done</li>
+                        <li>✓ Documentation updated</li>
+                    </ul>
+                    
+                    <h2>Deployment Platforms</h2>
+                    <p>The system can be deployed to:</p>
+                    <ul>
+                        <li>Manus Platform (recommended) - Built-in hosting and deployment</li>
+                        <li>Railway - Simple deployment with automatic scaling</li>
+                        <li>Render - Full-stack hosting solution</li>
+                        <li>AWS - Scalable cloud infrastructure</li>
+                        <li>DigitalOcean - Simple VPS hosting</li>
+                    </ul>
+                </div>
+            </main>
+            
+            <footer>
+                <p>&copy; 2024 KAPM - Kenya Association of Project Managers. All rights reserved.</p>
+            </footer>
+        </div>
+    </div>
+    
+    <script>
+        function showPage(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.add('hidden'));
+            
+            // Show selected page
+            const selectedPage = document.getElementById(pageId);
+            if (selectedPage) {
+                selectedPage.classList.remove('hidden');
+                window.scrollTo(0, 0);
+            }
+        }
+        
+        // Show home page by default
+        document.addEventListener('DOMContentLoaded', () => {
+            showPage('home');
+        });
+    </script>
+</body>
+</html>

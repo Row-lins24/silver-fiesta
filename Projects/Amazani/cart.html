@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Amazani - Your Thrift Bag</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#102216", // Deep forest green from image
+                        "accent": "#11d452", // Original primary green as accent
+                        "background-light": "#f6f5f1", // Cream from image
+                        "background-dark": "#102216",
+                        "forest-green": "#102216",
+                        "soft-cream": "#efece6",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="dark:bg-background-dark text-slate-900 dark:text-slate-100 antialiased font-display bg-[#f6f5f1]">
+<div class="relative flex min-h-screen w-full flex-col max-w-md mx-auto dark:bg-background-dark shadow-xl overflow-hidden bg-[#f6f5f1]">
+<!-- Header -->
+<header class="sticky top-0 z-20 flex items-center justify-between dark:bg-background-dark/80 backdrop-blur-md px-4 py-4 border-b border-primary/10 bg-[#f6f5f1]/80">
+<button class="flex items-center justify-center size-10 rounded-full hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined text-forest-green dark:text-slate-100">arrow_back</span>
+</button>
+<div class="text-center">
+<h1 class="text-lg font-bold tracking-tight text-forest-green dark:text-slate-100 uppercase">My Bag</h1>
+<p class="text-xs font-medium text-accent uppercase tracking-widest">2 Items</p>
+</div>
+<button class="flex items-center justify-center size-10 rounded-full hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined text-forest-green dark:text-slate-100 text-2xl">more_vert</span>
+</button>
+</header>
+<!-- Main Content -->
+<main class="flex-1 overflow-y-auto px-4 py-6 space-y-6 no-scrollbar">
+<!-- Promotion Banner -->
+<div class="border border-primary/20 rounded-xl p-4 flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">local_shipping</span>
+<p class="text-sm font-medium text-forest-green dark:text-slate-200">
+                    Free delivery in <span class="font-bold">Nairobi</span> on orders above KSh 15,000
+                </p>
+</div>
+<!-- Cart Items List -->
+<div class="space-y-4">
+<!-- Item 1: Vintage Safari Jacket -->
+<div class="group relative flex gap-4 bg-soft-cream dark:bg-forest-green/30 p-3 rounded-xl border border-transparent hover:border-primary/20 transition-all">
+<div class="relative h-28 w-24 shrink-0 overflow-hidden rounded-lg bg-slate-200">
+<img alt="Vintage Safari Jacket" class="h-full w-full object-cover object-center group-hover:scale-105 transition-transform duration-500" data-alt="Vintage khaki safari jacket on a wooden hanger" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGTYQUlhXkCzxUqrxrggxxjOzfx6WNksoH1jZNKgkzN_zUrG9CoZKwRsZHJMdfhqK0hKeM2qIiTYT_iJfVDiDWYgG9LF5RwU3F9WabmnvEqjm8GQ241Uhc0Pr3p0nZReO_bcQmbq7ZqbbSAZsi6Jk0GFt8pQSgTwfKPkpUDEARfIN2aqjI2xeHntwhjA7i90Y1n5nqW4bbCPxFSwYEnc2K9oVp0QrMtWrCSdts5hC3mR2vtHPai3ALYSZTQ5RD0CfqbP_UnYYZhgDi"/>
+</div>
+<div class="flex flex-1 flex-col justify-between py-1">
+<div>
+<div class="flex justify-between">
+<h3 class="text-base font-bold text-forest-green dark:text-slate-100">Vintage Safari Jacket</h3>
+<button class="text-slate-400 hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined text-xl">delete</span>
+</button>
+</div>
+<p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Size: Medium | Khaki Brown</p>
+<p class="font-bold mt-1">KSh 4,500</p>
+</div>
+<div class="flex items-center justify-between mt-2">
+<div class="flex items-center gap-1 bg-white dark:bg-background-dark rounded-full p-1 border border-primary/10">
+<button class="flex size-7 items-center justify-center rounded-full text-forest-green hover:bg-primary/10">
+<span class="material-symbols-outlined text-sm">remove</span>
+</button>
+<span class="w-8 text-center text-sm font-bold">1</span>
+<button class="flex size-7 items-center justify-center rounded-full text-white">
+<span class="material-symbols-outlined text-sm">add</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Item 2: Classic Leather Boots -->
+<div class="group relative flex gap-4 bg-soft-cream dark:bg-forest-green/30 p-3 rounded-xl border border-transparent hover:border-primary/20 transition-all">
+<div class="relative h-28 w-24 shrink-0 overflow-hidden rounded-lg bg-slate-200">
+<img alt="Classic Leather Boots" class="h-full w-full object-cover object-center group-hover:scale-105 transition-transform duration-500" data-alt="Pair of rugged brown leather boots in natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpB5KHdSst32KMtCQxD2WvXumCfx6KJxu_g1Q9oDnOyuxE0Y9sSR1eCzVSrwcJCP4nEaAKIv5Xx-Ds5LUMTv54ApEecWcvR9sbN6xCj3rAFj6xtySCGUz1dQ989PU3zLDXysBy7yZOLlSCNwSfHsOCK3obwLivumJwr0I3qE53xC57vCVwPSO-nPDq3fo0XOGJS38LYTR72WqJ_cBrmThBFNkffPKXMbfceOD3ULa_nV7IsUMyZXs-410jfMFoOidASpa83LYLp0-s"/>
+</div>
+<div class="flex flex-1 flex-col justify-between py-1">
+<div>
+<div class="flex justify-between">
+<h3 class="text-base font-bold text-forest-green dark:text-slate-100">Classic Leather Boots</h3>
+<button class="text-slate-400 hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined text-xl">delete</span>
+</button>
+</div>
+<p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Size: 42 | Genuine Leather</p>
+<p class="font-bold mt-1">KSh 6,200</p>
+</div>
+<div class="flex items-center justify-between mt-2">
+<div class="flex items-center gap-1 bg-white dark:bg-background-dark rounded-full p-1 border border-primary/10">
+<button class="flex size-7 items-center justify-center rounded-full text-forest-green hover:bg-primary/10">
+<span class="material-symbols-outlined text-sm">remove</span>
+</button>
+<span class="w-8 text-center text-sm font-bold">1</span>
+<button class="flex size-7 items-center justify-center rounded-full text-white">
+<span class="material-symbols-outlined text-sm">add</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Order Summary Details -->
+<div class="pt-6 border-t border-primary/10 space-y-3">
+<div class="flex justify-between text-sm">
+<span class="text-slate-500 dark:text-slate-400">Subtotal</span>
+<span class="font-semibold text-forest-green dark:text-slate-100">KSh 10,700</span>
+</div>
+<div class="flex justify-between text-sm">
+<div class="flex items-center gap-1">
+<span class="text-slate-500 dark:text-slate-400">Delivery Fee</span>
+<span class="material-symbols-outlined text-xs text-slate-400 cursor-help">info</span>
+</div>
+<span class="font-semibold text-forest-green dark:text-slate-100">KSh 350</span>
+</div>
+<div class="flex justify-between text-sm">
+<span class="text-slate-500 dark:text-slate-400">Estimated Tax</span>
+<span class="font-semibold text-forest-green dark:text-slate-100">KSh 0.00</span>
+</div>
+</div>
+<!-- Promotion Input -->
+<div class="flex gap-2 mt-4">
+<div class="relative flex-1">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg">sell</span>
+<input class="w-full bg-soft-cream dark:bg-forest-green/20 border-none rounded-lg pl-10 pr-4 py-3 text-sm focus:ring-1 focus:ring-primary placeholder:text-slate-400" placeholder="Promo code" type="text"/>
+</div>
+<button class="bg-forest-green dark:bg-slate-100 text-white dark:text-forest-green px-6 rounded-lg text-sm font-bold uppercase tracking-wide hover:opacity-90 transition-opacity">Apply</button>
+</div>
+</main>
+<!-- Checkout Section (Sticky Bottom) -->
+<div class="dark:bg-background-dark border-t border-primary/10 p-4 space-y-4">
+<div class="flex items-center justify-between">
+<div>
+<p class="text-xs font-medium text-slate-500 uppercase tracking-widest">Total Amount</p>
+<p class="text-2xl font-black text-forest-green dark:text-slate-100">KSh 11,050</p>
+</div>
+<div class="flex -space-x-2">
+<div class="size-8 rounded-full border-2 border-white dark:border-background-dark bg-slate-100 flex items-center justify-center overflow-hidden">
+<img alt="Mpesa" class="w-6 h-auto" data-alt="M-Pesa payment logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAeIWStsRFQMBBKADqFb4YcPKhPy5xZDnN0HpA6PsWSbuk_VvCTDOXMVJEx9xUeKAQaEX9rV5HoTkfal3r1Gun2GB9ag4LdvYQDSkkK8y28TCuY9GQASZ49KrhX5vuPdrV0LTn415SP9YmRrnu18y1d8kaZowpg2ECTV27FwgEnaIdS60GOsNM-kw7L-74R_lV8VDD9G_p5vxIG60WlZ4GAcuxW1FoEebNc-CNOfTq6hBg8pOq-Y9o8txZ8bBfS0qDgv7J1AZQd44nR"/>
+</div>
+<div class="size-8 rounded-full border-2 border-white dark:border-background-dark bg-slate-100 flex items-center justify-center overflow-hidden">
+<span class="material-symbols-outlined text-slate-400 text-sm">credit_card</span>
+</div>
+</div>
+</div>
+<button class="w-full bg-forest-green hover:bg-forest-green/90 text-white font-black py-4 rounded-xl shadow-lg shadow-forest-green/20 flex items-center justify-center gap-2 group transition-all">
+<span>PROCEED TO CHECKOUT</span>
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</div>
+<!-- Bottom Navigation -->
+<nav class="flex justify-around items-center border-t border-primary/5 dark:bg-background-dark py-3 pb-6 bg-[#f6f5f1]">
+<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter">Shop</span>
+</a>
+<a class="flex flex-col items-center gap-1" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1">shopping_bag</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter">Bag</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined">favorite</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter">Saved</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter">Profile</span>
+</a>
+</nav>
+</div>
+</body></html>

@@ -1,0 +1,1512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KAPM — Member Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#070d1a;
+  --surface:#0d1526;
+  --surface2:#111e35;
+  --surface3:#192844;
+  --border:rgba(96,165,250,0.09);
+  --border2:rgba(96,165,250,0.20);
+  --accent:#3b82f6;
+  --accent2:#60a5fa;
+  --green:#10b981;
+  --red:#ef4444;
+  --gold:#f59e0b;
+  --purple:#8b5cf6;
+  --teal:#06b6d4;
+  --text:#e2eaf8;
+  --text2:#8fa5c8;
+  --text3:#3d5275;
+  --r:14px;
+  --r-sm:8px;
+  --sidebar:260px;
+}
+html,body{height:100%;}
+body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);display:flex;overflow-x:hidden;min-height:100vh;}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 700px 500px at 15% 5%,rgba(59,130,246,0.06) 0%,transparent 70%),radial-gradient(ellipse 500px 700px at 85% 85%,rgba(139,92,246,0.04) 0%,transparent 70%);pointer-events:none;z-index:0;}
+
+/* ── SIDEBAR ─────────────────────────────── */
+.sidebar{width:var(--sidebar);flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;position:fixed;top:0;left:0;bottom:0;z-index:100;overflow-y:auto;scrollbar-width:none;}
+.sidebar::-webkit-scrollbar{display:none;}
+.logo{padding:22px 18px 20px;border-bottom:1px solid var(--border);flex-shrink:0;}
+.logo-badge{display:flex;align-items:center;gap:10px;}
+.logo-icon{width:38px;height:38px;background:linear-gradient(135deg,var(--accent),var(--purple));border-radius:11px;display:flex;align-items:center;justify-content:center;font-family:'DM Serif Display',serif;font-size:17px;color:#fff;flex-shrink:0;}
+.logo-text strong{display:block;font-family:'DM Serif Display',serif;font-size:17px;letter-spacing:.01em;}
+.logo-text span{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.08em;}
+
+.nav-section{padding:12px 10px 2px;}
+.nav-label{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--text3);padding:0 8px;margin-bottom:3px;}
+.nav-item{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:var(--r-sm);cursor:pointer;font-size:13px;color:var(--text2);transition:all 0.15s;margin-bottom:1px;position:relative;user-select:none;}
+.nav-item:hover{background:rgba(59,130,246,0.10);color:var(--accent2);}
+.nav-item.active{background:rgba(59,130,246,0.14);color:var(--accent2);font-weight:500;}
+.nav-item.active::before{content:'';position:absolute;left:0;top:22%;bottom:22%;width:3px;background:var(--accent);border-radius:0 3px 3px 0;}
+.nav-icon{font-size:15px;width:20px;text-align:center;flex-shrink:0;}
+.nav-badge{margin-left:auto;font-size:9.5px;background:var(--accent);border-radius:20px;padding:1px 7px;color:#fff;}
+.nav-badge.gold{background:var(--gold);color:#000;}
+
+.sidebar-footer{padding:12px;border-top:1px solid var(--border);flex-shrink:0;}
+.member-card-mini{display:flex;align-items:center;gap:10px;padding:10px;border-radius:var(--r-sm);background:var(--surface2);cursor:pointer;transition:0.15s;}
+.member-card-mini:hover{background:var(--surface3);}
+.avatar-ring{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--green),var(--accent));display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;flex-shrink:0;}
+.mi-name{font-size:12px;font-weight:500;}
+.mi-role{font-size:10px;color:var(--text3);}
+.mi-status{margin-left:auto;width:7px;height:7px;border-radius:50%;background:var(--green);}
+
+/* ── MAIN ────────────────────────────────── */
+.main{margin-left:var(--sidebar);flex:1;display:flex;flex-direction:column;min-height:100vh;position:relative;z-index:1;}
+.topbar{background:rgba(7,13,26,0.88);backdrop-filter:blur(18px);border-bottom:1px solid var(--border);padding:0 24px;height:58px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:50;}
+.topbar-title{font-family:'DM Serif Display',serif;font-size:19px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.topbar-title span{color:var(--accent2);font-style:italic;}
+.search-wrap{display:flex;align-items:center;gap:7px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-sm);padding:6px 11px;transition:0.15s;}
+.search-wrap:focus-within{border-color:var(--accent);}
+.search-wrap input{background:none;border:none;outline:none;color:var(--text);font-size:12.5px;font-family:'Outfit',sans-serif;width:150px;}
+.search-wrap input::placeholder{color:var(--text3);}
+.icon-btn{width:34px;height:34px;border-radius:var(--r-sm);background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:0.15s;position:relative;font-size:14px;}
+.icon-btn:hover{border-color:var(--border2);background:var(--surface2);}
+.notif-dot{position:absolute;top:4px;right:4px;width:8px;height:8px;background:var(--red);border-radius:50%;border:1.5px solid var(--bg);}
+.date-chip{font-size:11px;color:var(--text3);font-family:'DM Mono',monospace;white-space:nowrap;}
+
+.content{padding:24px;flex:1;}
+
+/* ── COMPONENTS ──────────────────────────── */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px;}
+.stats-grid.col3{grid-template-columns:repeat(3,1fr);}
+.stats-grid.col2{grid-template-columns:repeat(2,1fr);}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:18px 20px;position:relative;overflow:hidden;transition:0.2s;cursor:default;}
+.stat-card::after{content:'';position:absolute;top:-30px;right:-20px;width:80px;height:80px;border-radius:50%;background:var(--card-glow,rgba(59,130,246,0.06));pointer-events:none;}
+.stat-card:hover{transform:translateY(-2px);border-color:var(--border2);}
+.stat-icon{font-size:20px;margin-bottom:10px;display:block;}
+.stat-val{font-family:'DM Serif Display',serif;font-size:30px;line-height:1;margin-bottom:5px;}
+.stat-lbl{font-size:11px;color:var(--text2);text-transform:uppercase;letter-spacing:.06em;}
+.stat-delta{font-size:10.5px;margin-top:6px;color:var(--green);}
+
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px;}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px;}
+.grid-lg{display:grid;grid-template-columns:1.6fr 1fr;gap:14px;margin-bottom:16px;}
+
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:14px;}
+.panel-header{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:10px;}
+.panel-title{font-family:'DM Serif Display',serif;font-size:15px;}
+.panel-body{padding:14px 18px;}
+.panel-body.np{padding:0;}
+.panel-foot{padding:10px 18px;border-top:1px solid var(--border);text-align:center;}
+
+.btn{display:inline-flex;align-items:center;gap:5px;padding:7px 13px;border-radius:var(--r-sm);font-size:12px;font-weight:500;cursor:pointer;border:none;transition:0.15s;font-family:'Outfit',sans-serif;white-space:nowrap;}
+.btn-primary{background:var(--accent);color:#fff;}
+.btn-primary:hover{background:var(--accent2);}
+.btn-ghost{background:var(--surface2);color:var(--text2);border:1px solid var(--border);}
+.btn-ghost:hover{border-color:var(--border2);color:var(--text);}
+.btn-danger{background:rgba(239,68,68,0.12);color:var(--red);border:1px solid rgba(239,68,68,0.2);}
+.btn-danger:hover{background:rgba(239,68,68,0.2);}
+.btn-success{background:rgba(16,185,129,0.12);color:var(--green);border:1px solid rgba(16,185,129,0.2);}
+.btn-sm{padding:4px 10px;font-size:11px;}
+.btn-icon{padding:6px;width:30px;height:30px;justify-content:center;}
+
+.badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:20px;font-size:10.5px;gap:3px;font-weight:500;}
+.badge.green{background:rgba(16,185,129,0.12);color:var(--green);}
+.badge.gold{background:rgba(245,158,11,0.12);color:var(--gold);}
+.badge.red{background:rgba(239,68,68,0.12);color:var(--red);}
+.badge.blue{background:rgba(59,130,246,0.12);color:var(--accent2);}
+.badge.purple{background:rgba(139,92,246,0.12);color:var(--purple);}
+.badge.teal{background:rgba(6,182,212,0.12);color:var(--teal);}
+
+.row-item{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid rgba(96,165,250,0.05);}
+.row-item:last-child{border-bottom:none;}
+.row-icon{width:36px;height:36px;border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px;}
+
+/* forms */
+label{font-size:12px;color:var(--text2);display:block;margin-bottom:4px;}
+input[type=text],input[type=email],input[type=tel],input[type=number],input[type=date],select,textarea{background:var(--surface2);border:1px solid var(--border);border-radius:var(--r-sm);padding:8px 11px;color:var(--text);width:100%;font-family:'Outfit',sans-serif;font-size:13px;outline:none;transition:0.15s;}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);}
+textarea{resize:vertical;min-height:80px;}
+.form-group{margin-bottom:13px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.form-row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;}
+input[type=checkbox]{width:auto;accent-color:var(--accent);}
+
+/* progress bar */
+.progress-wrap{height:7px;background:var(--surface2);border-radius:10px;overflow:hidden;margin:8px 0;}
+.progress-bar{height:100%;border-radius:10px;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width 0.5s;}
+.progress-bar.green{background:linear-gradient(90deg,var(--green),#34d399);}
+.progress-bar.gold{background:linear-gradient(90deg,var(--gold),#fbbf24);}
+
+/* modal */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:999;align-items:center;justify-content:center;padding:20px;}
+.modal-overlay.open{display:flex;}
+.modal-card{background:var(--surface);border:1px solid var(--border2);border-radius:var(--r);width:520px;max-width:100%;max-height:90vh;overflow-y:auto;animation:slideUp .2s ease;}
+.modal-head{padding:18px 20px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;}
+.modal-head h3{font-family:'DM Serif Display',serif;font-size:17px;}
+.modal-close{background:none;border:none;color:var(--text3);cursor:pointer;font-size:18px;line-height:1;}
+.modal-body{padding:20px;}
+.modal-foot{padding:14px 20px;border-top:1px solid var(--border);display:flex;gap:8px;justify-content:flex-end;}
+@keyframes slideUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+/* toast */
+.toast-container{position:fixed;bottom:20px;right:20px;z-index:1100;display:flex;flex-direction:column;gap:8px;}
+.toast{background:var(--surface2);border-radius:var(--r-sm);padding:11px 16px;font-size:13px;display:flex;align-items:center;gap:8px;border-left:3px solid var(--green);box-shadow:0 4px 20px rgba(0,0,0,.4);animation:toastIn .25s ease;max-width:320px;}
+.toast.error{border-left-color:var(--red);}
+.toast.info{border-left-color:var(--accent);}
+@keyframes toastIn{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:translateX(0)}}
+
+/* notif panel */
+.notif-panel{position:absolute;top:58px;right:12px;width:340px;background:var(--surface);border:1px solid var(--border2);border-radius:var(--r);z-index:200;display:none;box-shadow:0 8px 32px rgba(0,0,0,.5);}
+.notif-panel.open{display:block;}
+
+/* tables */
+.data-table{width:100%;border-collapse:collapse;}
+.data-table th{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--text3);padding:8px 12px;border-bottom:1px solid var(--border);text-align:left;font-weight:600;}
+.data-table td{font-size:12.5px;padding:10px 12px;border-bottom:1px solid rgba(96,165,250,0.04);vertical-align:middle;}
+.data-table tr:hover td{background:rgba(59,130,246,0.03);}
+
+/* referral */
+.ref-link-box{background:var(--surface2);padding:11px 14px;border-radius:var(--r-sm);font-family:'DM Mono',monospace;font-size:12px;display:flex;justify-content:space-between;align-items:center;border:1px solid var(--border);}
+
+/* avatar */
+.avatar{border-radius:50%;background:linear-gradient(135deg,var(--green),var(--accent));display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;flex-shrink:0;}
+
+/* certificate card */
+.cert-card{border-radius:var(--r);background:linear-gradient(135deg,rgba(59,130,246,0.08),rgba(139,92,246,0.08));border:1px solid var(--border2);padding:20px;margin-bottom:12px;position:relative;overflow:hidden;}
+.cert-card::before{content:'KAPM';position:absolute;right:-10px;top:50%;transform:translateY(-50%) rotate(90deg);font-family:'DM Serif Display',serif;font-size:60px;color:rgba(59,130,246,0.04);letter-spacing:.1em;}
+
+/* tab system */
+.tabs{display:flex;gap:2px;background:var(--surface2);border-radius:var(--r-sm);padding:3px;margin-bottom:16px;}
+.tab{flex:1;padding:7px 12px;border-radius:6px;border:none;background:none;color:var(--text2);font-size:12.5px;cursor:pointer;font-family:'Outfit',sans-serif;transition:0.15s;}
+.tab.active{background:var(--surface);color:var(--text);font-weight:500;box-shadow:0 1px 4px rgba(0,0,0,.3);}
+
+/* skill pill */
+.skill-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;background:var(--surface2);border:1px solid var(--border);border-radius:20px;font-size:12px;margin:3px;}
+.skill-pill .end-ct{font-size:10px;color:var(--gold);}
+
+/* empty state */
+.empty{padding:32px;text-align:center;color:var(--text3);}
+.empty-icon{font-size:36px;margin-bottom:10px;}
+
+/* CPD gauge */
+.cpd-ring{width:120px;height:120px;position:relative;flex-shrink:0;}
+.cpd-ring svg{width:100%;height:100%;}
+
+/* event type dot */
+.type-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+
+/* card actions bar */
+.card-actions{display:flex;gap:6px;flex-wrap:wrap;}
+
+/* notification item */
+.notif-item{display:flex;gap:10px;padding:11px 14px;border-bottom:1px solid var(--border);cursor:pointer;transition:0.15s;}
+.notif-item:hover{background:var(--surface2);}
+.notif-item.unread{background:rgba(59,130,246,0.04);}
+.notif-icon-wrap{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:15px;}
+
+/* fee display */
+.fee-display{font-family:'DM Serif Display',serif;font-size:28px;}
+</style>
+</head>
+<body>
+
+<!-- ── SIDEBAR ──────────────────────────────── -->
+<aside class="sidebar">
+  <div class="logo">
+    <div class="logo-badge">
+      <div class="logo-icon">K</div>
+      <div class="logo-text"><strong>KAPM</strong><span>Member Portal</span></div>
+    </div>
+  </div>
+
+  <div class="nav-section"><div class="nav-label">Main</div>
+    <div class="nav-item active" data-page="dashboard"><span class="nav-icon">⬡</span> Dashboard</div>
+    <div class="nav-item" data-page="profile"><span class="nav-icon">◷</span> My Profile</div>
+    <div class="nav-item" data-page="subscriptions"><span class="nav-icon">◑</span> Subscriptions</div>
+  </div>
+
+  <div class="nav-section"><div class="nav-label">Professional</div>
+    <div class="nav-item" data-page="portfolio"><span class="nav-icon">◈</span> Project Portfolio</div>
+    <div class="nav-item" data-page="events"><span class="nav-icon">📅</span> Events & Training</div>
+    <div class="nav-item" data-page="cpd"><span class="nav-icon">🏆</span> CPD Credits</div>
+    <div class="nav-item" data-page="certificates"><span class="nav-icon">📜</span> Certificates</div>
+  </div>
+
+  <div class="nav-section"><div class="nav-label">Community</div>
+    <div class="nav-item" data-page="referrals"><span class="nav-icon">⬗</span> Referrals <span class="nav-badge gold">KSh 25K</span></div>
+    <div class="nav-item" data-page="jobs"><span class="nav-icon">◫</span> Jobs Board <span class="nav-badge">4</span></div>
+    <div class="nav-item" data-page="forums"><span class="nav-icon">◎</span> Forums <span class="nav-badge">12</span></div>
+    <div class="nav-item" data-page="members"><span class="nav-icon">👥</span> Member Directory</div>
+    <div class="nav-item" data-page="resources"><span class="nav-icon">◱</span> Resource Centre</div>
+  </div>
+
+  <div class="nav-section"><div class="nav-label">Account</div>
+    <div class="nav-item" data-page="billing"><span class="nav-icon">💳</span> Billing & Payments</div>
+    <div class="nav-item" data-page="settings"><span class="nav-icon">⚙️</span> Settings</div>
+  </div>
+
+  <div class="sidebar-footer">
+    <div class="member-card-mini" id="sidebarProfile">
+      <div class="avatar-ring" id="sidebarAvatar">JM</div>
+      <div style="flex:1;min-width:0">
+        <div class="mi-name" id="sidebarName">James Mwangi</div>
+        <div class="mi-role" id="sidebarPlan">Annual Member</div>
+      </div>
+      <div class="mi-status"></div>
+    </div>
+  </div>
+</aside>
+
+<!-- ── MAIN ─────────────────────────────────── -->
+<main class="main">
+  <div class="topbar">
+    <div class="topbar-title" id="topbarTitle">Dashboard <span>Hub</span></div>
+    <div class="search-wrap">
+      <span style="color:var(--text3);font-size:13px">🔍</span>
+      <input type="text" id="globalSearch" placeholder="Search events, jobs, members…">
+    </div>
+    <div class="icon-btn" id="notifBtn" title="Notifications">
+      🔔<div class="notif-dot" id="notifDot"></div>
+    </div>
+    <div class="icon-btn" title="Quick Help">❓</div>
+    <div class="date-chip" id="liveDate"></div>
+
+    <!-- Notifications dropdown -->
+    <div class="notif-panel" id="notifPanel">
+      <div style="padding:12px 14px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center">
+        <strong style="font-size:13px">Notifications</strong>
+        <button class="btn btn-sm btn-ghost" id="markAllRead">Mark all read</button>
+      </div>
+      <div id="notifList"></div>
+      <div class="panel-foot"><a href="#" onclick="showPage('settings');return false" style="font-size:12px;color:var(--accent2)">Notification settings →</a></div>
+    </div>
+  </div>
+
+  <div class="content" id="pageContent"></div>
+</main>
+
+<!-- ── MODALS ─────────────────────────────────── -->
+
+<!-- Event Register Modal -->
+<div class="modal-overlay" id="eventModal">
+  <div class="modal-card">
+    <div class="modal-head"><h3 id="evtModalTitle">Register for Event</h3><button class="modal-close" onclick="closeModal('eventModal')">✕</button></div>
+    <div class="modal-body">
+      <div id="evtModalBody"></div>
+      <div style="margin-top:16px" class="form-group"><label>Select payment method</label>
+        <select id="evtPaymentMethod"><option>M-Pesa</option><option>PayPal</option><option>Bank Transfer</option><option>Cash (Free Event)</option></select>
+      </div>
+    </div>
+    <div class="modal-foot"><button class="btn btn-ghost" onclick="closeModal('eventModal')">Cancel</button><button class="btn btn-primary" id="evtConfirmBtn">Confirm Registration</button></div>
+  </div>
+</div>
+
+<!-- Add Project Modal -->
+<div class="modal-overlay" id="projectModal">
+  <div class="modal-card">
+    <div class="modal-head"><h3 id="projModalTitle">Add Project</h3><button class="modal-close" onclick="closeModal('projectModal')">✕</button></div>
+    <div class="modal-body">
+      <div class="form-row"><div class="form-group"><label>Project Title *</label><input id="projTitle" placeholder="e.g. Green Tower Nairobi"></div><div class="form-group"><label>Year</label><input id="projYear" type="number" value="2026"></div></div>
+      <div class="form-row"><div class="form-group"><label>Client / Employer</label><input id="projClient" placeholder="ABC Developers"></div><div class="form-group"><label>Role</label><input id="projRole" placeholder="Project Manager"></div></div>
+      <div class="form-group"><label>Description</label><textarea id="projDesc" placeholder="Brief description of the project…"></textarea></div>
+      <div class="form-row"><div class="form-group"><label>Status</label><select id="projStatus"><option>Active</option><option>Completed</option><option>On Hold</option></select></div><div class="form-group"><label>Budget (KSh)</label><input id="projBudget" type="number" placeholder="10000000"></div></div>
+      <input type="hidden" id="projEditId" value="">
+    </div>
+    <div class="modal-foot"><button class="btn btn-ghost" onclick="closeModal('projectModal')">Cancel</button><button class="btn btn-primary" id="projSaveBtn">Save Project</button></div>
+  </div>
+</div>
+
+<!-- Forum New Thread Modal -->
+<div class="modal-overlay" id="threadModal">
+  <div class="modal-card">
+    <div class="modal-head"><h3>Start New Discussion</h3><button class="modal-close" onclick="closeModal('threadModal')">✕</button></div>
+    <div class="modal-body">
+      <div class="form-group"><label>Title *</label><input id="threadTitle" placeholder="Discussion topic…"></div>
+      <div class="form-group"><label>Category</label><select id="threadCat"><option>General</option><option>Technical</option><option>Regulation</option><option>Careers</option><option>Announcements</option></select></div>
+      <div class="form-group"><label>Your Message *</label><textarea id="threadMsg" placeholder="Share your thoughts, question or insight…"></textarea></div>
+    </div>
+    <div class="modal-foot"><button class="btn btn-ghost" onclick="closeModal('threadModal')">Cancel</button><button class="btn btn-primary" id="threadPostBtn">Post Thread</button></div>
+  </div>
+</div>
+
+<!-- Apply Job Modal -->
+<div class="modal-overlay" id="jobModal">
+  <div class="modal-card">
+    <div class="modal-head"><h3 id="jobModalTitle">Apply for Position</h3><button class="modal-close" onclick="closeModal('jobModal')">✕</button></div>
+    <div class="modal-body">
+      <div id="jobModalBody"></div>
+      <div class="form-group" style="margin-top:14px"><label>Cover Note (optional)</label><textarea id="jobCoverNote" placeholder="Briefly describe why you're a great fit…"></textarea></div>
+      <div class="form-group"><label>Preferred Contact Email</label><input id="jobEmail" type="email" value="james.mwangi@kapm.or.ke"></div>
+    </div>
+    <div class="modal-foot"><button class="btn btn-ghost" onclick="closeModal('jobModal')">Cancel</button><button class="btn btn-primary" id="jobApplyBtn">Submit Application</button></div>
+  </div>
+</div>
+
+<!-- Certificate Modal -->
+<div class="modal-overlay" id="certModal">
+  <div class="modal-card">
+    <div class="modal-head"><h3>🎓 Certificate of Completion</h3><button class="modal-close" onclick="closeModal('certModal')">✕</button></div>
+    <div class="modal-body">
+      <div style="border:2px solid var(--border2);border-radius:var(--r);padding:28px;text-align:center;background:linear-gradient(135deg,rgba(59,130,246,0.05),rgba(139,92,246,0.05))">
+        <div style="font-size:36px;margin-bottom:8px">🏅</div>
+        <div style="font-family:'DM Serif Display',serif;font-size:22px;margin-bottom:6px">Certificate of Completion</div>
+        <div style="color:var(--text2);margin-bottom:12px">This certifies that</div>
+        <div style="font-family:'DM Serif Display',serif;font-size:20px;color:var(--accent2)" id="certNameDisplay"></div>
+        <div style="color:var(--text2);margin:10px 0">has successfully completed</div>
+        <div style="font-weight:600;font-size:15px;margin-bottom:12px" id="certEventDisplay"></div>
+        <div style="font-family:'DM Mono',monospace;font-size:11px;color:var(--text3)" id="certDateDisplay"></div>
+        <div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--text3);margin-top:6px" id="certCodeDisplay"></div>
+      </div>
+    </div>
+    <div class="modal-foot"><button class="btn btn-ghost" onclick="closeModal('certModal')">Close</button><button class="btn btn-primary" onclick="showToast('Certificate download started (PDF mock)','info')">📥 Download PDF</button><button class="btn btn-success" onclick="showToast('Certificate shared to LinkedIn (mock)','info')">🔗 Share</button></div>
+  </div>
+</div>
+
+<!-- Feedback Modal -->
+<div class="modal-overlay" id="feedbackModal">
+  <div class="modal-card">
+    <div class="modal-head"><h3>Event Feedback</h3><button class="modal-close" onclick="closeModal('feedbackModal')">✕</button></div>
+    <div class="modal-body">
+      <p id="feedbackEventName" style="color:var(--text2);margin-bottom:14px;font-size:13px"></p>
+      <div class="form-group"><label>Overall Rating</label>
+        <div style="display:flex;gap:6px;font-size:22px;margin-top:6px" id="starRating">
+          <span class="star" data-v="1" style="cursor:pointer">☆</span><span class="star" data-v="2" style="cursor:pointer">☆</span><span class="star" data-v="3" style="cursor:pointer">☆</span><span class="star" data-v="4" style="cursor:pointer">☆</span><span class="star" data-v="5" style="cursor:pointer">☆</span>
+        </div>
+      </div>
+      <div class="form-group"><label>What did you enjoy most?</label><textarea id="fbEnjoy" placeholder="…"></textarea></div>
+      <div class="form-group"><label>How could we improve?</label><textarea id="fbImprove" placeholder="…"></textarea></div>
+    </div>
+    <div class="modal-foot"><button class="btn btn-ghost" onclick="closeModal('feedbackModal')">Cancel</button><button class="btn btn-primary" id="submitFbBtn">Submit Feedback</button></div>
+  </div>
+</div>
+
+<!-- Upgrade Modal -->
+<div class="modal-overlay" id="upgradeModal">
+  <div class="modal-card">
+    <div class="modal-head"><h3>Upgrade Membership</h3><button class="modal-close" onclick="closeModal('upgradeModal')">✕</button></div>
+    <div class="modal-body">
+      <div class="grid-2">
+        <div style="border:2px solid var(--border);border-radius:var(--r);padding:16px;cursor:pointer" class="plan-card" data-plan="Annual" onclick="selectPlan(this,'Annual',5000)">
+          <div style="font-weight:600">Annual</div>
+          <div class="fee-display">KSh 5,000</div>
+          <div style="font-size:11px;color:var(--text3)">/year</div>
+          <ul style="margin-top:10px;margin-left:14px;font-size:12px;color:var(--text2)"><li>Full CPD access</li><li>Certificate issuance</li><li>KSh 2,500 referral commission</li><li>10% event discount</li></ul>
+        </div>
+        <div style="border:2px solid var(--accent);border-radius:var(--r);padding:16px;cursor:pointer;background:rgba(59,130,246,0.05)" class="plan-card" data-plan="Premium" onclick="selectPlan(this,'Premium',12000)">
+          <div style="font-weight:600;color:var(--accent2)">Premium ⭐</div>
+          <div class="fee-display">KSh 12,000</div>
+          <div style="font-size:11px;color:var(--text3)">/year</div>
+          <ul style="margin-top:10px;margin-left:14px;font-size:12px;color:var(--text2)"><li>All Annual benefits</li><li>Priority job listing</li><li>KSh 5,000 referral commission</li><li>25% event discount</li><li>Dedicated support</li></ul>
+        </div>
+      </div>
+      <div style="margin-top:14px" class="form-group"><label>Payment Method</label><select id="upgPayment"><option>M-Pesa</option><option>PayPal</option><option>Bank Transfer</option></select></div>
+    </div>
+    <div class="modal-foot"><button class="btn btn-ghost" onclick="closeModal('upgradeModal')">Cancel</button><button class="btn btn-primary" id="upgConfirmBtn">Confirm Upgrade</button></div>
+  </div>
+</div>
+
+<!-- Toast container -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+// ═══════════════════════════════════════════════════════
+//  DATA STORE
+// ═══════════════════════════════════════════════════════
+let currentMember = {
+  id:1001, name:"James Mwangi", email:"james.mwangi@kapm.or.ke", phone:"+254 712 345 678",
+  idNumber:"12345678", profession:"Construction Project Manager", company:"Urban Developers Ltd",
+  plan:"Annual", planExp:"15 Dec 2026", status:"active", joined:"Jan 2025",
+  referralCode:"JAMES2026", referralsCount:12, earnings:25000, pendingReferrals:2,
+  cpdEarned:24, cpdRequired:30,
+  avatar:"JM",
+  portfolio:[
+    {id:1,title:"Green Tower Project",client:"EcoHomes Ltd",role:"Lead PM",desc:"Sustainable 24-storey residential development using green building principles",year:2025,status:"Active",budget:450000000,team:28},
+    {id:2,title:"Nairobi Metro Extension Phase 2",client:"Kenya Urban Roads",role:"Site Manager",desc:"Infrastructure extension — 12.4 km dual carriageway and drainage",year:2024,status:"Completed",budget:1200000000,team:55}
+  ],
+  registeredEvents:[
+    {id:1,name:"CPD Seminar — Project Risk",date:"12 Apr 2026",completed:true,cpdPoints:4,feedbackGiven:false,certCode:"KAPM-CPD-2026-001"},
+    {id:2,name:"Construction Law Workshop",date:"15 Feb 2026",completed:true,cpdPoints:8,feedbackGiven:true,certCode:"KAPM-CPD-2026-002"},
+    {id:3,name:"Annual KAPM Conference 2025",date:"05 Nov 2025",completed:true,cpdPoints:12,feedbackGiven:true,certCode:"KAPM-CONF-2025-001"}
+  ],
+  certificates:[
+    {id:1,name:"Project Management Professional Certificate",issueDate:"15 Mar 2025",expiryDate:"15 Mar 2027",code:"KAPM-PMP-2025-001",type:"Professional"},
+    {id:2,name:"CPD Seminar — Risk Management",issueDate:"12 Apr 2026",expiryDate:null,code:"KAPM-CPD-2026-001",type:"CPD"},
+    {id:3,name:"Construction Law Workshop",issueDate:"15 Feb 2026",expiryDate:null,code:"KAPM-CPD-2026-002",type:"CPD"}
+  ],
+  skills:["Project Planning","Risk Management","Stakeholder Engagement","Budget Control","Contract Management"],
+  endorsements:{"Project Planning":12,"Risk Management":8,"Contract Management":5},
+  paymentHistory:[
+    {id:1,date:"01 Jan 2025",desc:"Annual Subscription 2025",amount:5000,status:"Paid",method:"M-PESA",ref:"MP25001"},
+    {id:2,date:"15 Dec 2024",desc:"Annual Subscription 2024",amount:5000,status:"Paid",method:"Bank Transfer",ref:"BT24002"},
+    {id:3,date:"10 May 2025",desc:"Construction Law Workshop",amount:1500,status:"Paid",method:"M-PESA",ref:"MP25025"}
+  ],
+  settings:{emailNotif:true,smsNotif:false,eventUpdates:true,newsletter:true,profileVisible:true,twoFA:false}
+};
+
+let upcomingEvents = [
+  {id:1,name:"CPD Seminar — Project Risk",date:"12 Apr 2026",type:"Seminar",price:0,label:"Free",capacity:84,attending:47,registered:true,virtual:true,trainer:"Dr. A. Otieno",cpdPoints:4,location:"Zoom"},
+  {id:2,name:"Construction Law Workshop",date:"19 Apr 2026",type:"Workshop",price:1500,label:"KSh 1,500",capacity:47,attending:31,registered:false,virtual:false,trainer:"Adv. K. Mutua",cpdPoints:6,location:"Nairobi Serena"},
+  {id:3,name:"Annual KAPM Conference 2026",date:"03 May 2026",type:"Conference",price:5000,label:"KSh 5,000",capacity:231,attending:118,registered:false,virtual:false,trainer:"Various Speakers",cpdPoints:12,location:"KICC Nairobi"},
+  {id:4,name:"BIM & Digital Construction Masterclass",date:"17 May 2026",type:"Training",price:3500,label:"KSh 3,500",capacity:30,attending:22,registered:false,virtual:true,trainer:"Eng. F. Mwenda",cpdPoints:8,location:"Zoom"},
+  {id:5,name:"Quantity Surveying Refresher",date:"01 Jun 2026",type:"Training",price:2000,label:"KSh 2,000",capacity:60,attending:14,registered:false,virtual:false,trainer:"QS. M. Kamau",cpdPoints:6,location:"Mombasa Continental"}
+];
+
+let jobsList = [
+  {id:1,title:"Senior Project Manager",company:"Apex Builders Ltd",type:"Full-time",location:"Nairobi",posted:"2 days ago",salary:"KSh 180,000–220,000",desc:"Lead large-scale construction projects from inception to handover.",applied:false,deadline:"30 Apr 2026"},
+  {id:2,title:"Quantity Surveyor",company:"Kenya Power & Lighting",type:"Contract",location:"Remote",posted:"5 days ago",salary:"KSh 90,000–120,000",desc:"Cost planning and valuation for infrastructure rollout projects.",applied:false,deadline:"25 Apr 2026"},
+  {id:3,title:"Site Engineer",company:"BuildRight Ltd",type:"Full-time",location:"Mombasa",posted:"1 week ago",salary:"KSh 80,000–100,000",desc:"Manage day-to-day site operations for residential developments.",applied:false,deadline:"10 May 2026"},
+  {id:4,title:"Construction Project Consultant",company:"Nairobi Metro Authority",type:"Part-time",location:"Nairobi",posted:"3 days ago",salary:"KSh 60,000/month",desc:"Provide advisory services for urban infrastructure planning.",applied:true,deadline:"20 Apr 2026"}
+];
+
+let forumThreads = [
+  {id:1,title:"Best practices for BOQ preparation in 2026",cat:"Technical",replies:23,views:412,lastPost:"2h ago",author:"Alice K.",pinned:true},
+  {id:2,title:"NCA registration requirements — what's changed?",cat:"Regulation",replies:18,views:289,lastPost:"4h ago",author:"David N.",pinned:false},
+  {id:3,title:"Recommended CPD courses for PMs this year",cat:"Careers",replies:11,views:174,lastPost:"1d ago",author:"Grace O.",pinned:false},
+  {id:4,title:"M-Pesa payment integration on construction sites",cat:"General",replies:7,views:88,lastPost:"2d ago",author:"Samuel K.",pinned:false},
+  {id:5,title:"KAPM Conference 2026 — who's attending?",cat:"Announcements",replies:34,views:601,lastPost:"30m ago",author:"KAPM Admin",pinned:true}
+];
+
+let resources = [
+  {id:1,name:"NCA Registration Guide 2026",type:"PDF",size:"2.4 MB",downloads:347,cat:"Regulation",date:"Jan 2026"},
+  {id:2,name:"Standard BOQ Template",type:"XLSX",size:"1.1 MB",downloads:892,cat:"Templates",date:"Mar 2025"},
+  {id:3,name:"Project Risk Register Template",type:"DOCX",size:"0.8 MB",downloads:245,cat:"Templates",date:"Feb 2026"},
+  {id:4,name:"Construction Law Handbook Kenya",type:"PDF",size:"5.2 MB",downloads:134,cat:"Legal",date:"2024"},
+  {id:5,name:"KAPM Code of Ethics",type:"PDF",size:"0.4 MB",downloads:512,cat:"Ethics",date:"2025"},
+  {id:6,name:"Project Schedule Template (MS Project)",type:"MPP",size:"0.6 MB",downloads:178,cat:"Templates",date:"Jan 2026"}
+];
+
+let allMembers = [
+  {id:1,name:"Alice Kipchoge",role:"Senior Project Manager",company:"Apex Construction",skills:["Risk","PM","BOQ"],endorsed:true,plan:"Premium"},
+  {id:2,name:"David Njoroge",role:"Quantity Surveyor",company:"Kenya Power",skills:["QS","Estimating","Contracts"],endorsed:true,plan:"Annual"},
+  {id:3,name:"Grace Omondi",role:"Construction Manager",company:"BuildRight Ltd",skills:["Supervision","QA/QC","Safety"],endorsed:false,plan:"Annual"},
+  {id:4,name:"Samuel Kariuki",role:"Portfolio Manager",company:"Urban Developers",skills:["Planning","Scheduling","Reporting"],endorsed:true,plan:"Premium"},
+  {id:5,name:"Faith Wambui",role:"Site Engineer",company:"Nairobi Metro Authority",skills:["Structural","AutoCAD","BIM"],endorsed:false,plan:"Monthly"},
+  {id:6,name:"Kevin Otieno",role:"Contract Administrator",company:"Nairobi County",skills:["Contracts","Legal","Claims"],endorsed:true,plan:"Annual"}
+];
+
+let referralHistory = [
+  {name:"John Kamau",plan:"Annual",date:"15 Mar 2026",status:"Paid",reward:2500},
+  {name:"Mary Wanjiku",plan:"Monthly",date:"02 Apr 2026",status:"Paid",reward:500},
+  {name:"Peter Mutua",plan:"Annual",date:"10 Apr 2026",status:"Pending",reward:2500},
+  {name:"Lilian Achieng",plan:"Annual",date:"11 Apr 2026",status:"Pending",reward:2500}
+];
+
+let notifications = [
+  {id:1,text:"Your subscription renews in 30 days",read:false,type:"reminder",icon:"📅",time:"2h ago"},
+  {id:2,text:"You earned KSh 2,500 from John Kamau's referral!",read:false,type:"reward",icon:"🎉",time:"4h ago"},
+  {id:3,text:"New event: BIM Masterclass — Register now",read:false,type:"event",icon:"📢",time:"1d ago"},
+  {id:4,text:"CPD credits update: 24/30 credits earned",read:true,type:"cpd",icon:"🏆",time:"2d ago"},
+  {id:5,text:"Peter Mutua signed up using your referral link",read:false,type:"referral",icon:"⬗",time:"3h ago"}
+];
+
+let currentPage = "dashboard";
+let selectedFeedbackEvent = null;
+let selectedRating = 0;
+let selectedUpgradePlan = {plan:"Annual",amount:5000};
+
+// ═══════════════════════════════════════════════════════
+//  UTILITIES
+// ═══════════════════════════════════════════════════════
+function showToast(msg,type="success"){
+  const tc = document.getElementById("toastContainer");
+  const t = document.createElement("div");
+  t.className = `toast ${type}`;
+  const icon = type==="success"?"✅":type==="error"?"❌":"ℹ️";
+  t.innerHTML = `<span>${icon}</span><span>${msg}</span>`;
+  tc.appendChild(t);
+  setTimeout(()=>{t.style.opacity="0";t.style.transition="opacity .3s";setTimeout(()=>t.remove(),300);},3200);
+}
+function openModal(id){document.getElementById(id).classList.add("open");}
+function closeModal(id){document.getElementById(id).classList.remove("open");}
+function fmt(n){return Number(n).toLocaleString("en-KE");}
+function initials(name){return name.split(" ").map(n=>n[0]).join("").toUpperCase();}
+function avatarColor(name){const colors=["linear-gradient(135deg,#10b981,#3b82f6)","linear-gradient(135deg,#8b5cf6,#3b82f6)","linear-gradient(135deg,#f59e0b,#ef4444)","linear-gradient(135deg,#06b6d4,#10b981)"];const i=name.charCodeAt(0)%colors.length;return colors[i];}
+
+// ═══════════════════════════════════════════════════════
+//  NAVIGATION
+// ═══════════════════════════════════════════════════════
+function showPage(page){
+  currentPage = page;
+  const titles = {dashboard:"Dashboard",profile:"My Profile",subscriptions:"Subscriptions",portfolio:"Project Portfolio",events:"Events & Training",cpd:"CPD Credits",certificates:"Certificates",referrals:"Referral Programme",jobs:"Jobs Board",forums:"Discussion Forums",members:"Member Directory",resources:"Resource Centre",billing:"Billing & Payments",settings:"Settings"};
+  document.getElementById("topbarTitle").innerHTML = `${titles[page]||page} <span>Hub</span>`;
+  document.querySelectorAll(".nav-item").forEach(n=>n.classList.remove("active"));
+  const activeNav = document.querySelector(`.nav-item[data-page="${page}"]`);
+  if(activeNav) activeNav.classList.add("active");
+  const pc = document.getElementById("pageContent");
+  pc.innerHTML = "";
+  switch(page){
+    case "dashboard":     pc.innerHTML = renderDashboard(); populateDashboard(); break;
+    case "profile":       pc.innerHTML = renderProfile(); break;
+    case "subscriptions": pc.innerHTML = renderSubscriptions(); break;
+    case "portfolio":     pc.innerHTML = renderPortfolio(); populatePortfolio(); break;
+    case "events":        pc.innerHTML = renderEvents(); populateEvents(); break;
+    case "cpd":           pc.innerHTML = renderCPD(); populateCPD(); break;
+    case "certificates":  pc.innerHTML = renderCertificates(); populateCertificates(); break;
+    case "referrals":     pc.innerHTML = renderReferrals(); populateReferrals(); break;
+    case "jobs":          pc.innerHTML = renderJobs(); populateJobs(); break;
+    case "forums":        pc.innerHTML = renderForums(); populateForums(); break;
+    case "members":       pc.innerHTML = renderMembers(); populateMembers(); break;
+    case "resources":     pc.innerHTML = renderResources(); populateResources(); break;
+    case "billing":       pc.innerHTML = renderBilling(); populateBilling(); break;
+    case "settings":      pc.innerHTML = renderSettings(); populateSettings(); break;
+  }
+}
+window.showPage = showPage;
+
+// ═══════════════════════════════════════════════════════
+//  DASHBOARD
+// ═══════════════════════════════════════════════════════
+function renderDashboard(){
+  const cpdPct = Math.round((currentMember.cpdEarned/currentMember.cpdRequired)*100);
+  const subDays = 252;
+  return `
+  <div class="stats-grid">
+    <div class="stat-card" style="--card-glow:rgba(59,130,246,0.08)">
+      <span class="stat-icon">⬗</span>
+      <div class="stat-val">${currentMember.referralsCount}</div>
+      <div class="stat-lbl">Total Referrals</div>
+      <div class="stat-delta">↑ +2 this month</div>
+    </div>
+    <div class="stat-card" style="--card-glow:rgba(16,185,129,0.08)">
+      <span class="stat-icon">💰</span>
+      <div class="stat-val" style="color:var(--green)">KSh ${fmt(currentMember.earnings)}</div>
+      <div class="stat-lbl">Referral Earnings</div>
+      <div class="stat-delta">↑ KSh 3,000 pending</div>
+    </div>
+    <div class="stat-card" style="--card-glow:rgba(245,158,11,0.08)">
+      <span class="stat-icon">🏆</span>
+      <div class="stat-val">${currentMember.cpdEarned}/${currentMember.cpdRequired}</div>
+      <div class="stat-lbl">CPD Credits</div>
+      <div class="progress-wrap" style="margin-top:8px"><div class="progress-bar gold" style="width:${cpdPct}%"></div></div>
+    </div>
+    <div class="stat-card" style="--card-glow:rgba(139,92,246,0.08)">
+      <span class="stat-icon">📅</span>
+      <div class="stat-val" style="color:var(--purple)">${subDays}</div>
+      <div class="stat-lbl">Days Until Renewal</div>
+      <div class="stat-delta" style="color:var(--text3)">${currentMember.planExp}</div>
+    </div>
+  </div>
+
+  <div class="grid-lg">
+    <div>
+      <div class="panel">
+        <div class="panel-header"><div class="panel-title">📅 Upcoming Events</div><button class="btn btn-ghost btn-sm" onclick="showPage('events')">View all →</button></div>
+        <div class="panel-body np" id="dashEvents"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-header"><div class="panel-title">◫ Open Positions</div><button class="btn btn-ghost btn-sm" onclick="showPage('jobs')">All jobs →</button></div>
+        <div class="panel-body np" id="dashJobs"></div>
+      </div>
+    </div>
+    <div>
+      <div class="panel">
+        <div class="panel-header"><div class="panel-title">⬗ Referral Snapshot</div></div>
+        <div class="panel-body">
+          <div style="display:flex;justify-content:space-between;margin-bottom:10px">
+            <div><div style="font-size:11px;color:var(--text2)">Your link</div><div class="ref-link-box" style="margin-top:4px;font-size:11px">https://kapm.or.ke/ref/${currentMember.referralCode}</div></div>
+          </div>
+          <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="copyReferralLink()">📋 Copy Referral Link</button>
+          <div style="margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:8px">
+            <div style="background:var(--surface2);border-radius:var(--r-sm);padding:10px;text-align:center"><div style="font-family:'DM Serif Display',serif;font-size:22px;color:var(--green)">${currentMember.referralsCount}</div><div style="font-size:10px;color:var(--text3)">Successful</div></div>
+            <div style="background:var(--surface2);border-radius:var(--r-sm);padding:10px;text-align:center"><div style="font-family:'DM Serif Display',serif;font-size:22px;color:var(--gold)">${currentMember.pendingReferrals}</div><div style="font-size:10px;color:var(--text3)">Pending</div></div>
+          </div>
+          <div style="margin-top:10px;text-align:center"><button class="btn btn-ghost btn-sm" onclick="showPage('referrals')">Full referral history →</button></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-header"><div class="panel-title">🔔 Notifications</div><span class="badge blue" id="dashNotifCount"></span></div>
+        <div class="panel-body np" id="dashNotifs"></div>
+        <div class="panel-foot"><button class="btn btn-ghost btn-sm" onclick="toggleNotifPanel()">View all notifications</button></div>
+      </div>
+    </div>
+  </div>`;
+}
+function populateDashboard(){
+  // events
+  const de = document.getElementById("dashEvents");
+  if(de) de.innerHTML = upcomingEvents.slice(0,3).map(e=>`
+    <div class="row-item" style="padding:11px 18px">
+      <div class="row-icon" style="background:rgba(59,130,246,0.1);color:var(--accent2)">📅</div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;font-weight:500">${e.name}</div>
+        <div style="font-size:11px;color:var(--text3)">${e.date} · ${e.type} · ${e.virtual?'🌐 Virtual':'📍 '+e.location}</div>
+      </div>
+      ${e.registered?`<span class="badge green">Registered ✓</span>`:`<button class="btn btn-primary btn-sm" onclick="openEventModal(${e.id})">Register</button>`}
+    </div>`).join("");
+
+  // jobs
+  const dj = document.getElementById("dashJobs");
+  if(dj) dj.innerHTML = jobsList.slice(0,2).map(j=>`
+    <div class="row-item" style="padding:11px 18px">
+      <div class="row-icon" style="background:rgba(16,185,129,0.1);color:var(--green)">◫</div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;font-weight:500">${j.title}</div>
+        <div style="font-size:11px;color:var(--text3)">${j.company} · ${j.type} · ${j.location}</div>
+      </div>
+      ${j.applied?`<span class="badge green">Applied</span>`:`<button class="btn btn-ghost btn-sm" onclick="openJobModal(${j.id})">Apply</button>`}
+    </div>`).join("");
+
+  // notifications
+  const dn = document.getElementById("dashNotifs");
+  const unread = notifications.filter(n=>!n.read);
+  document.getElementById("dashNotifCount").textContent = `${unread.length} unread`;
+  if(dn) dn.innerHTML = notifications.slice(0,4).map(n=>`
+    <div class="row-item ${n.read?'':'notif-unread'}" style="padding:10px 18px">
+      <span style="font-size:16px">${n.icon}</span>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:12px;${n.read?'color:var(--text2)':''}">${n.text}</div>
+        <div style="font-size:10px;color:var(--text3)">${n.time}</div>
+      </div>
+    </div>`).join("");
+}
+
+// ═══════════════════════════════════════════════════════
+//  PROFILE
+// ═══════════════════════════════════════════════════════
+function renderProfile(){
+  const m = currentMember;
+  const cpdPct = Math.round((m.cpdEarned/m.cpdRequired)*100);
+  return `
+  <div class="grid-lg">
+    <div>
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <div style="display:flex;align-items:center;gap:12px">
+              <div class="avatar" style="width:56px;height:56px;font-size:18px;background:${avatarColor(m.name)}">${m.avatar}</div>
+              <div>
+                <div style="font-family:'DM Serif Display',serif;font-size:20px">${m.name}</div>
+                <div style="font-size:12px;color:var(--text3)">${m.profession} · ${m.company}</div>
+                <span class="badge green" style="margin-top:4px">● Active ${m.plan} Member</span>
+              </div>
+            </div>
+          </div>
+          <button class="btn btn-ghost" onclick="toggleProfileEdit()">✏️ Edit</button>
+        </div>
+        <div class="panel-body" id="profileDisplay">
+          <div class="form-row3">
+            <div><label>Full Name</label><div style="font-size:13px;margin-top:4px">${m.name}</div></div>
+            <div><label>Email</label><div style="font-size:13px;margin-top:4px">${m.email}</div></div>
+            <div><label>Phone</label><div style="font-size:13px;margin-top:4px">${m.phone}</div></div>
+          </div>
+          <div class="form-row3" style="margin-top:12px">
+            <div><label>ID Number</label><div style="font-size:13px;margin-top:4px">${m.idNumber}</div></div>
+            <div><label>Profession</label><div style="font-size:13px;margin-top:4px">${m.profession}</div></div>
+            <div><label>Company</label><div style="font-size:13px;margin-top:4px">${m.company}</div></div>
+          </div>
+          <div style="margin-top:12px"><label>Member Since</label><div style="font-size:13px;margin-top:4px">${m.joined}</div></div>
+        </div>
+        <div class="panel-body" id="profileEdit" style="display:none">
+          <div class="form-row"><div class="form-group"><label>Full Name</label><input id="peName" value="${m.name}"></div><div class="form-group"><label>Phone</label><input id="pePhone" value="${m.phone}"></div></div>
+          <div class="form-row"><div class="form-group"><label>Email</label><input id="peEmail" value="${m.email}"></div><div class="form-group"><label>ID Number</label><input id="peID" value="${m.idNumber}"></div></div>
+          <div class="form-row"><div class="form-group"><label>Profession</label><input id="pePro" value="${m.profession}"></div><div class="form-group"><label>Company</label><input id="peCo" value="${m.company}"></div></div>
+          <button class="btn btn-primary" onclick="saveProfile()">💾 Save Profile</button>
+          <button class="btn btn-ghost" onclick="toggleProfileEdit()" style="margin-left:6px">Cancel</button>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-header"><div class="panel-title">Skills & Endorsements</div><button class="btn btn-primary btn-sm" onclick="addSkillPrompt()">+ Add Skill</button></div>
+        <div class="panel-body" id="skillsPanel"></div>
+      </div>
+    </div>
+    <div>
+      <div class="panel">
+        <div class="panel-header"><div class="panel-title">Membership Status</div></div>
+        <div class="panel-body">
+          <div style="text-align:center;padding:10px 0">
+            <div class="fee-display" style="color:var(--accent2)">${m.plan}</div>
+            <div style="color:var(--text3);font-size:12px;margin-top:4px">Active Member</div>
+            <span class="badge green" style="margin-top:8px;font-size:12px">● Valid until ${m.planExp}</span>
+          </div>
+          <div style="margin-top:14px">
+            <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text2);margin-bottom:4px"><span>CPD Progress</span><span>${m.cpdEarned}/${m.cpdRequired} credits</span></div>
+            <div class="progress-wrap"><div class="progress-bar gold" style="width:${cpdPct}%"></div></div>
+          </div>
+          <div style="margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center">
+            <div style="background:var(--surface2);border-radius:var(--r-sm);padding:10px"><div style="font-family:'DM Serif Display',serif;font-size:20px">${m.referralsCount}</div><div style="font-size:10px;color:var(--text3)">Referrals</div></div>
+            <div style="background:var(--surface2);border-radius:var(--r-sm);padding:10px"><div style="font-family:'DM Serif Display',serif;font-size:20px">${m.certificates.length}</div><div style="font-size:10px;color:var(--text3)">Certificates</div></div>
+          </div>
+          <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:14px" onclick="openModal('upgradeModal')">⬆️ Upgrade Membership</button>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-header"><div class="panel-title">Quick Actions</div></div>
+        <div class="panel-body" style="display:flex;flex-direction:column;gap:8px">
+          <button class="btn btn-ghost" style="justify-content:flex-start" onclick="showPage('portfolio')">◈ Manage Portfolio</button>
+          <button class="btn btn-ghost" style="justify-content:flex-start" onclick="showPage('referrals')">⬗ View Referral Earnings</button>
+          <button class="btn btn-ghost" style="justify-content:flex-start" onclick="showPage('certificates')">📜 Download Certificates</button>
+          <button class="btn btn-ghost" style="justify-content:flex-start" onclick="showPage('billing')">💳 Payment History</button>
+          <button class="btn btn-danger" style="justify-content:flex-start" onclick="showToast('Password reset email sent','info')">🔒 Change Password</button>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+function toggleProfileEdit(){
+  const d=document.getElementById("profileDisplay"),e=document.getElementById("profileEdit");
+  if(d.style.display==="none"){d.style.display="";e.style.display="none";}else{d.style.display="none";e.style.display="";}
+}
+function saveProfile(){
+  currentMember.name=document.getElementById("peName").value;
+  currentMember.phone=document.getElementById("pePhone").value;
+  currentMember.email=document.getElementById("peEmail").value;
+  currentMember.idNumber=document.getElementById("peID").value;
+  currentMember.profession=document.getElementById("pePro").value;
+  currentMember.company=document.getElementById("peCo").value;
+  currentMember.avatar=initials(currentMember.name);
+  updateSidebarProfile();
+  showPage("profile");
+  showToast("Profile updated successfully ✓");
+}
+function updateSidebarProfile(){
+  document.getElementById("sidebarAvatar").textContent=currentMember.avatar;
+  document.getElementById("sidebarName").textContent=currentMember.name;
+  document.getElementById("sidebarPlan").textContent=currentMember.plan+" Member";
+}
+function addSkillPrompt(){
+  const sk = prompt("Enter skill name:");
+  if(sk&&!currentMember.skills.includes(sk)){currentMember.skills.push(sk);populateSkills();showToast("Skill added: "+sk);}
+}
+function populateSkills(){
+  const sp=document.getElementById("skillsPanel");
+  if(!sp)return;
+  sp.innerHTML=currentMember.skills.map(s=>`<span class="skill-pill">${s} <span class="end-ct">${currentMember.endorsements[s]?currentMember.endorsements[s]+" ✓":""}</span></span>`).join("")+`<div style="margin-top:10px;font-size:11px;color:var(--text3)">Click a colleague's profile to endorse their skills.</div>`;
+}
+
+// ═══════════════════════════════════════════════════════
+//  SUBSCRIPTIONS
+// ═══════════════════════════════════════════════════════
+function renderSubscriptions(){
+  return `
+  <div class="stats-grid col3">
+    <div class="stat-card"><span class="stat-icon">📋</span><div class="stat-val">${currentMember.plan}</div><div class="stat-lbl">Current Plan</div></div>
+    <div class="stat-card"><span class="stat-icon">📅</span><div class="stat-val" style="font-size:18px">${currentMember.planExp}</div><div class="stat-lbl">Renewal Date</div></div>
+    <div class="stat-card"><span class="stat-icon">🟢</span><div class="stat-val"><span class="badge green">Active</span></div><div class="stat-lbl">Status</div></div>
+  </div>
+  <div class="grid-2">
+    <div class="panel">
+      <div class="panel-header"><div class="panel-title">Current Subscription</div></div>
+      <div class="panel-body">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)">
+          <span style="color:var(--text2);font-size:13px">Plan</span><strong>${currentMember.plan}</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)">
+          <span style="color:var(--text2);font-size:13px">Annual Fee</span><strong>KSh 5,000</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)">
+          <span style="color:var(--text2);font-size:13px">Renewal</span><strong>${currentMember.planExp}</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0">
+          <span style="color:var(--text2);font-size:13px">Auto-Renew</span><strong>On</strong>
+        </div>
+        <div style="margin-top:14px;display:flex;gap:8px">
+          <button class="btn btn-primary" onclick="showToast('Renewal confirmation sent to your email','info')">🔄 Renew Now</button>
+          <button class="btn btn-ghost" onclick="openModal('upgradeModal')">⬆️ Upgrade</button>
+        </div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-header"><div class="panel-title">Plan Benefits</div></div>
+      <div class="panel-body">
+        <div style="display:flex;flex-direction:column;gap:8px">
+          ${[["✓","CPD Programme Access","Full"],["✓","Event Registration Discount","10%"],["✓","Member Directory Access","Unlimited"],["✓","Job Board","Priority"],["✓","Certificate Issuance","Included"],["✓","Referral Commission","KSh 2,500/referral"],["✓","Resource Centre","Full Access"],["✗","Virtual Event Recording","Premium only"],["✗","Dedicated Support","Premium only"]].map(([icon,label,val])=>`
+          <div style="display:flex;justify-content:space-between;font-size:12.5px;padding:5px 0;border-bottom:1px solid var(--border)">
+            <span style="color:${icon==="✓"?"var(--green)":"var(--text3)"};">${icon} ${label}</span>
+            <span style="color:var(--text2)">${val}</span>
+          </div>`).join("")}
+        </div>
+        <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:14px" onclick="openModal('upgradeModal')">⭐ Upgrade to Premium</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+// ═══════════════════════════════════════════════════════
+//  PORTFOLIO
+// ═══════════════════════════════════════════════════════
+function renderPortfolio(){
+  return `
+  <div class="stats-grid col3">
+    <div class="stat-card"><span class="stat-icon">◈</span><div class="stat-val">${currentMember.portfolio.length}</div><div class="stat-lbl">Total Projects</div></div>
+    <div class="stat-card"><span class="stat-icon">🟢</span><div class="stat-val">${currentMember.portfolio.filter(p=>p.status==="Active").length}</div><div class="stat-lbl">Active</div></div>
+    <div class="stat-card"><span class="stat-icon">✅</span><div class="stat-val">${currentMember.portfolio.filter(p=>p.status==="Completed").length}</div><div class="stat-lbl">Completed</div></div>
+  </div>
+  <div class="panel">
+    <div class="panel-header"><div class="panel-title">My Project Portfolio</div><button class="btn btn-primary" onclick="openAddProject()">+ Add Project</button></div>
+    <div class="panel-body np" id="portfolioList"></div>
+  </div>`;
+}
+function populatePortfolio(){
+  const pl=document.getElementById("portfolioList");
+  if(!pl)return;
+  if(!currentMember.portfolio.length){pl.innerHTML=`<div class="empty"><div class="empty-icon">◈</div><div>No projects yet — showcase your work</div></div>`;return;}
+  pl.innerHTML=currentMember.portfolio.map(p=>`
+    <div style="padding:16px 18px;border-bottom:1px solid var(--border)">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+        <div style="flex:1">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
+            <strong style="font-size:14px">${p.title}</strong>
+            <span class="badge ${p.status==='Active'?'green':'blue'}">${p.status}</span>
+          </div>
+          <div style="font-size:12px;color:var(--text3);margin-bottom:6px">${p.role} · ${p.client} · ${p.year}</div>
+          <div style="font-size:12.5px;color:var(--text2)">${p.desc}</div>
+          <div style="margin-top:8px;font-size:11px;color:var(--text3)">Budget: KSh ${fmt(p.budget)} · Team: ${p.team} members</div>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-ghost btn-sm" onclick="openEditProject(${p.id})">✏️ Edit</button>
+          <button class="btn btn-danger btn-sm" onclick="deleteProject(${p.id})">🗑</button>
+        </div>
+      </div>
+    </div>`).join("");
+}
+function openAddProject(){document.getElementById("projModalTitle").textContent="Add Project";document.getElementById("projEditId").value="";["projTitle","projClient","projRole","projDesc","projBudget"].forEach(id=>document.getElementById(id).value="");document.getElementById("projYear").value="2026";openModal("projectModal");}
+function openEditProject(id){
+  const p=currentMember.portfolio.find(x=>x.id===id);if(!p)return;
+  document.getElementById("projModalTitle").textContent="Edit Project";
+  document.getElementById("projEditId").value=id;
+  document.getElementById("projTitle").value=p.title;
+  document.getElementById("projClient").value=p.client;
+  document.getElementById("projRole").value=p.role;
+  document.getElementById("projDesc").value=p.desc;
+  document.getElementById("projYear").value=p.year;
+  document.getElementById("projStatus").value=p.status;
+  document.getElementById("projBudget").value=p.budget;
+  openModal("projectModal");
+}
+function deleteProject(id){if(confirm("Remove this project from your portfolio?")){currentMember.portfolio=currentMember.portfolio.filter(p=>p.id!==id);populatePortfolio();showToast("Project removed");}}
+document.getElementById("projSaveBtn").onclick=function(){
+  const title=document.getElementById("projTitle").value.trim();
+  if(!title){showToast("Project title is required","error");return;}
+  const editId=document.getElementById("projEditId").value;
+  const proj={id:editId?Number(editId):Date.now(),title,client:document.getElementById("projClient").value,role:document.getElementById("projRole").value,desc:document.getElementById("projDesc").value,year:Number(document.getElementById("projYear").value)||2026,status:document.getElementById("projStatus").value,budget:Number(document.getElementById("projBudget").value)||0,team:10};
+  if(editId){const idx=currentMember.portfolio.findIndex(p=>p.id===Number(editId));currentMember.portfolio[idx]=proj;}else{currentMember.portfolio.push(proj);}
+  closeModal("projectModal");populatePortfolio();showToast(editId?"Project updated":"Project added ✓");
+};
+
+// ═══════════════════════════════════════════════════════
+//  EVENTS
+// ═══════════════════════════════════════════════════════
+function renderEvents(){
+  return `
+  <div class="stats-grid">
+    <div class="stat-card"><span class="stat-icon">📅</span><div class="stat-val">${upcomingEvents.length}</div><div class="stat-lbl">Upcoming Events</div></div>
+    <div class="stat-card"><span class="stat-icon">✅</span><div class="stat-val">${currentMember.registeredEvents.length}</div><div class="stat-lbl">Events Attended</div></div>
+    <div class="stat-card"><span class="stat-icon">🏆</span><div class="stat-val">${currentMember.registeredEvents.reduce((a,e)=>a+e.cpdPoints,0)}</div><div class="stat-lbl">CPD Points from Events</div></div>
+    <div class="stat-card"><span class="stat-icon">📜</span><div class="stat-val">${currentMember.registeredEvents.filter(e=>e.completed).length}</div><div class="stat-lbl">Certificates Earned</div></div>
+  </div>
+  <div class="tabs" id="eventTabs">
+    <button class="tab active" onclick="switchEventTab('upcoming',this)">Upcoming Events</button>
+    <button class="tab" onclick="switchEventTab('registered',this)">My Registrations</button>
+    <button class="tab" onclick="switchEventTab('past',this)">History</button>
+  </div>
+  <div id="eventsContent"></div>`;
+}
+function populateEvents(){switchEventTab("upcoming",document.querySelector("#eventTabs .tab"));}
+function switchEventTab(tab, btn){
+  document.querySelectorAll("#eventTabs .tab").forEach(t=>t.classList.remove("active"));
+  if(btn)btn.classList.add("active");
+  const c=document.getElementById("eventsContent");
+  if(tab==="upcoming"){
+    c.innerHTML=`<div class="panel"><div class="panel-body np">${upcomingEvents.map(e=>`
+      <div style="padding:16px 18px;border-bottom:1px solid var(--border)">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+          <div style="flex:1">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
+              <strong style="font-size:14px">${e.name}</strong>
+              <span class="badge ${e.virtual?'blue':'teal'}">${e.virtual?'🌐 Virtual':'📍 In-Person'}</span>
+              <span class="badge ${e.type==='Conference'?'purple':e.type==='Training'?'gold':'green'}">${e.type}</span>
+            </div>
+            <div style="font-size:12px;color:var(--text3);margin-bottom:6px">📅 ${e.date} · 🎓 ${e.trainer} · 📍 ${e.location}</div>
+            <div style="font-size:12px;color:var(--text2)">🏆 ${e.cpdPoints} CPD Points · ${e.attending}/${e.capacity} registered</div>
+            <div class="progress-wrap" style="width:180px;margin-top:6px"><div class="progress-bar" style="width:${Math.round(e.attending/e.capacity*100)}%"></div></div>
+          </div>
+          <div style="text-align:right;flex-shrink:0">
+            <div style="font-family:'DM Serif Display',serif;font-size:18px;color:${e.price===0?'var(--green)':'var(--text)'};margin-bottom:6px">${e.label}</div>
+            ${e.registered?`<span class="badge green">✓ Registered</span>`:`<button class="btn btn-primary btn-sm" onclick="openEventModal(${e.id})">Register</button>`}
+          </div>
+        </div>
+      </div>`).join("")}</div></div>`;
+  } else if(tab==="registered"){
+    c.innerHTML=`<div class="panel"><div class="panel-body np">${upcomingEvents.filter(e=>e.registered).map(e=>`
+      <div style="padding:16px 18px;border-bottom:1px solid var(--border)">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div><strong>${e.name}</strong><div style="font-size:12px;color:var(--text3);margin-top:3px">${e.date} · ${e.location}</div></div>
+          <div class="card-actions">
+            <span class="badge green">Registered ✓</span>
+            <button class="btn btn-ghost btn-sm" onclick="showToast('Calendar invite sent to ${e.name}','info')">📆 Add to Calendar</button>
+            ${e.virtual?`<button class="btn btn-primary btn-sm" onclick="showToast('Joining ${e.name} via Zoom','info')">🌐 Join Meeting</button>`:""}
+          </div>
+        </div>
+      </div>`).join("")||`<div class="empty"><div class="empty-icon">📅</div><div>No upcoming registrations</div></div>`}</div></div>`;
+  } else {
+    c.innerHTML=`<div class="panel"><div class="panel-body np">${currentMember.registeredEvents.map(e=>`
+      <div style="padding:14px 18px;border-bottom:1px solid var(--border)">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <strong>${e.name}</strong>
+            <div style="font-size:12px;color:var(--text3);margin-top:3px">${e.date} · +${e.cpdPoints} CPD Points</div>
+          </div>
+          <div class="card-actions">
+            <span class="badge green">Completed ✓</span>
+            <button class="btn btn-ghost btn-sm" onclick="openCertModal('${e.name}','${e.certCode}')">📜 Certificate</button>
+            ${!e.feedbackGiven?`<button class="btn btn-primary btn-sm" onclick="openFeedbackModal('${e.name}',${e.id})">💬 Feedback</button>`:`<span class="badge blue">Feedback Given ✓</span>`}
+          </div>
+        </div>
+      </div>`).join("")}</div></div>`;
+  }
+}
+function openEventModal(id){
+  const e=upcomingEvents.find(x=>x.id===id);if(!e)return;
+  document.getElementById("evtModalTitle").textContent="Register: "+e.name;
+  document.getElementById("evtModalBody").innerHTML=`<div style="background:var(--surface2);border-radius:var(--r-sm);padding:12px;font-size:13px"><div><strong>${e.name}</strong></div><div style="color:var(--text3);margin-top:6px">📅 ${e.date} · 📍 ${e.location}</div><div style="color:var(--text3)">🎓 Trainer: ${e.trainer} · 🏆 ${e.cpdPoints} CPD Points</div><div style="margin-top:8px"><strong style="color:${e.price===0?'var(--green)':'var(--text)'}">${e.label}</strong></div></div>`;
+  document.getElementById("evtConfirmBtn").onclick=function(){
+    e.registered=true;e.attending++;
+    currentMember.registeredEvents.push({id:e.id,name:e.name,date:e.date,completed:false,cpdPoints:e.cpdPoints,feedbackGiven:false,certCode:`KAPM-EVT-${Date.now()}`});
+    notifications.unshift({id:Date.now(),text:`Registered for: ${e.name}`,read:false,type:"event",icon:"📅",time:"just now"});
+    updateNotifBadge();closeModal("eventModal");
+    if(e.price>0){currentMember.paymentHistory.unshift({id:Date.now(),date:new Date().toLocaleDateString("en-KE"),desc:e.name+" — Registration",amount:e.price,status:"Paid",method:document.getElementById("evtPaymentMethod").value,ref:"MP"+Date.now()});}
+    showPage("events");showToast(`Registered for ${e.name} ✓`);
+  };
+  openModal("eventModal");
+}
+
+// ═══════════════════════════════════════════════════════
+//  CPD
+// ═══════════════════════════════════════════════════════
+function renderCPD(){
+  const pct=Math.round((currentMember.cpdEarned/currentMember.cpdRequired)*100);
+  const rem=currentMember.cpdRequired-currentMember.cpdEarned;
+  return `
+  <div class="stats-grid">
+    <div class="stat-card"><span class="stat-icon">🏆</span><div class="stat-val" style="color:var(--gold)">${currentMember.cpdEarned}</div><div class="stat-lbl">Credits Earned</div></div>
+    <div class="stat-card"><span class="stat-icon">🎯</span><div class="stat-val">${currentMember.cpdRequired}</div><div class="stat-lbl">Annual Target</div></div>
+    <div class="stat-card"><span class="stat-icon">📊</span><div class="stat-val" style="color:${pct>=100?'var(--green)':'var(--accent2)'}">${pct}%</div><div class="stat-lbl">Completion</div></div>
+    <div class="stat-card"><span class="stat-icon">${rem>0?"⏳":"✅"}</span><div class="stat-val" style="color:${rem>0?'var(--red)':'var(--green)'}">${rem>0?rem+" req.":"Done ✓"}</div><div class="stat-lbl">Remaining</div></div>
+  </div>
+  <div class="panel">
+    <div class="panel-header"><div class="panel-title">Annual CPD Progress</div><span class="badge ${pct>=100?'green':'gold'}">${pct}% Complete</span></div>
+    <div class="panel-body">
+      <div class="progress-wrap" style="height:10px"><div class="progress-bar gold" style="width:${pct}%"></div></div>
+      <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text3);margin-top:4px"><span>${currentMember.cpdEarned} earned</span><span>${currentMember.cpdRequired} required</span></div>
+      <p style="margin-top:12px;font-size:13px;color:var(--text2)">CPD requirements ensure continuous professional growth. Credits must be earned through KAPM-approved events and training. Credits expire on 31 December of each calendar year.</p>
+      ${pct>=100?`<div style="margin-top:12px;padding:12px;background:rgba(16,185,129,0.08);border-radius:var(--r-sm);border:1px solid rgba(16,185,129,0.2);font-size:13px;color:var(--green)">🎉 Congratulations! You've met your annual CPD target.</div>`:""}
+    </div>
+  </div>
+  <div class="panel">
+    <div class="panel-header"><div class="panel-title">CPD Activity Log</div></div>
+    <div class="panel-body np" id="cpdList"></div>
+  </div>`;
+}
+function populateCPD(){
+  const cl=document.getElementById("cpdList");
+  if(!cl)return;
+  const all=[...currentMember.registeredEvents.filter(e=>e.completed)];
+  cl.innerHTML=all.map(e=>`
+    <div class="row-item" style="padding:12px 18px">
+      <div class="row-icon" style="background:rgba(245,158,11,0.1);color:var(--gold)">🏆</div>
+      <div style="flex:1"><strong style="font-size:13px">${e.name}</strong><div style="font-size:11px;color:var(--text3)">${e.date}</div></div>
+      <span class="badge gold">+${e.cpdPoints} Credits</span>
+    </div>`).join("")||`<div class="empty"><div class="empty-icon">🏆</div><div>No CPD activities recorded yet</div></div>`;
+}
+
+// ═══════════════════════════════════════════════════════
+//  CERTIFICATES
+// ═══════════════════════════════════════════════════════
+function renderCertificates(){
+  const active=currentMember.certificates.filter(c=>!c.expiryDate||new Date(c.expiryDate)>new Date()).length;
+  return `
+  <div class="stats-grid col3">
+    <div class="stat-card"><span class="stat-icon">📜</span><div class="stat-val">${currentMember.certificates.length}</div><div class="stat-lbl">Total Certificates</div></div>
+    <div class="stat-card"><span class="stat-icon">✅</span><div class="stat-val" style="color:var(--green)">${active}</div><div class="stat-lbl">Active / Valid</div></div>
+    <div class="stat-card"><span class="stat-icon">⏰</span><div class="stat-val">${currentMember.certificates.length-active}</div><div class="stat-lbl">Expiring Soon</div></div>
+  </div>
+  <div class="panel">
+    <div class="panel-header"><div class="panel-title">Your Credentials</div></div>
+    <div class="panel-body" id="certList"></div>
+  </div>`;
+}
+function populateCertificates(){
+  const cl=document.getElementById("certList");
+  if(!cl)return;
+  cl.innerHTML=currentMember.certificates.map(c=>`
+    <div class="cert-card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+        <div>
+          <span class="badge ${c.type==='Professional'?'purple':'blue'}" style="margin-bottom:8px">${c.type}</span>
+          <div style="font-family:'DM Serif Display',serif;font-size:16px;margin-bottom:4px">${c.name}</div>
+          <div style="font-size:12px;color:var(--text3)">Issued: ${c.issueDate}${c.expiryDate?' · Expires: '+c.expiryDate:' · No Expiry'}</div>
+          <div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--text3);margin-top:4px">Code: ${c.code}</div>
+        </div>
+        <div class="card-actions" style="flex-shrink:0">
+          <button class="btn btn-primary btn-sm" onclick="openCertModal('${c.name}','${c.code}')">👁 View</button>
+          <button class="btn btn-ghost btn-sm" onclick="showToast('Certificate PDF download started','info')">📥 PDF</button>
+          <button class="btn btn-success btn-sm" onclick="showToast('Shareable link copied','info')">🔗 Share</button>
+        </div>
+      </div>
+    </div>`).join("");
+}
+function openCertModal(name,code){
+  document.getElementById("certNameDisplay").textContent=currentMember.name;
+  document.getElementById("certEventDisplay").textContent=name;
+  document.getElementById("certDateDisplay").textContent="Issued: "+new Date().toLocaleDateString("en-KE");
+  document.getElementById("certCodeDisplay").textContent="Verification Code: "+code;
+  openModal("certModal");
+}
+
+// ═══════════════════════════════════════════════════════
+//  REFERRALS
+// ═══════════════════════════════════════════════════════
+function renderReferrals(){
+  const totalEarnings=referralHistory.filter(r=>r.status==="Paid").reduce((a,r)=>a+r.reward,0);
+  const pending=referralHistory.filter(r=>r.status==="Pending").reduce((a,r)=>a+r.reward,0);
+  return `
+  <div class="stats-grid">
+    <div class="stat-card"><span class="stat-icon">⬗</span><div class="stat-val">${currentMember.referralsCount}</div><div class="stat-lbl">Total Referrals</div></div>
+    <div class="stat-card"><span class="stat-icon">💰</span><div class="stat-val" style="color:var(--green)">KSh ${fmt(totalEarnings)}</div><div class="stat-lbl">Confirmed Earnings</div></div>
+    <div class="stat-card"><span class="stat-icon">⏳</span><div class="stat-val" style="color:var(--gold)">KSh ${fmt(pending)}</div><div class="stat-lbl">Pending Rewards</div></div>
+    <div class="stat-card"><span class="stat-icon">🏅</span><div class="stat-val">${currentMember.referralsCount>=10?"Gold":currentMember.referralsCount>=5?"Silver":"Bronze"}</div><div class="stat-lbl">Referral Tier</div></div>
+  </div>
+  <div class="grid-2">
+    <div class="panel">
+      <div class="panel-header"><div class="panel-title">Your Referral Link</div></div>
+      <div class="panel-body">
+        <div style="text-align:center;padding:10px 0">
+          <div style="font-family:'DM Serif Display',serif;font-size:28px;color:var(--accent2)">${currentMember.referralCode}</div>
+          <div style="font-size:12px;color:var(--text3);margin-top:4px">Your unique code</div>
+        </div>
+        <div class="ref-link-box">https://kapm.or.ke/ref/${currentMember.referralCode}</div>
+        <div style="display:flex;gap:8px;margin-top:12px">
+          <button class="btn btn-primary" style="flex:1;justify-content:center" onclick="copyReferralLink()">📋 Copy Link</button>
+          <button class="btn btn-ghost" onclick="showToast('Share options opened','info')">📤 Share</button>
+        </div>
+        <div style="margin-top:16px;padding:12px;background:var(--surface2);border-radius:var(--r-sm);font-size:12.5px;color:var(--text2)">
+          <strong style="color:var(--text)">How it works:</strong><br>
+          1. Share your unique link with colleagues<br>
+          2. They register and subscribe using your link<br>
+          3. Earn <strong style="color:var(--green)">KSh 2,500</strong> per Annual referral, <strong style="color:var(--gold)">KSh 500</strong> per Monthly<br>
+          4. Rewards credited within 7 business days
+        </div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-header"><div class="panel-title">Reward Summary</div></div>
+      <div class="panel-body">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px">
+          <div style="background:var(--surface2);border-radius:var(--r-sm);padding:12px;text-align:center">
+            <div style="font-family:'DM Serif Display',serif;font-size:24px;color:var(--green)">KSh ${fmt(totalEarnings)}</div>
+            <div style="font-size:10px;color:var(--text3);margin-top:4px">Total Paid Out</div>
+          </div>
+          <div style="background:var(--surface2);border-radius:var(--r-sm);padding:12px;text-align:center">
+            <div style="font-family:'DM Serif Display',serif;font-size:24px;color:var(--gold)">KSh ${fmt(pending)}</div>
+            <div style="font-size:10px;color:var(--text3);margin-top:4px">Pending Approval</div>
+          </div>
+        </div>
+        <div style="padding:12px;background:rgba(16,185,129,0.06);border-radius:var(--r-sm);border:1px solid rgba(16,185,129,0.15);font-size:13px">
+          <strong style="color:var(--green)">Next Tier:</strong> Refer ${20-currentMember.referralsCount} more members to reach <strong>Platinum</strong> and earn <strong>KSh 4,000</strong>/referral.
+        </div>
+        <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:12px" onclick="showToast('Withdrawal request submitted (mock)','info')">💳 Withdraw Earnings</button>
+      </div>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="panel-header"><div class="panel-title">Referral History</div></div>
+    <div class="panel-body np"><table class="data-table" style="width:100%"><thead><tr><th>Name</th><th>Plan</th><th>Date</th><th>Status</th><th>Reward</th></tr></thead><tbody id="referralTable"></tbody></table></div>
+  </div>`;
+}
+function populateReferrals(){
+  const rt=document.getElementById("referralTable");
+  if(!rt)return;
+  rt.innerHTML=referralHistory.map(r=>`<tr><td>${r.name}</td><td>${r.plan}</td><td>${r.date}</td><td><span class="badge ${r.status==="Paid"?"green":"gold"}">${r.status}</span></td><td style="color:${r.status==="Paid"?"var(--green)":"var(--gold)"}">KSh ${fmt(r.reward)}</td></tr>`).join("");
+}
+function copyReferralLink(){navigator.clipboard.writeText(`https://kapm.or.ke/ref/${currentMember.referralCode}`).catch(()=>{});showToast("Referral link copied! ✓");}
+
+// ═══════════════════════════════════════════════════════
+//  JOBS
+// ═══════════════════════════════════════════════════════
+function renderJobs(){
+  return `
+  <div class="stats-grid col3">
+    <div class="stat-card"><span class="stat-icon">◫</span><div class="stat-val">${jobsList.length}</div><div class="stat-lbl">Open Positions</div></div>
+    <div class="stat-card"><span class="stat-icon">📤</span><div class="stat-val">${jobsList.filter(j=>j.applied).length}</div><div class="stat-lbl">Applied</div></div>
+    <div class="stat-card"><span class="stat-icon">🏢</span><div class="stat-val">${new Set(jobsList.map(j=>j.company)).size}</div><div class="stat-lbl">Companies</div></div>
+  </div>
+  <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap">
+    <input type="text" id="jobSearch" placeholder="Search jobs…" style="width:220px;flex:none" oninput="filterJobs(this.value)">
+    <select id="jobTypeFilter" style="width:140px;flex:none" onchange="filterJobs()"><option value="">All Types</option><option>Full-time</option><option>Part-time</option><option>Contract</option></select>
+  </div>
+  <div id="jobsList"></div>`;
+}
+function populateJobs(list=jobsList){
+  const jl=document.getElementById("jobsList");
+  if(!jl)return;
+  jl.innerHTML=list.map(j=>`
+    <div class="panel" style="margin-bottom:10px">
+      <div style="padding:16px 18px">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+          <div style="flex:1">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
+              <strong style="font-size:14px">${j.title}</strong>
+              <span class="badge ${j.type==='Full-time'?'green':j.type==='Contract'?'gold':'blue'}">${j.type}</span>
+            </div>
+            <div style="font-size:12px;color:var(--text3);margin-bottom:6px">🏢 ${j.company} · 📍 ${j.location} · 📅 Posted ${j.posted}</div>
+            <div style="font-size:12.5px;color:var(--text2);margin-bottom:6px">${j.desc}</div>
+            <div style="font-size:12px;color:var(--green)">💼 ${j.salary} · Deadline: ${j.deadline}</div>
+          </div>
+          <div style="flex-shrink:0">
+            ${j.applied?`<span class="badge green">Applied ✓</span>`:`<button class="btn btn-primary btn-sm" onclick="openJobModal(${j.id})">Apply Now</button>`}
+          </div>
+        </div>
+      </div>
+    </div>`).join("")||`<div class="panel"><div class="empty"><div class="empty-icon">◫</div><div>No jobs match your search</div></div></div>`;
+}
+function filterJobs(term){
+  const t=(term||document.getElementById("jobSearch")?.value||"").toLowerCase();
+  const type=document.getElementById("jobTypeFilter")?.value||"";
+  const filtered=jobsList.filter(j=>(j.title+j.company+j.location).toLowerCase().includes(t)&&(!type||j.type===type));
+  populateJobs(filtered);
+}
+function openJobModal(id){
+  const j=jobsList.find(x=>x.id===id);if(!j)return;
+  document.getElementById("jobModalTitle").textContent=j.title+" at "+j.company;
+  document.getElementById("jobModalBody").innerHTML=`<div style="background:var(--surface2);border-radius:var(--r-sm);padding:12px;font-size:13px"><strong>${j.title}</strong><div style="color:var(--text3);margin-top:6px">🏢 ${j.company} · 📍 ${j.location}</div><div style="color:var(--text3)">💼 ${j.salary} · Type: ${j.type}</div><div style="margin-top:8px">${j.desc}</div><div style="color:var(--red);margin-top:6px;font-size:11px">⏰ Deadline: ${j.deadline}</div></div>`;
+  document.getElementById("jobApplyBtn").onclick=function(){
+    j.applied=true;
+    notifications.unshift({id:Date.now(),text:`Application submitted: ${j.title} at ${j.company}`,read:false,type:"job",icon:"◫",time:"just now"});
+    updateNotifBadge();closeModal("jobModal");populateJobs();showToast(`Application submitted for ${j.title} ✓`);
+  };
+  openModal("jobModal");
+}
+
+// ═══════════════════════════════════════════════════════
+//  FORUMS
+// ═══════════════════════════════════════════════════════
+function renderForums(){
+  const cats=["All","General","Technical","Regulation","Careers","Announcements"];
+  return `
+  <div class="stats-grid col3">
+    <div class="stat-card"><span class="stat-icon">◎</span><div class="stat-val">${forumThreads.length}</div><div class="stat-lbl">Active Threads</div></div>
+    <div class="stat-card"><span class="stat-icon">💬</span><div class="stat-val">${forumThreads.reduce((a,f)=>a+f.replies,0)}</div><div class="stat-lbl">Total Replies</div></div>
+    <div class="stat-card"><span class="stat-icon">👁</span><div class="stat-val">${forumThreads.reduce((a,f)=>a+f.views,0)}</div><div class="stat-lbl">Total Views</div></div>
+  </div>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px">
+    <div style="display:flex;gap:6px;flex-wrap:wrap" id="catFilters">
+      ${cats.map((c,i)=>`<button class="btn btn-sm ${i===0?'btn-primary':'btn-ghost'}" onclick="filterForums('${c}',this)">${c}</button>`).join("")}
+    </div>
+    <button class="btn btn-primary" onclick="openModal('threadModal')">+ New Thread</button>
+  </div>
+  <div class="panel">
+    <div class="panel-body np" id="forumsList"></div>
+  </div>`;
+}
+function populateForums(cat="All"){
+  const fl=document.getElementById("forumsList");
+  if(!fl)return;
+  const list=cat==="All"?forumThreads:forumThreads.filter(f=>f.cat===cat);
+  fl.innerHTML=list.map(f=>`
+    <div style="padding:14px 18px;border-bottom:1px solid var(--border);cursor:pointer" onclick="showToast('Opening thread: ${f.title.slice(0,30)}…','info')">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+        <div style="flex:1">
+          <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px">
+            ${f.pinned?`<span style="font-size:11px;color:var(--gold)">📌</span>`:""}
+            <strong style="font-size:13.5px">${f.title}</strong>
+          </div>
+          <div style="font-size:11px;color:var(--text3)">${f.author} · <span class="badge ${f.cat==='Technical'?'blue':f.cat==='Regulation'?'red':f.cat==='Careers'?'green':'gold'}">${f.cat}</span></div>
+        </div>
+        <div style="text-align:right;flex-shrink:0">
+          <div style="font-size:11px;color:var(--text3)">💬 ${f.replies} · 👁 ${f.views}</div>
+          <div style="font-size:10px;color:var(--text3);margin-top:2px">${f.lastPost}</div>
+        </div>
+      </div>
+    </div>`).join("")||`<div class="empty"><div class="empty-icon">◎</div><div>No threads in this category</div></div>`;
+}
+function filterForums(cat,btn){
+  document.querySelectorAll("#catFilters .btn").forEach(b=>{b.classList.remove("btn-primary");b.classList.add("btn-ghost");});
+  btn.classList.remove("btn-ghost");btn.classList.add("btn-primary");
+  populateForums(cat);
+}
+document.getElementById("threadPostBtn").onclick=function(){
+  const title=document.getElementById("threadTitle").value.trim();
+  const msg=document.getElementById("threadMsg").value.trim();
+  if(!title||!msg){showToast("Title and message are required","error");return;}
+  forumThreads.unshift({id:Date.now(),title,cat:document.getElementById("threadCat").value,replies:0,views:0,lastPost:"just now",author:currentMember.name,pinned:false});
+  closeModal("threadModal");populateForums();showToast("Thread posted ✓");
+};
+
+// ═══════════════════════════════════════════════════════
+//  MEMBER DIRECTORY
+// ═══════════════════════════════════════════════════════
+function renderMembers(){
+  return `
+  <div class="panel">
+    <div class="panel-header">
+      <div class="panel-title">KAPM Member Directory</div>
+      <input type="text" id="memberSearch" placeholder="Search name, role, company…" style="width:220px" oninput="populateMembers(this.value)">
+    </div>
+    <div class="panel-body np" id="membersList"></div>
+  </div>`;
+}
+function populateMembers(query=""){
+  const ml=document.getElementById("membersList");
+  if(!ml)return;
+  const list=allMembers.filter(m=>!query||(m.name+m.role+m.company).toLowerCase().includes(query.toLowerCase()));
+  ml.innerHTML=list.map(m=>`
+    <div style="padding:14px 18px;border-bottom:1px solid var(--border)">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div class="avatar" style="width:44px;height:44px;font-size:14px;background:${avatarColor(m.name)}">${initials(m.name)}</div>
+        <div style="flex:1;min-width:0">
+          <div style="display:flex;align-items:center;gap:6px;margin-bottom:2px">
+            <strong style="font-size:13.5px">${m.name}</strong>
+            <span class="badge ${m.plan==='Premium'?'gold':m.plan==='Annual'?'blue':'green'}">${m.plan}</span>
+          </div>
+          <div style="font-size:12px;color:var(--text3)">${m.role} · ${m.company}</div>
+          <div style="margin-top:5px;display:flex;flex-wrap:wrap;gap:4px">${m.skills.map(s=>`<span style="font-size:10px;padding:2px 7px;background:var(--surface2);border-radius:10px;border:1px solid var(--border)">${s}</span>`).join("")}</div>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-ghost btn-sm" onclick="showToast('Connect request sent to ${m.name}','info')">🤝 Connect</button>
+          <button class="btn btn-ghost btn-sm" onclick="showToast('Message sent to ${m.name}','info')">💬 Message</button>
+        </div>
+      </div>
+    </div>`).join("")||`<div class="empty"><div class="empty-icon">👥</div><div>No members match your search</div></div>`;
+}
+
+// ═══════════════════════════════════════════════════════
+//  RESOURCES
+// ═══════════════════════════════════════════════════════
+function renderResources(){
+  const cats=[...new Set(resources.map(r=>r.cat))];
+  return `
+  <div class="stats-grid col3">
+    <div class="stat-card"><span class="stat-icon">📁</span><div class="stat-val">${resources.length}</div><div class="stat-lbl">Resources</div></div>
+    <div class="stat-card"><span class="stat-icon">📥</span><div class="stat-val">${resources.reduce((a,r)=>a+r.downloads,0)}</div><div class="stat-lbl">Total Downloads</div></div>
+    <div class="stat-card"><span class="stat-icon">📂</span><div class="stat-val">${cats.length}</div><div class="stat-lbl">Categories</div></div>
+  </div>
+  <div style="display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap" id="resCatFilters">
+    <button class="btn btn-sm btn-primary" onclick="filterResources('',this)">All</button>
+    ${cats.map(c=>`<button class="btn btn-sm btn-ghost" onclick="filterResources('${c}',this)">${c}</button>`).join("")}
+  </div>
+  <div class="grid-3" id="resourcesGrid"></div>`;
+}
+function populateResources(cat=""){
+  const rg=document.getElementById("resourcesGrid");
+  if(!rg)return;
+  const list=cat?resources.filter(r=>r.cat===cat):resources;
+  rg.innerHTML=list.map(r=>`
+    <div class="panel" style="margin-bottom:0">
+      <div class="panel-body">
+        <div style="font-size:28px;margin-bottom:8px">${{PDF:"📄",XLSX:"📊",DOCX:"📝",MPP:"📅"}[r.type]||"📁"}</div>
+        <div style="font-weight:500;font-size:13px;margin-bottom:4px">${r.name}</div>
+        <div style="font-size:11px;color:var(--text3);margin-bottom:8px">${r.type} · ${r.size} · ${r.downloads} downloads · ${r.date}</div>
+        <span class="badge blue">${r.cat}</span>
+        <button class="btn btn-primary btn-sm" style="margin-top:10px;width:100%;justify-content:center" onclick="showToast('Downloading ${r.name}…','info')">📥 Download</button>
+      </div>
+    </div>`).join("");
+}
+function filterResources(cat,btn){
+  document.querySelectorAll("#resCatFilters .btn").forEach(b=>{b.classList.remove("btn-primary");b.classList.add("btn-ghost");});
+  btn.classList.remove("btn-ghost");btn.classList.add("btn-primary");
+  populateResources(cat);
+}
+
+// ═══════════════════════════════════════════════════════
+//  BILLING
+// ═══════════════════════════════════════════════════════
+function renderBilling(){
+  const total=currentMember.paymentHistory.reduce((a,p)=>a+p.amount,0);
+  return `
+  <div class="stats-grid">
+    <div class="stat-card"><span class="stat-icon">💳</span><div class="stat-val">${currentMember.plan}</div><div class="stat-lbl">Active Plan</div></div>
+    <div class="stat-card"><span class="stat-icon">📅</span><div class="stat-val" style="font-size:16px">${currentMember.planExp}</div><div class="stat-lbl">Next Renewal</div></div>
+    <div class="stat-card"><span class="stat-icon">💰</span><div class="stat-val">KSh ${fmt(total)}</div><div class="stat-lbl">Total Paid</div></div>
+    <div class="stat-card"><span class="stat-icon">🧾</span><div class="stat-val">${currentMember.paymentHistory.length}</div><div class="stat-lbl">Transactions</div></div>
+  </div>
+  <div class="grid-2">
+    <div class="panel">
+      <div class="panel-header"><div class="panel-title">Current Subscription</div></div>
+      <div class="panel-body">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)"><span style="color:var(--text2)">Plan</span><strong>${currentMember.plan}</strong></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)"><span style="color:var(--text2)">Annual Fee</span><strong>KSh 5,000</strong></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)"><span style="color:var(--text2)">Renewal</span><strong>${currentMember.planExp}</strong></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0"><span style="color:var(--text2)">Status</span><span class="badge green">Active</span></div>
+        <div style="margin-top:14px;display:flex;gap:8px">
+          <button class="btn btn-primary" onclick="showToast('M-Pesa payment prompt sent to +254 712 345 678','info')">🔄 Pay Now via M-Pesa</button>
+          <button class="btn btn-ghost" onclick="openModal('upgradeModal')">⬆️ Upgrade</button>
+        </div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-header"><div class="panel-title">Payment Methods</div><button class="btn btn-ghost btn-sm" onclick="showToast('Add payment method (mock)','info')">+ Add</button></div>
+      <div class="panel-body">
+        ${[["📱","M-Pesa","●●●●●● 5678","Primary"],["🏦","Bank Transfer","Equity Bank — ●●●4523","Secondary"]].map(([icon,method,detail,tag])=>`
+        <div style="display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)">
+          <div style="font-size:22px">${icon}</div>
+          <div style="flex:1"><strong style="font-size:13px">${method}</strong><div style="font-size:11px;color:var(--text3)">${detail}</div></div>
+          <span class="badge ${tag==="Primary"?"green":"blue"}">${tag}</span>
+        </div>`).join("")}
+      </div>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="panel-header"><div class="panel-title">Payment History</div><button class="btn btn-ghost btn-sm" onclick="showToast('Statement PDF downloading…','info')">📥 Export PDF</button></div>
+    <div class="panel-body np"><table class="data-table" style="width:100%"><thead><tr><th>Date</th><th>Description</th><th>Method</th><th>Reference</th><th>Amount</th><th>Status</th></tr></thead><tbody id="billingTable"></tbody></table></div>
+  </div>`;
+}
+function populateBilling(){
+  const bt=document.getElementById("billingTable");
+  if(!bt)return;
+  bt.innerHTML=currentMember.paymentHistory.map(p=>`<tr><td>${p.date}</td><td>${p.desc}</td><td>${p.method}</td><td style="font-family:'DM Mono',monospace;font-size:11px">${p.ref}</td><td style="color:var(--green)">KSh ${fmt(p.amount)}</td><td><span class="badge green">${p.status}</span></td></tr>`).join("");
+}
+
+// ═══════════════════════════════════════════════════════
+//  SETTINGS
+// ═══════════════════════════════════════════════════════
+function renderSettings(){
+  const s=currentMember.settings;
+  return `
+  <div class="grid-2">
+    <div class="panel">
+      <div class="panel-header"><div class="panel-title">Account Settings</div></div>
+      <div class="panel-body" style="display:flex;flex-direction:column;gap:14px">
+        ${[["Email Notifications","emailNotif","Get alerts for events, referrals, and renewals"],["SMS Notifications","smsNotif","Receive SMS reminders for events and deadlines"],["Event Updates","eventUpdates","Be notified about new events and training"],["Monthly Newsletter","newsletter","Receive the KAPM monthly newsletter"],["Public Profile","profileVisible","Allow members to view your profile and portfolio"],["Two-Factor Auth","twoFA","Require 2FA for sign-in"]].map(([label,key,desc])=>`
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)">
+          <div><div style="font-size:13px;font-weight:500">${label}</div><div style="font-size:11px;color:var(--text3);margin-top:2px">${desc}</div></div>
+          <label style="position:relative;display:inline-block;width:38px;height:22px;flex-shrink:0">
+            <input type="checkbox" ${s[key]?"checked":""} onchange="toggleSetting('${key}',this.checked)" style="opacity:0;width:0;height:0;position:absolute">
+            <span class="toggle-slider" style="position:absolute;cursor:pointer;inset:0;background:${s[key]?"var(--accent)":"var(--surface3)"};border-radius:22px;transition:.2s"></span>
+          </label>
+        </div>`).join("")}
+        <button class="btn btn-primary" onclick="showToast('Settings saved ✓')">Save Preferences</button>
+      </div>
+    </div>
+    <div>
+      <div class="panel">
+        <div class="panel-header"><div class="panel-title">Security</div></div>
+        <div class="panel-body" style="display:flex;flex-direction:column;gap:8px">
+          <button class="btn btn-ghost" style="justify-content:flex-start" onclick="showToast('Password reset email sent','info')">🔒 Change Password</button>
+          <button class="btn btn-ghost" style="justify-content:flex-start" onclick="showToast('Sessions list loaded','info')">📱 Manage Active Sessions</button>
+          <button class="btn btn-ghost" style="justify-content:flex-start" onclick="showToast('Login history downloaded','info')">📋 View Login History</button>
+          <button class="btn btn-danger" style="justify-content:flex-start" onclick="showToast('Account deactivation requires admin approval','error')">⚠️ Deactivate Account</button>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-header"><div class="panel-title">Privacy</div></div>
+        <div class="panel-body" style="display:flex;flex-direction:column;gap:8px">
+          <button class="btn btn-ghost" style="justify-content:flex-start" onclick="showToast('Data export email sent','info')">📤 Export My Data</button>
+          <button class="btn btn-ghost" style="justify-content:flex-start" onclick="showToast('Privacy policy opened','info')">📄 Privacy Policy</button>
+          <button class="btn btn-ghost" style="justify-content:flex-start" onclick="showToast('Terms of service opened','info')">📋 Terms of Service</button>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+function populateSettings(){}
+function toggleSetting(key,val){currentMember.settings[key]=val;showToast(key+" "+(val?"enabled":"disabled"));}
+
+// ═══════════════════════════════════════════════════════
+//  NOTIFICATIONS
+// ═══════════════════════════════════════════════════════
+function renderNotifications(){
+  const nl=document.getElementById("notifList");
+  if(!nl)return;
+  nl.innerHTML=notifications.map(n=>`
+    <div class="notif-item ${n.read?'':'unread'}" onclick="markRead(${n.id})">
+      <div class="notif-icon-wrap" style="background:${n.type==='reward'?'rgba(16,185,129,0.1)':n.type==='event'?'rgba(59,130,246,0.1)':'rgba(245,158,11,0.1)'}">${n.icon}</div>
+      <div style="flex:1;min-width:0"><div style="font-size:12.5px">${n.text}</div><div style="font-size:10px;color:var(--text3);margin-top:3px">${n.time}</div></div>
+      ${!n.read?`<div style="width:7px;height:7px;border-radius:50%;background:var(--accent);flex-shrink:0;margin-top:5px"></div>`:""}
+    </div>`).join("");
+}
+function updateNotifBadge(){const u=notifications.filter(n=>!n.read).length;document.getElementById("notifDot").style.display=u?"block":"none";}
+function markRead(id){const n=notifications.find(x=>x.id===id);if(n)n.read=true;renderNotifications();updateNotifBadge();}
+function toggleNotifPanel(){const p=document.getElementById("notifPanel");p.classList.toggle("open");if(p.classList.contains("open"))renderNotifications();}
+document.getElementById("notifBtn").onclick=toggleNotifPanel;
+document.getElementById("markAllRead").onclick=function(){notifications.forEach(n=>n.read=true);renderNotifications();updateNotifBadge();showToast("All notifications marked as read");};
+document.addEventListener("click",e=>{if(!e.target.closest("#notifBtn")&&!e.target.closest("#notifPanel"))document.getElementById("notifPanel").classList.remove("open");});
+
+// ═══════════════════════════════════════════════════════
+//  FEEDBACK MODAL
+// ═══════════════════════════════════════════════════════
+function openFeedbackModal(name,id){
+  selectedFeedbackEvent={name,id};selectedRating=0;
+  document.getElementById("feedbackEventName").textContent=name;
+  document.querySelectorAll(".star").forEach(s=>s.textContent="☆");
+  openModal("feedbackModal");
+}
+document.querySelectorAll(".star").forEach(s=>{
+  s.onclick=function(){
+    selectedRating=Number(this.dataset.v);
+    document.querySelectorAll(".star").forEach((st,i)=>st.textContent=i<selectedRating?"★":"☆");
+  };
+});
+document.getElementById("submitFbBtn").onclick=function(){
+  if(!selectedRating){showToast("Please select a rating","error");return;}
+  const ev=currentMember.registeredEvents.find(e=>e.id===selectedFeedbackEvent.id);
+  if(ev)ev.feedbackGiven=true;
+  closeModal("feedbackModal");showPage("events");showToast("Feedback submitted — thank you! ✓");
+};
+
+// ═══════════════════════════════════════════════════════
+//  UPGRADE MODAL
+// ═══════════════════════════════════════════════════════
+function selectPlan(el,plan,amount){
+  selectedUpgradePlan={plan,amount};
+  document.querySelectorAll(".plan-card").forEach(c=>{c.style.borderColor="var(--border)";c.style.background="";});
+  el.style.borderColor="var(--accent)";el.style.background="rgba(59,130,246,0.05)";
+}
+document.getElementById("upgConfirmBtn").onclick=function(){
+  const method=document.getElementById("upgPayment").value;
+  currentMember.plan=selectedUpgradePlan.plan;
+  currentMember.paymentHistory.unshift({id:Date.now(),date:new Date().toLocaleDateString("en-KE"),desc:`${selectedUpgradePlan.plan} Plan Upgrade`,amount:selectedUpgradePlan.amount,status:"Paid",method,ref:"MP"+Date.now()});
+  updateSidebarProfile();closeModal("upgradeModal");showToast(`Upgraded to ${selectedUpgradePlan.plan} plan ✓`);
+};
+
+// ═══════════════════════════════════════════════════════
+//  GLOBAL SEARCH
+// ═══════════════════════════════════════════════════════
+document.getElementById("globalSearch").oninput=function(){
+  const t=this.value.toLowerCase();
+  if(!t)return;
+  if(currentPage==="events"){filterJobs&&filterJobs(t);}
+  if(currentPage==="jobs"){filterJobs(t);}
+  if(currentPage==="members"){populateMembers(t);}
+  if(currentPage==="forums"){const l=forumThreads.filter(f=>f.title.toLowerCase().includes(t));const fl=document.getElementById("forumsList");if(fl)fl.innerHTML=l.map(f=>`<div style="padding:12px 18px;border-bottom:1px solid var(--border)"><strong>${f.title}</strong></div>`).join("")||"<div class='empty'>No results</div>";}
+};
+
+// ═══════════════════════════════════════════════════════
+//  SIDEBAR NAV CLICK
+// ═══════════════════════════════════════════════════════
+document.querySelectorAll(".nav-item[data-page]").forEach(item=>{
+  item.onclick=()=>showPage(item.dataset.page);
+});
+document.getElementById("sidebarProfile").onclick=()=>showPage("profile");
+
+// ═══════════════════════════════════════════════════════
+//  DATE CLOCK
+// ═══════════════════════════════════════════════════════
+function updateDate(){document.getElementById("liveDate").textContent=new Date().toLocaleDateString("en-KE",{weekday:"short",day:"numeric",month:"short",year:"numeric"});}
+updateDate();setInterval(updateDate,60000);
+
+// ═══════════════════════════════════════════════════════
+//  AUTO REFERRAL SIMULATION (demo)
+// ═══════════════════════════════════════════════════════
+setTimeout(()=>{
+  currentMember.referralsCount++;currentMember.earnings+=2500;currentMember.pendingReferrals=Math.max(0,currentMember.pendingReferrals-1);
+  referralHistory.unshift({name:"Auto Simulated Referral",plan:"Annual",date:new Date().toLocaleDateString("en-KE"),status:"Paid",reward:2500});
+  notifications.unshift({id:Date.now(),text:"🎉 New referral reward! KSh 2,500 credited — Lilian Achieng joined",read:false,type:"reward",icon:"🎉",time:"just now"});
+  updateNotifBadge();showToast("New referral reward: KSh 2,500 credited! 🎉");
+  if(currentPage==="dashboard")populateDashboard();
+},10000);
+
+// Subscription reminder
+setInterval(()=>{
+  notifications.push({id:Date.now(),text:"⏰ Subscription reminder: renews in "+Math.floor(Math.random()*30+10)+" days",read:false,type:"reminder",icon:"📅",time:"just now"});
+  updateNotifBadge();
+},60000);
+
+// ═══════════════════════════════════════════════════════
+//  INIT
+// ═══════════════════════════════════════════════════════
+showPage("dashboard");
+updateNotifBadge();
+</script>
+</body>
+</html>

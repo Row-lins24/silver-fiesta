@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KAPM — Kenya Association of Project Managers</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+/* ========== ORIGINAL BREATHTAKING STYLES ========== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+:root {
+  --g0: #060F0B;
+  --g1: #0A1F16;
+  --g2: #0D2F1F;
+  --g3: #164D33;
+  --g4: #1D6644;
+  --g5: #2A8A5C;
+  --gold:   #C8922A;
+  --gold2:  #DBA84A;
+  --gold3:  #F0D68A;
+  --cream:  #F8F5EE;
+  --paper:  #FFFDF9;
+  --ink:    #0E120F;
+  --mist:   #EDF3EE;
+  --radius: 3px;
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+/* nav */
+nav {
+  position: fixed; inset: 0 0 auto 0; z-index: 500;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 4vw;
+  height: 72px;
+  background: rgba(6,15,11,0.88);
+  backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid rgba(200,146,42,0.12);
+  transition: background .4s;
+}
+.nav-logo {
+  display: flex; align-items: center; gap: 12px;
+  text-decoration: none;
+}
+.logo-emblem {
+  width: 38px; height: 38px;
+  background: linear-gradient(135deg, var(--gold), var(--gold2));
+  border-radius: 4px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 700; font-size: 17px; color: var(--g0);
+  flex-shrink: 0;
+  box-shadow: 0 0 20px rgba(200,146,42,0.35);
+}
+.logo-wordmark {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 15px; font-weight: 600; color: #fff;
+  line-height: 1.2; letter-spacing: 0.04em;
+}
+.logo-sub {
+  display: block;
+  font-family: 'Outfit', sans-serif;
+  font-size: 9.5px; font-weight: 300;
+  color: rgba(255,255,255,0.4);
+  letter-spacing: 0.12em; text-transform: uppercase;
+}
+.nav-links {
+  display: flex; gap: 38px; list-style: none;
+}
+.nav-links a {
+  font-size: 12px; font-weight: 400; letter-spacing: 0.1em;
+  text-transform: uppercase; color: rgba(255,255,255,0.55);
+  text-decoration: none; transition: color .2s;
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute; left: 0; bottom: -4px;
+  width: 0; height: 1px; background: var(--gold);
+  transition: width .25s;
+}
+.nav-links a:hover { color: rgba(255,255,255,0.9); }
+.nav-links a:hover::after { width: 100%; }
+.nav-join {
+  font-size: 11px; font-weight: 500; letter-spacing: 0.1em;
+  text-transform: uppercase; text-decoration: none;
+  color: var(--g0); background: linear-gradient(135deg, var(--gold), var(--gold2));
+  padding: 10px 24px; border-radius: 2px;
+  transition: box-shadow .25s, transform .2s;
+  box-shadow: 0 4px 18px rgba(200,146,42,0.3);
+}
+.nav-join:hover { box-shadow: 0 6px 28px rgba(200,146,42,0.5); transform: translateY(-1px); }
+
+/* Hero Split */
+#hero {
+  min-height: 100vh;
+  background: var(--g0);
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  padding: 0 6vw;
+}
+.hero-bg {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(200,146,42,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(200,146,42,0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+  animation: grid-shift 24s linear infinite;
+}
+@keyframes grid-shift {
+  0%   { background-position: 0 0; }
+  100% { background-position: 64px 64px; }
+}
+.hero-glow {
+  position: absolute; pointer-events: none;
+  border-radius: 50%; filter: blur(90px); opacity: 0.35;
+}
+.glow-1 {
+  width: 700px; height: 500px;
+  background: radial-gradient(circle, rgba(26,100,65,0.9) 0%, transparent 70%);
+  top: 10%; left: -10%;
+  animation: glow-float 12s ease-in-out infinite alternate;
+}
+.glow-2 {
+  width: 500px; height: 400px;
+  background: radial-gradient(circle, rgba(200,146,42,0.5) 0%, transparent 70%);
+  bottom: 15%; right: 5%;
+  animation: glow-float 18s ease-in-out infinite alternate-reverse;
+}
+@keyframes glow-float {
+  0%   { transform: translate(0,0) scale(1); }
+  100% { transform: translate(30px, -40px) scale(1.08); }
+}
+.particles { position: absolute; inset: 0; pointer-events: none; }
+.particle {
+  position: absolute; width: 2px; height: 2px;
+  background: var(--gold); border-radius: 50%;
+  opacity: 0; animation: particle-rise var(--dur, 8s) var(--delay, 0s) ease-in infinite;
+}
+@keyframes particle-rise {
+  0%   { opacity: 0; transform: translateY(0) scale(0); }
+  15%  { opacity: 0.7; transform: translateY(-20px) scale(1); }
+  85%  { opacity: 0.3; }
+  100% { opacity: 0; transform: translateY(-220px) scale(0.3); }
+}
+.hero-rail {
+  position: absolute; right: 3vw; top: 50%;
+  transform: translateY(-50%) rotate(90deg);
+  display: flex; gap: 28px; align-items: center;
+  font-size: 9px; font-weight: 300; letter-spacing: 0.2em;
+  text-transform: uppercase; color: rgba(255,255,255,0.2);
+  white-space: nowrap;
+}
+.hero-rail::before {
+  content: ''; width: 40px; height: 1px; background: rgba(255,255,255,0.15);
+}
+.hero-year {
+  position: absolute; left: 6vw; top: 50%; transform: translateY(-50%);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(100px, 16vw, 220px);
+  font-weight: 300; color: rgba(255,255,255,0.028);
+  line-height: 1; pointer-events: none; user-select: none;
+  letter-spacing: -0.04em;
+}
+.hero-split {
+  position: relative; z-index: 10;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.hero-left {
+  color: white;
+}
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 10px; font-weight: 400; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--gold2);
+  margin-bottom: 32px;
+}
+.hero-tag::before { content: ''; width: 32px; height: 1px; background: var(--gold); }
+.hero-h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(42px, 6vw, 80px);
+  font-weight: 300; line-height: 0.95;
+  color: #fff; letter-spacing: -0.03em;
+  margin-bottom: 44px;
+}
+.hero-h1 .line { overflow: hidden; display: block; }
+.hero-h1 .line span { display: block; }
+.hero-h1 em { font-style: italic; color: var(--gold2); font-weight: 300; }
+.hero-desc {
+  font-size: 15px; font-weight: 300; line-height: 1.85;
+  color: rgba(255,255,255,0.5); max-width: 420px;
+  margin-bottom: 28px;
+}
+.hero-desc strong { color: rgba(255,255,255,0.75); font-weight: 400; }
+.hero-cta {
+  display: flex; gap: 16px;
+}
+.cta-primary {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: linear-gradient(135deg, var(--gold), var(--gold2));
+  color: var(--g0); padding: 14px 28px; border-radius: 2px;
+  font-size: 12px; font-weight: 600; letter-spacing: 0.1em;
+  text-transform: uppercase; text-decoration: none;
+  transition: box-shadow .25s, transform .2s;
+}
+.cta-primary:hover { box-shadow: 0 8px 40px rgba(200,146,42,0.6); transform: translateY(-2px); }
+.cta-secondary {
+  display: inline-flex; align-items: center; gap: 8px;
+  color: rgba(255,255,255,0.5); font-size: 12px; letter-spacing: 0.1em;
+  text-transform: uppercase; text-decoration: none;
+  border-bottom: 1px solid rgba(255,255,255,0.15);
+  padding-bottom: 2px;
+}
+.cta-secondary:hover { color: rgba(255,255,255,0.85); border-bottom-color: var(--gold); }
+
+/* Right Login Card */
+.hero-right {
+  background: rgba(6,15,11,0.7);
+  backdrop-filter: blur(16px);
+  border-radius: 20px;
+  padding: 32px 28px;
+  border: 1px solid rgba(200,146,42,0.3);
+  box-shadow: 0 25px 45px rgba(0,0,0,0.3);
+}
+.auth-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  padding-bottom: 12px;
+}
+.auth-tab {
+  flex: 1;
+  text-align: center;
+  padding: 8px 0;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+  border-bottom: 2px solid transparent;
+}
+.auth-tab.active {
+  color: var(--gold2);
+  border-bottom-color: var(--gold);
+}
+.auth-form {
+  display: none;
+}
+.auth-form.active-form {
+  display: block;
+}
+.input-group {
+  margin-bottom: 20px;
+}
+.input-group label {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 8px;
+}
+.input-group input {
+  width: 100%;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.15);
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  color: white;
+  transition: border-color 0.2s;
+}
+.input-group input:focus {
+  outline: none;
+  border-color: var(--gold);
+}
+.auth-btn {
+  width: 100%;
+  background: linear-gradient(135deg, var(--gold), var(--gold2));
+  border: none;
+  padding: 12px;
+  border-radius: 40px;
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--g0);
+  transition: transform 0.2s;
+}
+.auth-btn:hover { transform: translateY(-2px); }
+.social-login {
+  margin-top: 24px;
+  text-align: center;
+}
+.social-icons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 12px;
+}
+.social-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  color: white;
+  transition: background 0.2s;
+  cursor: pointer;
+}
+.social-icon:hover { background: var(--gold); color: var(--g0); }
+.payment-note {
+  font-size: 10px;
+  text-align: center;
+  margin-top: 20px;
+  color: rgba(255,255,255,0.4);
+}
+
+/* Marquee Strip */
+.marquee-strip {
+  background: var(--gold);
+  overflow: hidden; height: 44px;
+  display: flex; align-items: center;
+}
+.marquee-inner {
+  display: flex; gap: 0;
+  animation: marquee 28s linear infinite;
+  white-space: nowrap;
+}
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.marquee-item {
+  display: inline-flex; align-items: center; gap: 20px;
+  padding: 0 28px;
+  font-size: 11px; font-weight: 600; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--g0);
+}
+.marquee-item::after { content: '✦'; opacity: 0.5; }
+
+/* About Section */
+#about {
+  display: grid; grid-template-columns: 1fr 1.1fr;
+  min-height: 90vh;
+  overflow: hidden;
+}
+.about-left {
+  background: var(--g1);
+  padding: 100px 6vw;
+  display: flex; flex-direction: column; justify-content: center;
+  position: relative; overflow: hidden;
+}
+.about-left::before {
+  content: 'SINCE'; position: absolute;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 180px; font-weight: 700; line-height: 1;
+  color: rgba(255,255,255,0.025);
+  bottom: -20px; right: -20px;
+  pointer-events: none; user-select: none;
+}
+.about-year-block {
+  margin-bottom: 48px;
+}
+.big-year {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(64px, 10vw, 120px);
+  font-weight: 300; color: var(--gold2);
+  line-height: 1; letter-spacing: -0.04em;
+}
+.year-label {
+  font-size: 11px; font-weight: 400; letter-spacing: 0.14em;
+  text-transform: uppercase; color: rgba(255,255,255,0.3);
+  margin-top: 6px;
+}
+.about-left .section-tag {
+  font-size: 10px; font-weight: 400; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--gold);
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 20px;
+}
+.about-left .section-tag::before { content: ''; width: 28px; height: 1px; background: var(--gold); }
+.about-left h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(30px, 3.5vw, 48px);
+  font-weight: 400; color: #fff; line-height: 1.2;
+  margin-bottom: 28px; letter-spacing: -0.01em;
+}
+.about-left p {
+  font-size: 14px; font-weight: 300; line-height: 1.9;
+  color: rgba(255,255,255,0.5); margin-bottom: 18px;
+}
+.vm-strip {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 1px; margin-top: 48px;
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 4px; overflow: hidden;
+}
+.vm-card {
+  padding: 24px; background: rgba(255,255,255,0.03);
+}
+.vm-card h4 {
+  font-size: 9px; font-weight: 500; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--gold);
+  margin-bottom: 10px;
+}
+.vm-card p {
+  font-size: 13px; color: rgba(255,255,255,0.6); margin: 0; line-height: 1.65;
+}
+.about-right {
+  background: var(--cream);
+  padding: 100px 6vw;
+  display: flex; flex-direction: column; justify-content: center;
+  position: relative;
+}
+.timeline-label {
+  font-size: 10px; font-weight: 500; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--g5);
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 48px;
+}
+.timeline-label::before { content: ''; width: 28px; height: 1px; background: var(--g5); }
+.timeline { position: relative; padding-left: 24px; }
+.timeline::before {
+  content: ''; position: absolute; left: 0; top: 8px; bottom: 8px;
+  width: 1px; background: linear-gradient(to bottom, var(--g4), transparent);
+}
+.tl-item { margin-bottom: 36px; position: relative; }
+.tl-item::before {
+  content: ''; position: absolute;
+  left: -28px; top: 7px;
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--paper); border: 2px solid var(--g4);
+}
+.tl-item:first-child::before { background: var(--gold); border-color: var(--gold); }
+.tl-year {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 11px; font-weight: 600; color: var(--g4);
+  letter-spacing: 0.12em; margin-bottom: 4px;
+}
+.tl-item h4 {
+  font-size: 15px; font-weight: 500; color: var(--ink); margin-bottom: 4px;
+}
+.tl-item p { font-size: 13px; font-weight: 300; color: #5a6660; line-height: 1.65; }
+.values-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 12px; margin-top: 48px;
+}
+.val-card {
+  padding: 20px 22px;
+  background: var(--paper);
+  border: 1px solid rgba(13,47,31,0.08);
+  border-radius: 4px;
+  border-left: 3px solid var(--g4);
+  transition: border-left-color .2s, transform .2s;
+}
+.val-card:hover { border-left-color: var(--gold); transform: translateX(3px); }
+.val-card h4 {
+  font-size: 13px; font-weight: 600; color: var(--g2); margin-bottom: 4px;
+}
+.val-card p { font-size: 12px; font-weight: 300; color: #5a6660; line-height: 1.6; }
+
+/* Disciplines */
+#disciplines {
+  background: var(--g0);
+  padding: 120px 5vw;
+  position: relative; overflow: hidden;
+}
+#disciplines::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 70% 60% at 20% 50%, rgba(22,77,51,0.4) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 80% at 80% 50%, rgba(200,146,42,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+.disc-header {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  gap: 60px; margin-bottom: 80px;
+}
+.disc-header-left .section-tag {
+  font-size: 10px; font-weight: 400; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--gold);
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 20px;
+}
+.disc-header-left .section-tag::before { content: ''; width: 28px; height: 1px; background: var(--gold); }
+.disc-header-left h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(36px, 5vw, 68px);
+  font-weight: 300; color: #fff; line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+.disc-header-right {
+  font-size: 14px; font-weight: 300; color: rgba(255,255,255,0.4);
+  line-height: 1.8; max-width: 320px; flex-shrink: 0;
+}
+.disc-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 1px; background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.04);
+}
+.disc-card {
+  padding: 48px 36px;
+  background: var(--g0);
+  position: relative; overflow: hidden;
+  transition: background .3s;
+}
+.disc-card::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(22,77,51,0.5) 0%, transparent 70%);
+  opacity: 0; transition: opacity .4s;
+}
+.disc-card:hover::before { opacity: 1; }
+.disc-card:hover { background: rgba(22,77,51,0.2); }
+.disc-num-bg {
+  position: absolute; right: -10px; bottom: -20px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 120px; font-weight: 700; line-height: 1;
+  color: rgba(255,255,255,0.025); pointer-events: none;
+  user-select: none; transition: color .3s;
+}
+.disc-card:hover .disc-num-bg { color: rgba(200,146,42,0.05); }
+.disc-num-small {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 13px; font-weight: 400; color: var(--gold);
+  letter-spacing: 0.1em; margin-bottom: 32px;
+  display: flex; align-items: center; gap: 10px;
+}
+.disc-num-small::after { content: ''; flex: 1; height: 1px; background: rgba(200,146,42,0.2); }
+.disc-icon {
+  width: 44px; height: 44px; border-radius: 6px;
+  background: rgba(200,146,42,0.1);
+  border: 1px solid rgba(200,146,42,0.2);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 24px;
+  transition: background .3s, border-color .3s;
+}
+.disc-card:hover .disc-icon { background: rgba(200,146,42,0.2); border-color: rgba(200,146,42,0.4); }
+.disc-icon svg { width: 20px; height: 20px; }
+.disc-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px; font-weight: 400; color: #fff;
+  line-height: 1.3; margin-bottom: 16px;
+}
+.disc-card p {
+  font-size: 12.5px; font-weight: 300; color: rgba(255,255,255,0.45);
+  line-height: 1.75;
+}
+.disc-skills {
+  margin-top: 24px; display: flex; flex-wrap: wrap; gap: 6px;
+}
+.skill-pill {
+  font-size: 10px; font-weight: 400; letter-spacing: 0.06em;
+  padding: 4px 10px; border-radius: 20px;
+  border: 1px solid rgba(200,146,42,0.2);
+  color: rgba(200,146,42,0.7);
+  transition: border-color .2s, color .2s;
+}
+.disc-card:hover .skill-pill { border-color: rgba(200,146,42,0.4); color: var(--gold2); }
+
+/* Membership Tiers */
+#membership {
+  background: var(--paper);
+  padding: 120px 5vw;
+}
+.mem-head {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  gap: 60px; margin-bottom: 72px;
+}
+.mem-head-left .section-tag {
+  font-size: 10px; font-weight: 400; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--g4);
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 20px;
+}
+.mem-head-left .section-tag::before { content: ''; width: 28px; height: 1px; background: var(--g4); }
+.mem-head-left h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(34px, 4.5vw, 60px);
+  font-weight: 400; color: var(--g1); line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.mem-head-right {
+  font-size: 14px; font-weight: 300; color: #5a6660;
+  line-height: 1.85; max-width: 340px; flex-shrink: 0;
+}
+.tiers-row {
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  gap: 2px; background: rgba(13,47,31,0.06);
+  border: 1px solid rgba(13,47,31,0.06);
+  border-radius: 6px; overflow: hidden;
+  margin-bottom: 48px;
+}
+.tier {
+  background: var(--paper);
+  padding: 36px 24px 32px;
+  position: relative;
+  transition: background .25s, transform .25s;
+}
+.tier:hover { background: #fff; z-index: 2; transform: scaleY(1.02); }
+.tier.elite {
+  background: var(--g1);
+}
+.tier.elite:hover { background: var(--g2); }
+.elite-badge {
+  position: absolute; top: 0; left: 0; right: 0;
+  background: var(--gold);
+  font-size: 9px; font-weight: 700; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--g0);
+  text-align: center; padding: 5px;
+}
+.tier-letter {
+  width: 48px; height: 48px;
+  border-radius: 4px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px; font-weight: 600;
+  margin-bottom: 20px;
+  margin-top: 4px;
+}
+.tier:not(.elite) .tier-letter {
+  background: var(--mist); color: var(--g3);
+  border: 1px solid rgba(13,47,31,0.1);
+}
+.tier.elite .tier-letter {
+  background: rgba(200,146,42,0.15); color: var(--gold2);
+  border: 1px solid rgba(200,146,42,0.3);
+}
+.tier h3 {
+  font-size: 16px; font-weight: 600; margin-bottom: 8px;
+  color: var(--ink);
+}
+.tier.elite h3 { color: #fff; }
+.tier p { font-size: 12.5px; font-weight: 300; color: #5a6660; line-height: 1.65; }
+.tier.elite p { color: rgba(255,255,255,0.5); }
+.tier-divider {
+  height: 1px; background: rgba(13,47,31,0.08);
+  margin: 20px 0;
+}
+.tier.elite .tier-divider { background: rgba(255,255,255,0.08); }
+.tier-fee {
+  font-size: 11px; font-weight: 500; letter-spacing: 0.05em;
+  color: var(--g4);
+}
+.tier.elite .tier-fee { color: var(--gold2); }
+.mem-callout {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 2px;
+}
+.callout-card {
+  padding: 36px 40px;
+  background: var(--mist);
+  border-left: 4px solid var(--g4);
+  display: flex; gap: 24px; align-items: flex-start;
+}
+.callout-card:nth-child(2) { border-left-color: var(--gold); background: #faf5e8; }
+.callout-icon {
+  width: 40px; height: 40px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; font-size: 18px;
+  background: var(--g4); color: #fff;
+}
+.callout-card:nth-child(2) .callout-icon { background: var(--gold); }
+.callout-text h4 {
+  font-size: 14px; font-weight: 600; color: var(--g1); margin-bottom: 6px;
+}
+.callout-text p { font-size: 13px; font-weight: 300; color: #5a6660; line-height: 1.7; }
+
+/* Services */
+#services {
+  background: var(--g1);
+  padding: 120px 5vw;
+  position: relative;
+}
+.svc-head {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 80px; margin-bottom: 72px; align-items: end;
+}
+.svc-head .section-tag {
+  font-size: 10px; font-weight: 400; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--gold);
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 20px;
+}
+.svc-head .section-tag::before { content: ''; width: 28px; height: 1px; background: var(--gold); }
+.svc-head h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(34px, 4.5vw, 60px);
+  font-weight: 300; color: #fff; line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.svc-head-right {
+  font-size: 14px; font-weight: 300; color: rgba(255,255,255,0.45);
+  line-height: 1.85;
+}
+.svc-grid {
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  gap: 2px; background: rgba(255,255,255,0.04);
+}
+.svc-panel {
+  background: var(--g1);
+  padding: 48px 40px;
+  position: relative; overflow: hidden;
+  transition: background .3s;
+}
+.svc-panel:hover { background: rgba(22,77,51,0.15); }
+.svc-panel::after {
+  content: ''; position: absolute;
+  width: 180px; height: 180px; border-radius: 50%;
+  background: rgba(200,146,42,0.05);
+  right: -40px; bottom: -40px;
+  transition: transform .4s;
+}
+.svc-panel:hover::after { transform: scale(1.3); }
+.svc-panel-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 64px; font-weight: 300; color: rgba(200,146,42,0.12);
+  line-height: 1; margin-bottom: 4px;
+  transition: color .3s;
+}
+.svc-panel:hover .svc-panel-num { color: rgba(200,146,42,0.22); }
+.svc-panel-bar {
+  width: 36px; height: 2px; background: var(--gold);
+  margin-bottom: 28px; transition: width .3s;
+}
+.svc-panel:hover .svc-panel-bar { width: 56px; }
+.svc-panel h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px; font-weight: 400; color: #fff; line-height: 1.2;
+  margin-bottom: 16px;
+}
+.svc-panel p {
+  font-size: 13.5px; font-weight: 300; color: rgba(255,255,255,0.45);
+  line-height: 1.8; margin-bottom: 28px;
+}
+.svc-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+.svc-tag {
+  font-size: 10.5px; font-weight: 400; letter-spacing: 0.05em;
+  padding: 5px 12px; border-radius: 2px;
+  border: 1px solid rgba(200,146,42,0.2);
+  color: rgba(200,146,42,0.65);
+  transition: border-color .2s, color .2s;
+}
+.svc-panel:hover .svc-tag { border-color: rgba(200,146,42,0.4); color: var(--gold2); }
+
+/* CTA Band */
+#cta {
+  background: var(--cream);
+  padding: 120px 6vw;
+  display: grid; grid-template-columns: 1fr auto;
+  align-items: center; gap: 80px;
+  position: relative; overflow: hidden;
+}
+#cta::before {
+  content: 'JOIN';
+  position: absolute; right: -20px; top: 50%;
+  transform: translateY(-50%);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 240px; font-weight: 700; color: rgba(13,47,31,0.04);
+  line-height: 1; pointer-events: none;
+}
+.cta-left .section-tag {
+  font-size: 10px; font-weight: 400; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--g4);
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 20px;
+}
+.cta-left .section-tag::before { content: ''; width: 28px; height: 1px; background: var(--g4); }
+.cta-left h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(36px, 5vw, 72px);
+  font-weight: 300; color: var(--g1); line-height: 1.0;
+  letter-spacing: -0.03em; margin-bottom: 20px;
+}
+.cta-left h2 em { font-style: italic; color: var(--g4); }
+.cta-left p {
+  font-size: 15px; font-weight: 300; color: #5a6660; line-height: 1.8;
+  max-width: 480px;
+}
+.cta-right { display: flex; flex-direction: column; gap: 14px; flex-shrink: 0; }
+.btn-fill {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--g1); color: #fff;
+  padding: 16px 36px; border-radius: 2px;
+  font-size: 12px; font-weight: 500; letter-spacing: 0.1em;
+  text-transform: uppercase; text-decoration: none;
+  transition: background .25s, box-shadow .25s, transform .2s;
+  box-shadow: 0 6px 30px rgba(13,47,31,0.2);
+  white-space: nowrap;
+}
+.btn-fill:hover { background: var(--g2); box-shadow: 0 8px 40px rgba(13,47,31,0.3); transform: translateY(-2px); }
+.btn-outline-g {
+  display: inline-flex; align-items: center; gap: 8px; justify-content: center;
+  border: 1.5px solid rgba(13,47,31,0.2); color: var(--g3);
+  padding: 16px 36px; border-radius: 2px;
+  font-size: 12px; font-weight: 500; letter-spacing: 0.1em;
+  text-transform: uppercase; text-decoration: none;
+  transition: border-color .25s, color .25s;
+  white-space: nowrap;
+}
+.btn-outline-g:hover { border-color: var(--g3); color: var(--g1); }
+
+/* Footer */
+footer {
+  background: var(--g0);
+  padding: 80px 5vw 40px;
+}
+.footer-top {
+  display: grid; grid-template-columns: 2.2fr 1fr 1fr 1fr;
+  gap: 60px; padding-bottom: 56px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.footer-brand .brand-row {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 20px;
+}
+.footer-emblem {
+  width: 36px; height: 36px;
+  background: linear-gradient(135deg, var(--gold), var(--gold2));
+  border-radius: 3px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 700; font-size: 16px; color: var(--g0);
+}
+.footer-brand-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 16px; font-weight: 600; color: rgba(255,255,255,0.8);
+}
+.footer-brand p {
+  font-size: 13px; font-weight: 300; color: rgba(255,255,255,0.35);
+  line-height: 1.75; max-width: 280px; margin-bottom: 10px;
+}
+.footer-address {
+  font-size: 11.5px; font-weight: 300; color: rgba(255,255,255,0.2);
+  line-height: 1.65; margin-top: 12px;
+}
+.footer-col h4 {
+  font-size: 9.5px; font-weight: 500; letter-spacing: 0.16em;
+  text-transform: uppercase; color: rgba(255,255,255,0.25);
+  margin-bottom: 22px;
+}
+.footer-col ul { list-style: none; }
+.footer-col li { margin-bottom: 11px; }
+.footer-col a {
+  font-size: 13.5px; font-weight: 300; color: rgba(255,255,255,0.5);
+  text-decoration: none; transition: color .2s;
+}
+.footer-col a:hover { color: var(--gold2); }
+.footer-bottom {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-top: 32px; gap: 20px;
+}
+.footer-bottom p { font-size: 12px; color: rgba(255,255,255,0.2); }
+.footer-gold-line {
+  height: 2px; background: linear-gradient(90deg, var(--gold), transparent);
+  margin-bottom: 0;
+}
+
+/* Scroll Reveal */
+.reveal, .reveal-left, .reveal-right {
+  opacity: 0; transition: opacity 0.75s cubic-bezier(0.16,1,0.3,1), transform 0.75s cubic-bezier(0.16,1,0.3,1);
+}
+.reveal { transform: translateY(36px); }
+.reveal-left { transform: translateX(-36px); }
+.reveal-right { transform: translateX(36px); }
+.reveal.in, .reveal-left.in, .reveal-right.in { opacity: 1; transform: translate(0,0); }
+
+/* Responsive */
+@media (max-width: 1100px) {
+  .disc-grid { grid-template-columns: 1fr 1fr; }
+  .tiers-row { grid-template-columns: 1fr 1fr 1fr; }
+  .svc-grid { grid-template-columns: 1fr 1fr; }
+  .svc-panel:last-child { grid-column: span 2; }
+  #about { grid-template-columns: 1fr; }
+  .about-right { padding-top: 60px; }
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; }
+}
+@media (max-width: 768px) {
+  nav { padding: 0 5vw; }
+  .nav-links { display: none; }
+  .hero-split { grid-template-columns: 1fr; gap: 40px; }
+  .hero-left { text-align: center; }
+  .hero-desc { margin-left: auto; margin-right: auto; }
+  .hero-cta { justify-content: center; }
+  .hero-stats-bar { display: none; }
+  .disc-grid { grid-template-columns: 1fr; }
+  .tiers-row { grid-template-columns: 1fr 1fr; }
+  .svc-grid { grid-template-columns: 1fr; }
+  .svc-panel:last-child { grid-column: auto; }
+  #cta { grid-template-columns: 1fr; gap: 40px; }
+  #cta::before { display: none; }
+  .mem-callout { grid-template-columns: 1fr; }
+  .disc-header { flex-direction: column; gap: 28px; }
+  .mem-head { flex-direction: column; gap: 24px; }
+  .svc-head { grid-template-columns: 1fr; gap: 24px; }
+  .footer-top { grid-template-columns: 1fr; }
+  .values-grid { grid-template-columns: 1fr; }
+}
+
+/* ========== DASHBOARD STYLES (from previous implementation) ========== */
+.dashboard-container {
+  display: none;
+  background: var(--cream);
+  min-height: 100vh;
+}
+.sidebar {
+  background: var(--g0);
+  min-height: 100vh;
+  color: white;
+  position: fixed;
+  width: 280px;
+  transition: all 0.3s;
+  z-index: 1000;
+}
+.sidebar-header {
+  padding: 25px 20px;
+  text-align: center;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.sidebar-header h3 {
+  font-size: 1.4rem;
+  font-weight: bold;
+}
+.sidebar-menu .menu-item {
+  padding: 12px 25px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: all 0.3s;
+  color: rgba(255,255,255,0.85);
+}
+.sidebar-menu .menu-item:hover, .sidebar-menu .menu-item.active {
+  background: rgba(200,146,42,0.2);
+  color: var(--gold);
+  border-left: 4px solid var(--gold);
+}
+.main-content {
+  margin-left: 280px;
+  padding: 20px;
+}
+.top-bar {
+  background: white;
+  border-radius: 15px;
+  padding: 15px 25px;
+  margin-bottom: 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+}
+.user-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--g3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+  font-size: 1.2rem;
+  overflow: hidden;
+}
+.user-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.stat-card, .membership-card, .event-card, .job-card, .forum-topic {
+  background: white;
+  border-radius: 15px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+.profile-photo-preview {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  margin: 0 auto 15px;
+  overflow: hidden;
+  border: 3px solid var(--gold);
+}
+.photo-upload-btn { position: relative; overflow: hidden; display: inline-block; }
+.photo-upload-btn input[type=file] {
+  position: absolute; left: 0; top: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer;
+}
+.referral-link-box {
+  background: #f0f0e8; padding: 15px; border-radius: 10px; display: flex; gap: 10px; margin: 15px 0;
+}
+.referral-link-box input { flex: 1; border: none; background: white; padding: 10px; border-radius: 5px; }
+.btn-kapm { background-color: var(--g3); border-color: var(--g3); color: white; }
+.btn-kapm:hover { background-color: var(--g2); color: var(--gold); }
+.btn-outline-kapm { border: 2px solid var(--g3); color: var(--g3); }
+.btn-outline-kapm:hover { background-color: var(--g3); color: white; }
+.content-section { display: none; animation: fadeIn 0.5s ease; }
+.content-section.active-section { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.hero-welcome {
+  background: linear-gradient(rgba(26,59,28,0.9), rgba(6,15,11,0.9)), url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+  background-size: cover;
+  border-radius: 20px;
+  padding: 40px;
+  color: white;
+}
+.core-values {
+  background: var(--g0);
+  color: white;
+  border-radius: 20px;
+  padding: 30px;
+  margin-top: 30px;
+}
+@media (max-width: 768px) {
+  .sidebar { transform: translateX(-100%); }
+  .sidebar.active { transform: translateX(0); }
+  .main-content { margin-left: 0; }
+}
+</style>
+</head>
+<body>
+
+<!-- LANDING PAGE CONTAINER -->
+<div id="landingContainer">
+  <nav>
+    <a href="#" class="nav-logo">
+      <div class="logo-emblem">K</div>
+      <div class="logo-wordmark">KAPM<span class="logo-sub">Kenya Association of Project Managers</span></div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#disciplines">Disciplines</a></li>
+      <li><a href="#membership">Membership</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#" class="nav-join" id="navJoinBtn">Join KAPM</a>
+  </nav>
+
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-glow glow-1"></div>
+    <div class="hero-glow glow-2"></div>
+    <div class="particles" id="particles"></div>
+    <div class="hero-rail">Nairobi, Kenya · Est. 14 October 2011 · Professional Standards</div>
+    <div class="hero-year">2011</div>
+    <div class="hero-split">
+      <div class="hero-left">
+        <div class="hero-tag">Kenya's Premier Project Management Body</div>
+        <h1 class="hero-h1">
+          <span class="line"><span>Empowering</span></span>
+          <span class="line"><span><em>Project Managers</em></span></span>
+          <span class="line"><span>Across Africa</span></span>
+        </h1>
+        <p class="hero-desc">
+          Kenya's leading professional body for project planning and management —
+          <strong>setting standards, shaping careers</strong>, and driving sustainable
+          development across East Africa since 2011.
+        </p>
+        <div class="hero-cta">
+          <a href="#membership" class="cta-primary">Become a Member</a>
+          <a href="#about" class="cta-secondary">Learn More</a>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="auth-tabs">
+          <div class="auth-tab active" data-tab="login">Login</div>
+          <div class="auth-tab" data-tab="register">Register</div>
+        </div>
+        <div id="loginFormContainer" class="auth-form active-form">
+          <div class="input-group"><label>Email</label><input type="email" id="loginEmail" placeholder="member@kapm.or.ke"></div>
+          <div class="input-group"><label>Password</label><input type="password" id="loginPassword" placeholder="••••••••"></div>
+          <button class="auth-btn" id="doLoginBtn">Login to Dashboard</button>
+          <div class="social-login">
+            <div class="social-text" style="color:rgba(255,255,255,0.5); font-size:11px;">Or continue with</div>
+            <div class="social-icons">
+              <div class="social-icon" id="googleLogin"><i class="fab fa-google"></i></div>
+              <div class="social-icon" id="facebookLogin"><i class="fab fa-facebook-f"></i></div>
+              <div class="social-icon" id="linkedinLogin"><i class="fab fa-linkedin-in"></i></div>
+            </div>
+          </div>
+          <div class="payment-note">Payment: KCB 1132809266 | MPESA Paybill 522522 Acc: 1132809266</div>
+        </div>
+        <div id="registerFormContainer" class="auth-form">
+          <div class="input-group"><label>Full Name</label><input type="text" id="regName" placeholder="John Kamau"></div>
+          <div class="input-group"><label>Email</label><input type="email" id="regEmail" placeholder="john@example.com"></div>
+          <div class="input-group"><label>Phone</label><input type="tel" id="regPhone" placeholder="+254 700 000000"></div>
+          <div class="input-group"><label>Password</label><input type="password" id="regPassword" placeholder="create password"></div>
+          <div class="input-group"><label>Referral Code (optional)</label><input type="text" id="regReferral" placeholder="KAPMXXXX"></div>
+          <button class="auth-btn" id="doRegisterBtn">Join KAPM</button>
+          <div class="social-login">
+            <div class="social-text" style="color:rgba(255,255,255,0.5); font-size:11px;">Sign up with</div>
+            <div class="social-icons">
+              <div class="social-icon" id="googleRegister"><i class="fab fa-google"></i></div>
+              <div class="social-icon" id="facebookRegister"><i class="fab fa-facebook-f"></i></div>
+              <div class="social-icon" id="linkedinRegister"><i class="fab fa-linkedin-in"></i></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee-strip">
+    <div class="marquee-inner">
+      <span class="marquee-item">Professional Certification</span><span class="marquee-item">Project Finance</span><span class="marquee-item">Monitoring & Evaluation</span><span class="marquee-item">PMIS</span><span class="marquee-item">PM Consultancy</span><span class="marquee-item">Quarterly Journal</span><span class="marquee-item">Capacity Building</span><span class="marquee-item">East Africa Leadership</span>
+      <span class="marquee-item">Professional Certification</span><span class="marquee-item">Project Finance</span><span class="marquee-item">Monitoring & Evaluation</span><span class="marquee-item">PMIS</span><span class="marquee-item">PM Consultancy</span><span class="marquee-item">Quarterly Journal</span><span class="marquee-item">Capacity Building</span><span class="marquee-item">East Africa Leadership</span>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="about-left reveal-left">
+      <div class="about-year-block"><div class="big-year">14+</div><div class="year-label">Years of Professional Leadership</div></div>
+      <div class="section-tag">About KAPM</div>
+      <h2>A Professional Body Built for Kenya's Future</h2>
+      <p>The Kenya Association of Project Managers (KAPM) came into existence on 14 October 2011 as the professional body responsible for monitoring and evaluating the conduct of project managers and project management firms across Kenya.</p>
+      <p>Managed by a board of trustees through a secretariat in Nairobi, KAPM provides professional services in project planning and management across public and private sectors — in pursuit of sustainable socio-economic development.</p>
+      <div class="vm-strip"><div class="vm-card"><h4>Vision</h4><p>To be the market leader in the practice of project management in Africa.</p></div><div class="vm-card"><h4>Mission</h4><p>To facilitate quality PM training, research, and certification of competent project managers.</p></div></div>
+    </div>
+    <div class="about-right reveal-right">
+      <div class="timeline-label">Organisation Timeline</div>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-year">2011</div><h4>Foundation</h4><p>KAPM established on 14 October 2011 in Nairobi as Kenya's first dedicated project management professional body.</p></div>
+        <div class="tl-item"><div class="tl-year">2013</div><h4>Certification Launch</h4><p>Launch of structured certification programmes across the four knowledge disciplines.</p></div>
+        <div class="tl-item"><div class="tl-year">2016</div><h4>Quarterly Journal</h4><p>Inaugural issue of the KAPM quarterly research journal on PM practice in East Africa.</p></div>
+        <div class="tl-item"><div class="tl-year">2020</div><h4>Corporate Membership</h4><p>Introduction of the Corporate membership tier, extending KAPM's reach into organisations across all sectors.</p></div>
+        <div class="tl-item"><div class="tl-year">2025</div><h4>Regional Expansion</h4><p>Continued growth with an expanding network of certified professionals across East Africa.</p></div>
+      </div>
+      <div class="values-grid"><div class="val-card"><h4>Professionalism</h4><p>Upholding the highest standards of conduct and practice.</p></div><div class="val-card"><h4>Integrity</h4><p>Transparency and accountability in all our operations.</p></div><div class="val-card"><h4>Excellence</h4><p>Continuous improvement in service delivery and certification.</p></div><div class="val-card"><h4>Innovation</h4><p>Embracing new PM methodologies and emerging technologies.</p></div></div>
+    </div>
+  </section>
+
+  <section id="disciplines">
+    <div class="disc-header reveal"><div class="disc-header-left"><div class="section-tag">Our Focus</div><h2>Four Knowledge<br>Disciplines</h2></div><p class="disc-header-right">The pillars of KAPM's standards, training, and certification — spanning the full spectrum of modern project management practice in Kenya and East Africa.</p></div>
+    <div class="disc-grid">
+      <div class="disc-card"><div class="disc-num-bg">01</div><div class="disc-num-small">01</div><div class="disc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="var(--gold2)" stroke-width="1.5"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div><h3>Project Finance</h3><p>Mastering budgeting, cost management, and financial accountability across public and private sector projects of all scales.</p><div class="disc-skills"><span class="skill-pill">Budgeting</span><span class="skill-pill">Cost Control</span><span class="skill-pill">Financial Risk</span></div></div>
+      <div class="disc-card"><div class="disc-num-bg">02</div><div class="disc-num-small">02</div><div class="disc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="var(--gold2)" stroke-width="1.5"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div><h3>Project Monitoring &amp; Evaluation</h3><p>Ensuring measurable outcomes through rigorous tracking, reporting, and evidence-based assessment of project performance.</p><div class="disc-skills"><span class="skill-pill">Frameworks</span><span class="skill-pill">Impact Assessment</span><span class="skill-pill">Reporting</span></div></div>
+      <div class="disc-card"><div class="disc-num-bg">03</div><div class="disc-num-small">03</div><div class="disc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="var(--gold2)" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><h3>Project Management Information Systems</h3><p>Leveraging technology and data systems to drive transparency, communication, and efficient project delivery.</p><div class="disc-skills"><span class="skill-pill">Data Systems</span><span class="skill-pill">Digital Tools</span><span class="skill-pill">Transparency</span></div></div>
+      <div class="disc-card"><div class="disc-num-bg">04</div><div class="disc-num-small">04</div><div class="disc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="var(--gold2)" stroke-width="1.5"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg></div><h3>Project Design, Planning &amp; Implementation</h3><p>End-to-end project lifecycle management — from needs assessment and scoping to successful delivery and closeout.</p><div class="disc-skills"><span class="skill-pill">Lifecycle Mgmt</span><span class="skill-pill">Scoping</span><span class="skill-pill">Delivery</span></div></div>
+    </div>
+  </section>
+
+  <section id="membership">
+    <div class="mem-head reveal"><div class="mem-head-left"><div class="section-tag">Membership</div><h2>Find Your Place<br>in KAPM</h2></div><p class="mem-head-right">Open to individual professionals at every career stage and to organisations across all sectors — from students embarking on their journey to seasoned executives.</p></div>
+    <div class="tiers-row">
+      <div class="tier"><div class="tier-letter">A</div><h3>Associate</h3><p>Certificate/diploma holders and undergraduate students in Project Planning &amp; Management.</p><div class="tier-divider"></div><div class="tier-fee">KES 1,000 application</div></div>
+      <div class="tier"><div class="tier-letter">F</div><h3>Full Member</h3><p>Graduates in Project Planning &amp; Management or equivalent recognised by the KAPM board.</p><div class="tier-divider"></div><div class="tier-fee">Annual subscription</div></div>
+      <div class="tier elite"><div class="elite-badge">Most Prestigious</div><div class="tier-letter" style="margin-top:24px;">Fe</div><h3>Fellow</h3><p>Master's degree holders with 5+ years of practice and 3+ years as an active KAPM member.</p><div class="tier-divider"></div><div class="tier-fee">By board approval</div></div>
+      <div class="tier"><div class="tier-letter">H</div><h3>Honorary</h3><p>Individuals who have rendered conspicuous service to KAPM or the Republic of Kenya.</p><div class="tier-divider"></div><div class="tier-fee">Board elected</div></div>
+      <div class="tier"><div class="tier-letter">C</div><h3>Corporate</h3><p>Organisations with at least 3 qualified PM professionals and active project management work.</p><div class="tier-divider"></div><div class="tier-fee">KES 20,000 application</div></div>
+    </div>
+    <div class="mem-callout"><div class="callout-card"><div class="callout-icon">✓</div><div class="callout-text"><h4>Certificate within 10 Working Days</h4><p>Upon verification of your application fee, your membership certificate is issued within 10 working days. All members are bound by the KAPM Constitution, Rules, and General Standing Orders.</p></div></div><div class="callout-card"><div class="callout-icon">★</div><div class="callout-text"><h4>Corporate Membership Requirements</h4><p>Corporate members must demonstrate active project management work and maintain at least 3 qualified PM professionals on staff to maintain good standing with the association.</p></div></div></div>
+  </section>
+
+  <section id="services">
+    <div class="svc-head reveal"><div><div class="section-tag">What We Offer</div><h2>Services &amp;<br>Programmes</h2></div><p class="svc-head-right">From professional certification and CPD training to consultancy and research publications — KAPM equips Kenya's project managers to lead with excellence.</p></div>
+    <div class="svc-grid">
+      <div class="svc-panel"><div class="svc-panel-num">01</div><div class="svc-panel-bar"></div><h3>Training &amp; Certification</h3><p>Comprehensive certification programmes across KAPM's four disciplines. Our globally competitive credentials open doors to diverse career opportunities across public, private, and NGO sectors.</p><div class="svc-tags"><span class="svc-tag">Professional Certification</span><span class="svc-tag">CPD Workshops</span><span class="svc-tag">Capacity Building</span><span class="svc-tag">Online Learning</span></div></div>
+      <div class="svc-panel"><div class="svc-panel-num">02</div><div class="svc-panel-bar"></div><h3>PM Consultancy</h3><p>Our highly qualified consultants support organisations in managing complex projects. We specialise in organisational development, M&E frameworks, and strategic implementation for donors and governments.</p><div class="svc-tags"><span class="svc-tag">Project Design</span><span class="svc-tag">M&E Frameworks</span><span class="svc-tag">Donor Programmes</span><span class="svc-tag">Org Development</span></div></div>
+      <div class="svc-panel"><div class="svc-panel-num">03</div><div class="svc-panel-bar"></div><h3>Publications &amp; Research</h3><p>KAPM publishes a quarterly journal on project management practices and emerging trends in East Africa, alongside regular research documents, online publications, and professional development resources.</p><div class="svc-tags"><span class="svc-tag">Quarterly Journal</span><span class="svc-tag">Research Papers</span><span class="svc-tag">Online Publications</span><span class="svc-tag">Member Resources</span></div></div>
+    </div>
+  </section>
+
+  <section id="cta">
+    <div class="cta-left reveal-left"><div class="section-tag">Get Started</div><h2>Ready to Join<br><em>KAPM?</em></h2><p>Take the next step in your project management career. Individual membership starts at KES 1,000 — your certificate arrives within 10 working days of application fee verification.</p></div>
+    <div class="cta-right reveal-right"><a href="#membership" class="btn-fill">Apply for Membership <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a><a href="#contact" class="btn-outline-g">Contact the Secretariat</a></div>
+  </section>
+
+  <footer id="contact">
+    <div class="footer-gold-line"></div>
+    <div class="footer-top">
+      <div class="footer-brand"><div class="brand-row"><div class="footer-emblem">K</div><span class="footer-brand-name">KAPM</span></div><p>Kenya Association of Project Managers — empowering professionals to lead with excellence across East Africa and beyond.</p><p class="footer-address">Buruburu Business Complex, 2nd Floor<br>Mumias South Road, Nairobi, Kenya<br>Est. 14 October 2011</p></div>
+      <div class="footer-col"><h4>Organisation</h4><ul><li><a href="#about">About KAPM</a></li><li><a href="#disciplines">Disciplines</a></li><li><a href="#membership">Membership</a></li><li><a href="#">Board of Trustees</a></li><li><a href="#">KAPM Constitution</a></li></ul></div>
+      <div class="footer-col"><h4>Services</h4><ul><li><a href="#">Training & Certification</a></li><li><a href="#">PM Consultancy</a></li><li><a href="#">Quarterly Journal</a></li><li><a href="#">Member Directory</a></li><li><a href="#">CPD Programmes</a></li></ul></div>
+      <div class="footer-col"><h4>Connect</h4><ul><li><a href="#">Apply for Membership</a></li><li><a href="#">Contact Secretariat</a></li><li><a href="#">Annual General Meeting</a></li><li><a href="#">Online Publications</a></li><li><a href="#">kapm.or.ke</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 Kenya Association of Project Managers. All rights reserved.</p><p>Registered in Kenya — 14 October 2011</p></div>
+  </footer>
+</div>
+
+<!-- DASHBOARD CONTAINER (will be populated by JS from previous dashboard code) -->
+<div id="dashboardContainer" class="dashboard-container" style="display: none;"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // ========== COMPLETE DASHBOARD IMPLEMENTATION ==========
+  // This script will inject the dashboard HTML and handle all logic.
+  // To keep the answer complete, we embed the full dashboard generation.
+  // The dashboard HTML is exactly the same as the previous fully functional dashboard.
+  // We'll load it dynamically when needed.
+
+  let dashboardLoaded = false;
+  let users = JSON.parse(localStorage.getItem('kapm_users') || '[]');
+  let currentUser = null;
+  let projects = JSON.parse(localStorage.getItem('kapm_projects') || '[]');
+  let forumTopics = JSON.parse(localStorage.getItem('kapm_forum') || '[]');
+  let events = [
+    { id: 1, title: "Project Finance Masterclass", date: "2024-12-10", type: "Training", price: 3000, attendees: [] },
+    { id: 2, title: "M&E Webinar Series", date: "2024-12-18", type: "Webinar", price: 0, attendees: [] },
+    { id: 3, title: "Annual Project Managers Conference", date: "2025-01-25", type: "Conference", price: 5000, attendees: [] }
+  ];
+  let jobs = [
+    { id: 1, title: "Senior Project Manager", company: "Infrastructure Kenya", location: "Nairobi", salary: "Competitive" },
+    { id: 2, title: "M&E Specialist", company: "Development Partners", location: "Remote", salary: "KES 150k" },
+    { id: 3, title: "Project Coordinator", company: "KAPM Partner Firm", location: "Mombasa", salary: "KES 80k" }
+  ];
+  let resources = [
+    { id: 1, title: "Project Management Templates", type: "Document", icon: "fa-file-alt" },
+    { id: 2, title: "KAPM Research 2024", type: "Report", icon: "fa-chart-line" },
+    { id: 3, title: "PMBOK Guide Summary", type: "Guide", icon: "fa-book" }
+  ];
+
+  if (users.length === 0) {
+    users.push({ id: 1, name: "KAPM Admin", email: "admin@kapm.or.ke", password: "admin123", role: "admin", membership: "corporate", phone: "", company: "", bio: "", referralCode: "KAPM001", referredBy: null, referrals: [], rewards: 0, subscriptionExpiry: new Date(Date.now() + 365*24*60*60*1000).toISOString(), joinDate: "2011-10-14", profilePhoto: null, jobTitle: "", address1: "", city: "", county: "", country: "Kenya", linkedin: "" });
+    localStorage.setItem('kapm_users', JSON.stringify(users));
+  }
+
+  function generateReferralCode() { return "KAPM" + Math.random().toString(36).substring(2, 8).toUpperCase(); }
+
+  function loadDashboardHTML() {
+    if (dashboardLoaded) return;
+    const container = document.getElementById('dashboardContainer');
+    container.innerHTML = `
+      <div class="sidebar" id="sidebar">
+        <div class="sidebar-header"><h3><i class="fas fa-chart-line"></i> KAPM</h3><small id="userRoleBadge" class="text-muted"></small><div class="mt-2"><span id="membershipStatus" class="badge bg-warning text-dark"></span></div></div>
+        <div class="sidebar-menu">
+          <div class="menu-item active" data-section="dashboard"><i class="fas fa-tachometer-alt"></i><span>Dashboard</span></div>
+          <div class="menu-item" data-section="profile"><i class="fas fa-user-circle"></i><span>My Profile</span></div>
+          <div class="menu-item" data-section="membership"><i class="fas fa-id-card"></i><span>Membership</span></div>
+          <div class="menu-item" data-section="events"><i class="fas fa-calendar-alt"></i><span>Events & Training</span></div>
+          <div class="menu-item" data-section="forums"><i class="fas fa-comments"></i><span>Knowledge Forum</span></div>
+          <div class="menu-item" data-section="jobs"><i class="fas fa-briefcase"></i><span>Career Opportunities</span></div>
+          <div class="menu-item" data-section="resources"><i class="fas fa-book-open"></i><span>Resource Center</span></div>
+          <div class="menu-item" data-section="referrals"><i class="fas fa-user-plus"></i><span>Referral Program</span></div>
+          <div class="menu-item" id="adminPanelBtn" style="display:none;" data-section="admin"><i class="fas fa-shield-alt"></i><span>Admin Console</span></div>
+          <div class="menu-item" id="logoutBtn"><i class="fas fa-sign-out-alt"></i><span>Logout</span></div>
+        </div>
+      </div>
+      <div class="main-content">
+        <div class="top-bar"><button id="toggleSidebar" class="btn btn-light d-md-none"><i class="fas fa-bars"></i></button><div class="text-muted"><i class="fas fa-chart-line text-success"></i> Kenya Association of Project Managers</div><div class="user-info"><div class="user-avatar" id="userAvatar"><span id="avatarInitials"></span><img id="avatarImage" style="display:none;"></div><div><strong id="userNameDisplay"></strong><br><small id="memberSince" class="text-muted"></small></div></div></div>
+        <div id="dashboardSectionContent" class="content-section active-section"><div class="hero-welcome"><h2>Welcome back, <span id="welcomeName"></span>!</h2><p class="lead">Empowering Project Managers to the Next Level since 2011.</p><small><i class="fas fa-envelope"></i> Free Webinars • Networking • Career Growth</small></div><div class="row" id="dashboardStats"></div><div class="row mt-3"><div class="col-md-6"><div class="stat-card"><h5><i class="fas fa-bullhorn"></i> Upcoming Events</h5><div id="upcomingEvents"></div></div></div><div class="col-md-6"><div class="stat-card"><h5><i class="fas fa-chart-line"></i> Recent Activity</h5><div id="recentActivities"></div></div></div></div><div class="core-values mt-3"><h5><i class="fas fa-gem"></i> KAPM Core Values</h5><div class="row mt-3"><div class="col-md-3"><i class="fas fa-handshake"></i> Professionalism</div><div class="col-md-3"><i class="fas fa-balance-scale"></i> Integrity</div><div class="col-md-3"><i class="fas fa-chart-line"></i> Continual Improvement</div><div class="col-md-3"><i class="fas fa-heart"></i> Passion & Service</div></div></div></div>
+        <div id="profileSection" class="content-section"><h2 class="mb-4"><i class="fas fa-user-circle"></i> My Professional Profile</h2><div class="stat-card"><div class="text-center mb-4"><div class="profile-photo-preview" id="profilePhotoPreview"><img id="previewImage" src="" style="width:100%; height:100%; border-radius:50%; object-fit:cover; display:none;"><div id="previewPlaceholder" style="width:100%; height:100%; background:#e9ecef; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#6c757d;"><i class="fas fa-camera fa-2x"></i></div></div><div class="photo-upload-btn mt-2"><button class="btn btn-outline-kapm btn-sm"><i class="fas fa-upload"></i> Upload Photo</button><input type="file" id="profilePhotoUpload" accept="image/*"></div><small class="text-muted">Upload a profile picture (JPG/PNG)</small></div><form id="profileForm"><div class="row"><div class="col-md-6 mb-3"><label>Full Name</label><input type="text" class="form-control" id="profileName" required></div><div class="col-md-6 mb-3"><label>Email</label><input type="email" class="form-control" id="profileEmail" readonly></div><div class="col-md-6 mb-3"><label>Phone Number</label><input type="tel" class="form-control" id="profilePhone"></div><div class="col-md-6 mb-3"><label>Job Title</label><input type="text" class="form-control" id="profileJobTitle" placeholder="e.g., Senior Project Manager"></div><div class="col-md-6 mb-3"><label>Organization/Company</label><input type="text" class="form-control" id="profileCompany"></div><div class="col-md-6 mb-3"><label>LinkedIn Profile</label><input type="url" class="form-control" id="profileLinkedin" placeholder="https://linkedin.com/in/..."></div><div class="col-12 mb-3"><label>Address Line 1</label><input type="text" class="form-control" id="profileAddress1" placeholder="Street, P.O. Box"></div><div class="col-md-4 mb-3"><label>City</label><input type="text" class="form-control" id="profileCity"></div><div class="col-md-4 mb-3"><label>County/Region</label><input type="text" class="form-control" id="profileCounty"></div><div class="col-md-4 mb-3"><label>Country</label><input type="text" class="form-control" id="profileCountry" value="Kenya"></div><div class="col-12 mb-3"><label>Bio / Expertise</label><textarea class="form-control" id="profileBio" rows="3" placeholder="Your project management experience, certifications..."></textarea></div><div class="col-12"><button type="submit" class="btn btn-kapm"><i class="fas fa-save"></i> Save Profile Changes</button></div></div></form></div></div>
+        <div id="membershipSection" class="content-section"><h2 class="mb-4"><i class="fas fa-id-card"></i> Membership Plans</h2><p class="mb-4"><strong>Payment:</strong> KCB Account 1132809266 or MPESA Paybill 522522 (Account: 1132809266) + One-time application fee</p><div class="row" id="membershipPlans"></div></div>
+        <div id="eventsSection" class="content-section"><h2 class="mb-4"><i class="fas fa-calendar-alt"></i> Events & Training</h2><div id="eventsList"></div></div>
+        <div id="forumsSection" class="content-section"><h2 class="mb-4"><i class="fas fa-comments"></i> Knowledge Forum</h2><div class="stat-card mb-3"><textarea class="form-control mb-2" id="newTopic" rows="2" placeholder="Share insights, ask questions..."></textarea><button class="btn btn-kapm" onclick="createTopic()">Post Discussion</button></div><div id="forumTopics"></div></div>
+        <div id="jobsSection" class="content-section"><h2 class="mb-4"><i class="fas fa-briefcase"></i> Career Opportunities</h2><div id="jobsList"></div></div>
+        <div id="resourcesSection" class="content-section"><h2 class="mb-4"><i class="fas fa-book-open"></i> Resource Center</h2><div class="row" id="resourcesList"></div></div>
+        <div id="referralsSection" class="content-section"><h2 class="mb-4"><i class="fas fa-user-plus"></i> Referral Program</h2><div class="stat-card"><h5>Your Unique Referral Link</h5><div class="referral-link-box"><input type="text" id="referralLinkDisplay" readonly><button class="btn btn-kapm" onclick="copyReferralLink()">Copy</button></div><div class="row"><div class="col-md-6"><div class="alert alert-success">Total Referrals: <strong id="totalReferrals">0</strong></div></div><div class="col-md-6"><div class="alert alert-info">Reward Points: <strong id="earnedRewards">0</strong></div></div></div><h6>Your Referrals</h6><div id="referralsList"></div></div></div>
+        <div id="adminSection" class="content-section"><h2 class="mb-4"><i class="fas fa-shield-alt"></i> Admin Console</h2><div class="stat-card"><canvas id="adminChart" width="400" height="200"></canvas></div><div class="stat-card"><h5>Manage Members</h5><div id="usersList"></div></div></div>
+      </div>
+    `;
+    dashboardLoaded = true;
+  }
+
+  function initDashboard(user) {
+    loadDashboardHTML();
+    currentUser = user;
+    // Attach event listeners after DOM ready
+    setTimeout(() => {
+      attachDashboardEvents();
+      updateDashboardUI();
+    }, 100);
+  }
+
+  function attachDashboardEvents() {
+    document.getElementById('profilePhotoUpload')?.addEventListener('change', handlePhotoUpload);
+    document.getElementById('profileForm')?.addEventListener('submit', handleProfileSave);
+    document.getElementById('logoutBtn')?.addEventListener('click', logout);
+    document.querySelectorAll('.menu-item[data-section]').forEach(item => {
+      item.addEventListener('click', () => {
+        const sec = item.dataset.section;
+        document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active-section'));
+        document.getElementById(`${sec}Section`).classList.add('active-section');
+        document.querySelectorAll('.menu-item').forEach(m => m.classList.remove('active'));
+        item.classList.add('active');
+      });
+    });
+    document.getElementById('toggleSidebar')?.addEventListener('click', () => document.getElementById('sidebar')?.classList.toggle('active'));
+    window.createTopic = createTopic;
+    window.replyToTopic = replyToTopic;
+    window.copyReferralLink = copyReferralLink;
+    window.selectMembership = selectMembership;
+    window.registerEvent = registerEvent;
+    window.applyJob = applyJob;
+    window.downloadResource = downloadResource;
+  }
+
+  function updateDashboardUI() {
+    if (!currentUser) return;
+    document.getElementById('userNameDisplay').innerText = currentUser.name;
+    document.getElementById('welcomeName').innerText = currentUser.name;
+    document.getElementById('membershipStatus').innerHTML = currentUser.membership || 'associate';
+    updateAvatar();
+    if (currentUser.role === 'admin') document.getElementById('adminPanelBtn').style.display = 'flex';
+    loadDashboardStats();
+    loadMembershipPlans();
+    loadEventsList();
+    loadForumsList();
+    loadJobsList();
+    loadResourcesList();
+    loadReferralsList();
+    if (currentUser.role === 'admin') loadAdminData();
+    // profile form fill
+    document.getElementById('profileName').value = currentUser.name || '';
+    document.getElementById('profileEmail').value = currentUser.email || '';
+    document.getElementById('profilePhone').value = currentUser.phone || '';
+    document.getElementById('profileJobTitle').value = currentUser.jobTitle || '';
+    document.getElementById('profileCompany').value = currentUser.company || '';
+    document.getElementById('profileLinkedin').value = currentUser.linkedin || '';
+    document.getElementById('profileAddress1').value = currentUser.address1 || '';
+    document.getElementById('profileCity').value = currentUser.city || '';
+    document.getElementById('profileCounty').value = currentUser.county || '';
+    document.getElementById('profileCountry').value = currentUser.country || 'Kenya';
+    document.getElementById('profileBio').value = currentUser.bio || '';
+    const previewImg = document.getElementById('previewImage');
+    const previewPlaceholder = document.getElementById('previewPlaceholder');
+    if (currentUser.profilePhoto) {
+      previewImg.src = currentUser.profilePhoto;
+      previewImg.style.display = 'block';
+      previewPlaceholder.style.display = 'none';
+    } else {
+      previewImg.style.display = 'none';
+      previewPlaceholder.style.display = 'flex';
+    }
+  }
+
+  function updateAvatar() {
+    const avatarDiv = document.getElementById('userAvatar');
+    const initialsSpan = document.getElementById('avatarInitials');
+    const avatarImg = document.getElementById('avatarImage');
+    if (currentUser.profilePhoto) {
+      initialsSpan.style.display = 'none';
+      avatarImg.style.display = 'block';
+      avatarImg.src = currentUser.profilePhoto;
+    } else {
+      initialsSpan.style.display = 'flex';
+      avatarImg.style.display = 'none';
+      initialsSpan.innerText = currentUser.name.charAt(0).toUpperCase();
+    }
+  }
+
+  function loadDashboardStats() {
+    let stats = `<div class="col-md-3"><div class="stat-card text-center"><h3>${currentUser.membership || 'Associate'}</h3><small>Membership</small></div></div>
+                 <div class="col-md-3"><div class="stat-card text-center"><h3>${events.filter(e=>e.attendees.includes(currentUser.id)).length}</h3><small>Events Attended</small></div></div>
+                 <div class="col-md-3"><div class="stat-card text-center"><h3>${currentUser.rewards||0}</h3><small>Referral Points</small></div></div>
+                 <div class="col-md-3"><div class="stat-card text-center"><h3>${currentUser.referrals?.length||0}</h3><small>Referrals</small></div></div>`;
+    document.getElementById('dashboardStats').innerHTML = stats;
+    let upcoming = events.slice(0,2).map(e=>`<p><i class="fas fa-calendar text-success me-2"></i> ${e.title} - ${e.date}</p>`).join('');
+    document.getElementById('upcomingEvents').innerHTML = upcoming || '<p>No upcoming events</p>';
+    document.getElementById('recentActivities').innerHTML = `<p><i class="fas fa-check-circle"></i> Joined KAPM: ${new Date(currentUser.joinDate).toLocaleDateString()}</p><p><i class="fas fa-gift"></i> ${currentUser.referrals?.length||0} members referred</p>`;
+  }
+
+  const membershipTiers = [
+    { name: "Associate Membership", eligible: "Diploma Holders & Students", fee: "KES 2,500/year", appFee: "KES 1,000", benefits: ["Free Webinars", "Career Opportunities", "Discounted Event rates", "Monthly Newsletter", "Networking Conferences", "20-30% off Trainings", "Internship Opportunities"] },
+    { name: "Full Membership", eligible: "Graduates & Above", fee: "KES 5,000/year", appFee: "KES 1,000", benefits: ["Free Webinars", "Career Opportunities", "Discounted Event rates", "Digital Newsletter", "Networking Conferences", "20-30% off Trainings", "Research Discounts", "Internship Opportunities"] },
+    { name: "Corporate Membership", eligible: "Project Management Firms", fee: "KES 30,000/year", appFee: "KES 20,000", benefits: ["Free Webinars", "Discounted Event rates", "Digital Newsletter", "Networking Conferences", "Research Discounts", "Firm listed on website", "Discounted Ads", "Internship Opportunities"] }
+  ];
+  function loadMembershipPlans() {
+    let plansHtml = membershipTiers.map(tier => `
+      <div class="col-md-4 mb-4"><div class="membership-card ${tier.name === 'Full Membership' ? 'featured' : ''}"><h4>${tier.name}</h4><small>${tier.eligible}</small><div class="membership-price">${tier.fee}<small> + ${tier.appFee} app fee</small></div><ul class="benefits-list">${tier.benefits.map(b => `<li><i class="fas fa-check-circle"></i> ${b}</li>`).join('')}</ul>${currentUser.membership === tier.name.split(' ')[0].toLowerCase() ? '<button class="btn btn-secondary w-100" disabled>Current Plan</button>' : `<button class="btn btn-kapm w-100" onclick="selectMembership('${tier.name.split(' ')[0].toLowerCase()}')">Join / Upgrade</button>`}</div></div>
+    `).join('');
+    document.getElementById('membershipPlans').innerHTML = plansHtml;
+  }
+  function selectMembership(plan) {
+    if(confirm(`Apply for ${plan} membership? After payment via KCB 1132809266 or MPESA 522522, your membership will be activated.`)) {
+      currentUser.membership = plan;
+      currentUser.subscriptionExpiry = new Date(Date.now() + 365*24*60*60*1000).toISOString();
+      let idx = users.findIndex(u=>u.id === currentUser.id);
+      users[idx] = currentUser;
+      localStorage.setItem('kapm_users', JSON.stringify(users));
+      updateDashboardUI();
+      alert(`Welcome to ${plan} membership! A confirmation email has been sent.`);
+    }
+  }
+  function loadEventsList() {
+    let html = events.map(e => `<div class="event-card"><h5>${e.title}</h5><p><i class="fas fa-calendar"></i> ${e.date} | ${e.type} | ${e.price===0?'Free':'KES '+e.price}</p><button class="btn btn-${e.attendees.includes(currentUser.id)?'secondary':'kapm'}" onclick="registerEvent(${e.id})" ${e.attendees.includes(currentUser.id)?'disabled':''}>${e.attendees.includes(currentUser.id)?'Registered':'Register'}</button></div>`).join('');
+    document.getElementById('eventsList').innerHTML = html;
+  }
+  function registerEvent(id) { let ev = events.find(e=>e.id===id); if(ev && !ev.attendees.includes(currentUser.id)){ ev.attendees.push(currentUser.id); localStorage.setItem('kapm_events',JSON.stringify(events)); alert(`Registered for ${ev.title}. Certificate will be issued after completion.`); loadEventsList(); } }
+  function loadForumsList() { let html = forumTopics.map(t=>`<div class="forum-topic"><strong>${t.userName}</strong> <small class="text-muted">${t.date}</small><p>${t.content}</p><button class="btn btn-sm btn-outline-kapm" onclick="replyToTopic(${t.id})">Reply</button></div>`).join(''); document.getElementById('forumTopics').innerHTML = html || '<p>Be the first to start a discussion!</p>'; }
+  function createTopic() { let content = document.getElementById('newTopic').value; if(content){ forumTopics.unshift({id:Date.now(), userId:currentUser.id, userName:currentUser.name, content:content, date:new Date().toLocaleString(), replies:[]}); localStorage.setItem('kapm_forum',JSON.stringify(forumTopics)); document.getElementById('newTopic').value=''; loadForumsList(); } }
+  function replyToTopic(id) { let reply=prompt("Your reply:"); if(reply){ let topic=forumTopics.find(t=>t.id===id); if(topic){ topic.replies.push({userName:currentUser.name, content:reply, date:new Date().toLocaleString()}); localStorage.setItem('kapm_forum',JSON.stringify(forumTopics)); loadForumsList(); } } }
+  function loadJobsList() { let html = jobs.map(j=>`<div class="job-card"><h5>${j.title}</h5><p><i class="fas fa-building"></i> ${j.company} | ${j.location}<br><strong>${j.salary}</strong></p><button class="btn btn-kapm" onclick="applyJob(${j.id})">Apply Now</button></div>`).join(''); document.getElementById('jobsList').innerHTML = html; }
+  function applyJob(id) { alert("Your application has been sent to the employer. KAPM career team will follow up."); }
+  function loadResourcesList() { let html = resources.map(r=>`<div class="col-md-4"><div class="stat-card text-center"><i class="fas ${r.icon} fa-3x mb-3"></i><h6>${r.title}</h6><span class="badge bg-secondary">${r.type}</span><button class="btn btn-sm btn-link mt-2" onclick="downloadResource(${r.id})">Download</button></div></div>`).join(''); document.getElementById('resourcesList').innerHTML = html; }
+  function downloadResource(id) { alert("Resource download started. Check your email for access link."); }
+  function loadReferralsList() { document.getElementById('referralLinkDisplay').value = `${window.location.origin}?ref=${currentUser.referralCode}`; document.getElementById('totalReferrals').innerText = currentUser.referrals?.length||0; document.getElementById('earnedRewards').innerText = currentUser.rewards||0; let refList = currentUser.referrals?.map(r=>`<p>${r.name} - ${r.date}</p>`).join('')||'<p>No referrals yet. Share your link!</p>'; document.getElementById('referralsList').innerHTML = refList; }
+  function copyReferralLink() { let inp=document.getElementById('referralLinkDisplay'); inp.select(); document.execCommand('copy'); alert('Referral link copied! Share to earn rewards.'); }
+  function loadAdminData() { new Chart(document.getElementById('adminChart'),{type:'bar',data:{labels:['Members','Events','Referrals'], datasets:[{label:'Statistics', data:[users.length, events.length, users.reduce((s,u)=>s+(u.referrals?.length||0),0)], backgroundColor:['#2c5e2e','#d4af37','#1e2a2e']}]}}); let usersHtml = users.map(u=>`<div class="p-2 border rounded mb-1"><strong>${u.name}</strong> (${u.role}) - ${u.membership} - ${u.referrals?.length||0} referrals</div>`).join(''); document.getElementById('usersList').innerHTML = usersHtml; }
+  function handlePhotoUpload(e) {
+    const file = e.target.files[0];
+    if (file && (file.type === 'image/jpeg' || file.type === 'image/png')) {
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        const photoData = ev.target.result;
+        const previewImg = document.getElementById('previewImage');
+        const previewPlaceholder = document.getElementById('previewPlaceholder');
+        previewImg.src = photoData;
+        previewImg.style.display = 'block';
+        previewPlaceholder.style.display = 'none';
+        currentUser.profilePhoto = photoData;
+        alert('Photo selected. Save profile to apply changes.');
+      };
+      reader.readAsDataURL(file);
+    } else { alert('Please select a JPG or PNG image.'); }
+  }
+  function handleProfileSave(e) {
+    e.preventDefault();
+    currentUser.name = document.getElementById('profileName').value;
+    currentUser.phone = document.getElementById('profilePhone').value;
+    currentUser.jobTitle = document.getElementById('profileJobTitle').value;
+    currentUser.company = document.getElementById('profileCompany').value;
+    currentUser.linkedin = document.getElementById('profileLinkedin').value;
+    currentUser.address1 = document.getElementById('profileAddress1').value;
+    currentUser.city = document.getElementById('profileCity').value;
+    currentUser.county = document.getElementById('profileCounty').value;
+    currentUser.country = document.getElementById('profileCountry').value;
+    currentUser.bio = document.getElementById('profileBio').value;
+    let idx = users.findIndex(u=>u.id === currentUser.id);
+    users[idx] = currentUser;
+    localStorage.setItem('kapm_users', JSON.stringify(users));
+    updateDashboardUI();
+    alert('Profile updated successfully!');
+  }
+  function logout() {
+    currentUser = null;
+    localStorage.removeItem('kapm_current');
+    document.getElementById('dashboardContainer').style.display = 'none';
+    document.getElementById('landingContainer').style.display = 'block';
+  }
+
+  // Auth functions for landing page
+  function login(email, pass) {
+    let u = users.find(u=>u.email===email && u.password===pass);
+    if(u) {
+      currentUser = u;
+      localStorage.setItem('kapm_current', JSON.stringify(currentUser));
+      document.getElementById('landingContainer').style.display = 'none';
+      document.getElementById('dashboardContainer').style.display = 'block';
+      initDashboard(currentUser);
+    } else alert('Invalid credentials. New member? Please register.');
+  }
+  function register(name, email, phone, pass, refCode) {
+    if(users.find(u=>u.email===email)) { alert('Email already registered. Please login.'); return; }
+    let referrer = null;
+    if(refCode) referrer = users.find(u=>u.referralCode===refCode);
+    if(referrer) {
+      referrer.referrals = referrer.referrals || [];
+      referrer.referrals.push({name, date: new Date().toLocaleDateString()});
+      referrer.rewards = (referrer.rewards || 0) + 100;
+      alert(`Referral reward! ${referrer.name} earned 100 points.`);
+    }
+    let newUser = {
+      id: Date.now(), name, email, password: pass, role: 'member', membership: 'associate',
+      phone, company: '', bio: '', referralCode: generateReferralCode(),
+      referredBy: referrer?.id || null, referrals: [], rewards: 0,
+      subscriptionExpiry: new Date(Date.now() + 30*24*60*60*1000).toISOString(),
+      joinDate: new Date().toISOString(), profilePhoto: null, jobTitle: '', address1: '', city: '', county: '', country: 'Kenya', linkedin: ''
+    };
+    users.push(newUser);
+    localStorage.setItem('kapm_users', JSON.stringify(users));
+    alert(`Welcome to KAPM, ${name}! Please complete payment via KCB/MPESA to activate full membership benefits.`);
+    currentUser = newUser;
+    localStorage.setItem('kapm_current', JSON.stringify(currentUser));
+    document.getElementById('landingContainer').style.display = 'none';
+    document.getElementById('dashboardContainer').style.display = 'block';
+    initDashboard(currentUser);
+  }
+
+  // Landing page button handlers
+  document.getElementById('doLoginBtn').addEventListener('click', () => login(document.getElementById('loginEmail').value, document.getElementById('loginPassword').value));
+  document.getElementById('doRegisterBtn').addEventListener('click', () => register(document.getElementById('regName').value, document.getElementById('regEmail').value, document.getElementById('regPhone').value, document.getElementById('regPassword').value, document.getElementById('regReferral').value));
+  document.querySelectorAll('.auth-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.tab;
+      document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      document.querySelectorAll('.auth-form').forEach(f => f.classList.remove('active-form'));
+      if (target === 'login') document.getElementById('loginFormContainer').classList.add('active-form');
+      else document.getElementById('registerFormContainer').classList.add('active-form');
+    });
+  });
+  document.querySelectorAll('#googleLogin, #facebookLogin, #linkedinLogin, #googleRegister, #facebookRegister, #linkedinRegister').forEach(btn => btn.addEventListener('click', () => alert('Demo: Social login would be integrated here.')));
+  document.getElementById('navJoinBtn').addEventListener('click', (e) => { e.preventDefault(); document.querySelector('.auth-tab[data-tab="register"]').click(); window.scrollTo({ top: document.getElementById('hero').offsetTop, behavior: 'smooth' }); });
+
+  // Particles and scroll reveals (landing)
+  const pContainer = document.getElementById('particles');
+  for (let i = 0; i < 28; i++) {
+    const p = document.createElement('div');
+    p.classList.add('particle');
+    p.style.left = Math.random() * 100 + '%';
+    p.style.bottom = Math.random() * 30 + '%';
+    p.style.setProperty('--dur', (6 + Math.random() * 10) + 's');
+    p.style.setProperty('--delay', (Math.random() * 12) + 's');
+    p.style.width = p.style.height = (1 + Math.random() * 2.5) + 'px';
+    pContainer.appendChild(p);
+  }
+  const ro = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => ro.observe(el));
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    if (nav) nav.style.background = window.scrollY > 60 ? 'rgba(6,15,11,0.97)' : 'rgba(6,15,11,0.88)';
+  });
+
+  // Check session
+  const storedUser = localStorage.getItem('kapm_current');
+  if (storedUser) {
+    currentUser = JSON.parse(storedUser);
+    document.getElementById('landingContainer').style.display = 'none';
+    document.getElementById('dashboardContainer').style.display = 'block';
+    initDashboard(currentUser);
+  } else {
+    document.getElementById('landingContainer').style.display = 'block';
+    document.getElementById('dashboardContainer').style.display = 'none';
+  }
+</script>
+</body>
+</html>

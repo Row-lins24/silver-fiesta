@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KAPM | Kenya Association of Project Managers</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700;900&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root {
+  --brown:       #7B3F10;
+  --brown-mid:   #9B520F;
+  --brown-light: #C47B3A;
+  --blue:        #5B9AC4;
+  --blue-dark:   #3A6E96;
+  --blue-pale:   #A8CBE2;
+  --gold:        #D4AF37;
+  --gold-light:  #F0D060;
+  --dark:        #12100A;
+  --dark2:       #1E1810;
+  --cream:       #FAF6EF;
+  --off-white:   #F2EDE3;
+  --text:        #221A0E;
+  --text-muted:  #7A6352;
+  --white:       #FFFFFF;
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* ─── KAPM LOGO SVG COMPONENT ─── */
+/* Inline SVG logo is reused in nav + footer via <use> / copy */
+
+/* ─── NAVBAR ─── */
+nav {
+  position: fixed; top:0; width:100%; z-index:1000;
+  background: rgba(18,16,10,0.96);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(212,175,55,0.18);
+  padding: 0 5%;
+  display: flex; align-items:center; justify-content:space-between;
+  height: 72px;
+  transition: background 0.3s;
+}
+.nav-brand { display:flex; align-items:center; gap:14px; text-decoration:none; }
+.nav-brand-text { display:flex; flex-direction:column; }
+.nav-brand-name {
+  font-family:'Cormorant Garamond', serif;
+  font-size:1.25rem; font-weight:700; color:var(--white); letter-spacing:0.5px;
+}
+.nav-brand-sub {
+  font-size:0.6rem; color:var(--gold); letter-spacing:3px; text-transform:uppercase;
+}
+.nav-links { display:flex; align-items:center; gap:32px; }
+.nav-links a {
+  color:rgba(255,255,255,0.72); text-decoration:none;
+  font-size:0.875rem; font-weight:500; letter-spacing:0.3px;
+  transition: color 0.2s; position:relative;
+}
+.nav-links a::after {
+  content:''; position:absolute; bottom:-3px; left:0;
+  width:0; height:1.5px; background:var(--gold); transition:width 0.3s;
+}
+.nav-links a:hover { color:white; }
+.nav-links a:hover::after { width:100%; }
+.nav-join {
+  background:var(--gold); color:var(--dark) !important;
+  padding:9px 22px; border-radius:6px; font-weight:700 !important;
+  transition: background 0.2s, transform 0.2s !important;
+}
+.nav-join:hover { background:var(--gold-light) !important; transform:translateY(-1px); }
+.nav-join::after { display:none !important; }
+
+/* ─── HERO ─── */
+.hero {
+  min-height: 100vh;
+  position: relative;
+  display: flex; align-items: center;
+  overflow: hidden;
+  padding: 110px 5% 80px;
+}
+/* Gears image as full background */
+.hero-bg {
+  position: absolute; inset:0; z-index:0;
+  background:
+    linear-gradient(135deg, rgba(18,16,10,0.97) 0%, rgba(18,16,10,0.85) 45%, rgba(18,16,10,0.65) 100%),
+    url('/mnt/user-data/uploads/Fotos_de_Conceito_-_Baixe_fotos_grátis_de_alta_qualidade___Freepik.jpg') center/cover no-repeat;
+}
+/* Since we can't load local images in browser, use a data-URL trick for the bg:
+   We'll encode the gears image as a CSS bg, but since it's a file, we'll use
+   an <img> positioned absolutely as the hero background instead */
+.hero-bg-img {
+  position:absolute; inset:0; width:100%; height:100%;
+  object-fit:cover; object-position:right center;
+  opacity:0.22; z-index:0;
+}
+.hero-bg-overlay {
+  position:absolute; inset:0; z-index:1;
+  background: linear-gradient(110deg,
+    rgba(18,16,10,0.97) 0%,
+    rgba(18,16,10,0.93) 42%,
+    rgba(18,16,10,0.55) 70%,
+    rgba(18,16,10,0.2) 100%);
+}
+/* Diamond grid texture */
+.hero-diamond-pattern {
+  position:absolute; inset:0; z-index:2; opacity:0.035;
+  background-image:
+    repeating-linear-gradient(45deg, var(--gold) 0, var(--gold) 1px, transparent 1px, transparent 36px),
+    repeating-linear-gradient(-45deg, var(--gold) 0, var(--gold) 1px, transparent 1px, transparent 36px);
+}
+.hero-content { position:relative; z-index:3; max-width:660px; animation: heroIn 1s ease both; }
+@keyframes heroIn { from{opacity:0;transform:translateY(32px)} to{opacity:1;transform:translateY(0)} }
+
+.hero-eyebrow {
+  display:inline-flex; align-items:center; gap:10px;
+  border:1px solid rgba(212,175,55,0.4);
+  background:rgba(212,175,55,0.08);
+  color:var(--gold); padding:6px 18px; border-radius:50px;
+  font-size:0.72rem; font-weight:600; letter-spacing:2px; text-transform:uppercase;
+  margin-bottom:30px;
+}
+.hero h1 {
+  font-family:'Cormorant Garamond', serif;
+  font-size: clamp(3rem, 5.5vw, 5rem);
+  font-weight:900; line-height:1.08;
+  color:white; margin-bottom:26px;
+}
+.hero h1 .accent { color:var(--gold); }
+.hero h1 .blue-accent { color:var(--blue-pale); }
+
+.hero-desc {
+  color:rgba(255,255,255,0.62);
+  font-size:1.05rem; line-height:1.8;
+  max-width:520px; margin-bottom:42px;
+}
+.hero-ctas { display:flex; gap:14px; flex-wrap:wrap; margin-bottom:64px; }
+
+.btn-gold {
+  background:var(--gold); color:var(--dark);
+  padding:14px 34px; border-radius:8px; border:none;
+  font-size:0.95rem; font-weight:700;
+  text-decoration:none; display:inline-flex; align-items:center; gap:9px;
+  cursor:pointer; transition:all 0.25s;
+  box-shadow:0 6px 28px rgba(212,175,55,0.35);
+}
+.btn-gold:hover { background:var(--gold-light); transform:translateY(-2px); box-shadow:0 10px 36px rgba(212,175,55,0.45); }
+
+.btn-ghost {
+  background:transparent; color:white;
+  padding:14px 34px; border-radius:8px;
+  border:1.5px solid rgba(255,255,255,0.28);
+  font-size:0.95rem; font-weight:500;
+  text-decoration:none; display:inline-flex; align-items:center; gap:9px;
+  cursor:pointer; transition:all 0.25s;
+}
+.btn-ghost:hover { border-color:rgba(255,255,255,0.7); background:rgba(255,255,255,0.05); }
+
+.hero-stats { display:flex; gap:48px; flex-wrap:wrap; }
+.hstat .n {
+  font-family:'Cormorant Garamond', serif;
+  font-size:2.4rem; font-weight:900; color:var(--gold); display:block; line-height:1;
+}
+.hstat .l { color:rgba(255,255,255,0.5); font-size:0.8rem; letter-spacing:0.5px; margin-top:4px; display:block; }
+
+/* Floating logo card on hero right */
+.hero-logo-float {
+  position:absolute; right:6%; top:50%; transform:translateY(-50%);
+  z-index:4;
+  animation: heroIn 1.1s ease 0.4s both;
+}
+.hero-logo-card {
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(212,175,55,0.25);
+  backdrop-filter:blur(20px);
+  border-radius:24px; padding:40px;
+  text-align:center;
+  box-shadow:0 30px 80px rgba(0,0,0,0.5);
+}
+.hero-logo-card p {
+  color:rgba(255,255,255,0.5); font-size:0.75rem;
+  letter-spacing:2px; text-transform:uppercase; margin-top:16px;
+}
+.hero-logo-card h4 {
+  font-family:'Cormorant Garamond', serif;
+  color:white; font-size:1rem; font-weight:600; margin-top:6px;
+}
+
+/* ─── KAPM LOGO SVG ─── */
+.kapm-logo-svg { width:120px; height:120px; }
+
+/* ─── SECTION BASE ─── */
+section { padding:100px 5%; }
+.stag {
+  display:inline-flex; align-items:center; gap:9px;
+  font-size:0.72rem; font-weight:700; letter-spacing:2.5px; text-transform:uppercase;
+  color:var(--brown); margin-bottom:14px;
+}
+.stag::before { content:''; width:28px; height:2px; background:var(--brown); }
+.stag.light { color:var(--gold); }
+.stag.light::before { background:var(--gold); }
+
+h2.stitle {
+  font-family:'Cormorant Garamond', serif;
+  font-size: clamp(2.2rem, 3.5vw, 3.2rem);
+  font-weight:900; line-height:1.15;
+  color:var(--text); margin-bottom:16px;
+}
+h2.stitle.on-dark { color:white; }
+.sdesc { color:var(--text-muted); font-size:1rem; line-height:1.8; max-width:520px; }
+.sdesc.on-dark { color:rgba(255,255,255,0.6); }
+
+/* reveal */
+.rv { opacity:0; transform:translateY(22px); transition:opacity 0.6s ease, transform 0.6s ease; }
+.rv.vis { opacity:1; transform:translateY(0); }
+.d1{transition-delay:0.1s} .d2{transition-delay:0.2s} .d3{transition-delay:0.3s} .d4{transition-delay:0.4s}
+
+/* ─── ABOUT ─── */
+.about { background:white; }
+.about-grid { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; }
+
+/* Gears image block */
+.about-visual {
+  position:relative; border-radius:20px; overflow:hidden;
+  box-shadow:0 24px 64px rgba(0,0,0,0.14);
+}
+.about-visual img { width:100%; display:block; border-radius:20px; }
+.about-visual-badge {
+  position:absolute; bottom:24px; left:24px;
+  background:var(--brown); color:white;
+  padding:16px 22px; border-radius:12px;
+  box-shadow:0 8px 28px rgba(0,0,0,0.3);
+}
+.about-visual-badge .bn {
+  font-family:'Cormorant Garamond', serif;
+  font-size:2rem; font-weight:900; color:var(--gold); display:block; line-height:1;
+}
+.about-visual-badge .bl { font-size:0.75rem; opacity:0.85; margin-top:2px; }
+.about-visual-logo {
+  position:absolute; top:20px; right:20px;
+  background:rgba(255,255,255,0.92); border-radius:14px;
+  padding:12px; box-shadow:0 4px 20px rgba(0,0,0,0.15);
+}
+
+.values-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:32px; }
+.vitem { display:flex; gap:14px; align-items:flex-start; }
+.vicon {
+  width:44px; height:44px; border-radius:10px; flex-shrink:0;
+  display:flex; align-items:center; justify-content:center;
+  font-size:1rem; color:white;
+}
+.vicon.br { background:linear-gradient(135deg, var(--brown), var(--brown-light)); }
+.vicon.bl { background:linear-gradient(135deg, var(--blue-dark), var(--blue)); }
+.vitem h5 { font-size:0.9rem; font-weight:600; margin-bottom:3px; }
+.vitem p { font-size:0.82rem; color:var(--text-muted); line-height:1.55; }
+
+/* ─── SERVICES (gears bg) ─── */
+.services {
+  position:relative; overflow:hidden;
+  background:var(--cream);
+}
+.services-bg {
+  position:absolute; inset:0;
+  background:
+    linear-gradient(rgba(250,246,239,0.97), rgba(250,246,239,0.93)),
+    url('/mnt/user-data/uploads/Fotos_de_Conceito_-_Baixe_fotos_grátis_de_alta_qualidade___Freepik.jpg') center/cover no-repeat;
+}
+.services-bg-img {
+  position:absolute; inset:0; width:100%; height:100%;
+  object-fit:cover; opacity:0.06; pointer-events:none;
+}
+.services-inner { position:relative; z-index:1; }
+.services-head { text-align:center; max-width:560px; margin:0 auto 60px; }
+.svc-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+.svc-card {
+  background:white; border-radius:18px; padding:34px 28px;
+  border:1px solid rgba(0,0,0,0.05);
+  position:relative; overflow:hidden;
+  transition:transform 0.35s, box-shadow 0.35s;
+}
+.svc-card::after {
+  content:''; position:absolute; bottom:0; left:0; right:0; height:3px;
+  background:linear-gradient(90deg, var(--brown), var(--gold));
+  transform:scaleX(0); transform-origin:left; transition:transform 0.35s;
+}
+.svc-card:hover { transform:translateY(-8px); box-shadow:0 20px 48px rgba(0,0,0,0.1); }
+.svc-card:hover::after { transform:scaleX(1); }
+.svc-icon {
+  width:56px; height:56px; border-radius:14px; margin-bottom:22px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.4rem;
+}
+.svc-icon.ic-br { background:rgba(123,63,16,0.1); color:var(--brown); }
+.svc-icon.ic-bl { background:rgba(91,154,196,0.1); color:var(--blue-dark); }
+.svc-icon.ic-gd { background:rgba(212,175,55,0.1); color:#A0820A; }
+.svc-card h4 {
+  font-family:'Cormorant Garamond', serif;
+  font-size:1.25rem; font-weight:700; margin-bottom:12px;
+}
+.svc-card p { color:var(--text-muted); font-size:0.88rem; line-height:1.75; margin-bottom:18px; }
+.svc-link {
+  color:var(--brown); font-size:0.83rem; font-weight:600;
+  text-decoration:none; display:inline-flex; align-items:center; gap:6px;
+  transition:gap 0.2s;
+}
+.svc-link:hover { gap:10px; }
+
+/* ─── MEMBERSHIP (dark with gears bg tint) ─── */
+.membership {
+  background:var(--dark2);
+  position:relative; overflow:hidden;
+}
+.memb-bg-img {
+  position:absolute; inset:0; width:100%; height:100%;
+  object-fit:cover; opacity:0.07; pointer-events:none;
+}
+.memb-inner { position:relative; z-index:1; }
+.memb-head { max-width:580px; margin-bottom:60px; }
+.plans { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+.plan {
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.09);
+  border-radius:20px; padding:36px 28px;
+  transition:transform 0.3s, border-color 0.3s;
+  position:relative;
+}
+.plan:hover { transform:translateY(-6px); border-color:rgba(212,175,55,0.4); }
+.plan.hot {
+  background:linear-gradient(160deg, rgba(123,63,16,0.22), rgba(212,175,55,0.08));
+  border-color:rgba(212,175,55,0.38);
+}
+.plan-badge {
+  position:absolute; top:-13px; left:50%; transform:translateX(-50%);
+  background:var(--gold); color:var(--dark);
+  font-size:0.68rem; font-weight:800; letter-spacing:1.5px; text-transform:uppercase;
+  padding:5px 16px; border-radius:50px; white-space:nowrap;
+}
+.plan-tier {
+  font-size:0.72rem; font-weight:700; letter-spacing:2px; text-transform:uppercase;
+  color:var(--gold); margin-bottom:8px;
+}
+.plan-price {
+  font-family:'Cormorant Garamond', serif;
+  font-size:2.4rem; font-weight:900; color:white; line-height:1;
+  margin-bottom:4px;
+}
+.plan-price sup { font-size:1rem; vertical-align:super; }
+.plan-freq { color:rgba(255,255,255,0.45); font-size:0.82rem; margin-bottom:6px; }
+.plan-appfee { color:rgba(255,255,255,0.38); font-size:0.78rem; margin-bottom:24px; }
+.plan-list { list-style:none; margin-bottom:30px; }
+.plan-list li {
+  display:flex; align-items:flex-start; gap:10px;
+  color:rgba(255,255,255,0.72); font-size:0.875rem;
+  padding:7px 0; border-bottom:1px solid rgba(255,255,255,0.05);
+}
+.plan-list li i { color:var(--gold); margin-top:2px; flex-shrink:0; width:14px; }
+.plan-btn {
+  display:block; width:100%; padding:13px; text-align:center;
+  border-radius:9px; border:1.5px solid rgba(255,255,255,0.2);
+  background:transparent; color:white; font-size:0.9rem; font-weight:600;
+  cursor:pointer; text-decoration:none; transition:all 0.25s;
+}
+.plan-btn:hover { border-color:rgba(255,255,255,0.5); background:rgba(255,255,255,0.07); color:white; }
+.plan-btn.gold { background:var(--gold); border-color:var(--gold); color:var(--dark); }
+.plan-btn.gold:hover { background:var(--gold-light); }
+
+/* ─── EVENTS ─── */
+.events { background:white; }
+.events-layout { display:grid; grid-template-columns:1fr 1.5fr; gap:48px; margin-top:60px; align-items:start; }
+.ev-card {
+  display:flex; gap:20px; align-items:flex-start;
+  background:var(--off-white); border-radius:14px; padding:22px;
+  margin-bottom:16px; border:1px solid transparent;
+  transition:border-color 0.3s, box-shadow 0.3s;
+}
+.ev-card:hover { border-color:var(--brown-light); box-shadow:0 8px 24px rgba(0,0,0,0.07); }
+.ev-date {
+  min-width:54px; text-align:center;
+  background:var(--brown); color:white; border-radius:10px; padding:10px 6px; flex-shrink:0;
+}
+.ev-date .d { font-family:'Cormorant Garamond',serif; font-size:1.7rem; font-weight:900; display:block; line-height:1; }
+.ev-date .m { font-size:0.65rem; text-transform:uppercase; letter-spacing:1px; opacity:0.85; }
+.ev-info h5 { font-weight:600; margin-bottom:5px; }
+.ev-info p { color:var(--text-muted); font-size:0.83rem; margin-bottom:8px; }
+.ev-pill {
+  display:inline-block; padding:3px 10px; border-radius:50px;
+  font-size:0.7rem; font-weight:700;
+}
+.ep-free { background:rgba(91,154,196,0.12); color:var(--blue-dark); }
+.ep-paid { background:rgba(123,63,16,0.1); color:var(--brown); }
+
+.ev-feature {
+  border-radius:20px; overflow:hidden; position:relative;
+  box-shadow:0 20px 60px rgba(0,0,0,0.14);
+}
+.ev-feature img { width:100%; height:340px; object-fit:cover; display:block; }
+.ev-feature-over {
+  position:absolute; inset:0;
+  background:linear-gradient(to top, rgba(18,16,10,0.88) 0%, transparent 55%);
+}
+.ev-feature-text {
+  position:absolute; bottom:0; left:0; right:0; padding:30px;
+}
+.ev-feature-text h3 {
+  font-family:'Cormorant Garamond',serif; color:white; font-size:1.7rem; font-weight:900;
+}
+.ev-feature-text p { color:rgba(255,255,255,0.65); font-size:0.88rem; margin-top:8px; }
+
+/* ─── RESOURCES ─── */
+.resources {
+  position:relative; overflow:hidden;
+  background:var(--cream);
+}
+.resources-bg-img {
+  position:absolute; inset:0; width:100%; height:100%;
+  object-fit:cover; opacity:0.05; pointer-events:none;
+}
+.res-inner { position:relative; z-index:1; }
+.res-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:56px; }
+.res-card {
+  background:white; border-radius:16px; padding:30px; text-align:center;
+  border:1px solid rgba(0,0,0,0.06); transition:all 0.3s;
+}
+.res-card:hover { transform:translateY(-6px); box-shadow:0 16px 40px rgba(0,0,0,0.08); }
+.res-icon {
+  width:72px; height:72px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.9rem; margin:0 auto 20px;
+}
+.res-card h5 { font-weight:600; margin-bottom:8px; }
+.res-card p { color:var(--text-muted); font-size:0.85rem; line-height:1.65; margin-bottom:16px; }
+.res-chip {
+  display:inline-block; padding:4px 14px; border-radius:50px;
+  background:rgba(123,63,16,0.08); color:var(--brown);
+  font-size:0.72rem; font-weight:700; letter-spacing:0.5px;
+}
+
+/* ─── JOBS ─── */
+.jobs { background:white; }
+.jobs-grid { display:grid; grid-template-columns:1fr 1fr; gap:22px; margin-top:56px; }
+.job {
+  background:var(--off-white); border-radius:14px; padding:26px;
+  border:1px solid transparent; transition:all 0.3s;
+  display:flex; flex-direction:column; gap:14px;
+}
+.job:hover { border-color:var(--brown-light); transform:translateY(-4px); box-shadow:0 10px 28px rgba(0,0,0,0.08); }
+.job-head { display:flex; justify-content:space-between; align-items:flex-start; }
+.job-title { font-weight:700; font-size:1rem; }
+.job-co { color:var(--text-muted); font-size:0.83rem; margin-top:2px; }
+.job-sal {
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.1rem; font-weight:700; color:var(--brown); white-space:nowrap;
+}
+.job-meta { display:flex; gap:16px; flex-wrap:wrap; }
+.job-meta span { color:var(--text-muted); font-size:0.8rem; display:flex; align-items:center; gap:5px; }
+.job-meta i { color:var(--brown-light); }
+.job-apply {
+  align-self:flex-start; background:var(--brown); color:white;
+  padding:9px 22px; border-radius:8px; border:none;
+  font-size:0.83rem; font-weight:600; cursor:pointer;
+  text-decoration:none; transition:background 0.2s;
+}
+.job-apply:hover { background:var(--brown-mid); }
+
+/* ─── PAYMENT ─── */
+.payment {
+  background:var(--dark2);
+  position:relative; overflow:hidden;
+}
+.pay-bg-img {
+  position:absolute; inset:0; width:100%; height:100%;
+  object-fit:cover; opacity:0.06; pointer-events:none;
+}
+.pay-inner { position:relative; z-index:1; display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center; margin-top:56px; }
+.pay-method {
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.09);
+  border-radius:14px; padding:22px;
+  display:flex; gap:18px; align-items:center; margin-bottom:18px;
+}
+.pay-icon {
+  width:50px; height:50px; border-radius:12px; flex-shrink:0;
+  background:linear-gradient(135deg, var(--brown), var(--gold));
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.3rem; color:white;
+}
+.pay-method h5 { color:white; font-weight:600; margin-bottom:3px; }
+.pay-method p { color:rgba(255,255,255,0.5); font-size:0.83rem; }
+.pay-method .acc { color:var(--gold); font-family:'Cormorant Garamond',serif; font-size:1.2rem; font-weight:900; }
+.pay-note {
+  background:rgba(212,175,55,0.07); border:1px solid rgba(212,175,55,0.18);
+  border-radius:12px; padding:16px 20px; margin-top:4px;
+}
+.pay-note p { color:rgba(255,255,255,0.6); font-size:0.84rem; }
+.pay-note a { color:var(--gold); }
+
+.steps-card {
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(212,175,55,0.2);
+  border-radius:20px; padding:38px;
+}
+.steps-card h3 {
+  font-family:'Cormorant Garamond',serif; color:white; font-size:1.8rem; margin-bottom:10px;
+}
+.steps-card > p { color:rgba(255,255,255,0.55); font-size:0.9rem; margin-bottom:30px; }
+.step { display:flex; gap:16px; align-items:flex-start; margin-bottom:22px; }
+.step-n {
+  width:36px; height:36px; border-radius:50%; flex-shrink:0;
+  background:var(--gold); color:var(--dark);
+  display:flex; align-items:center; justify-content:center;
+  font-weight:800; font-size:0.88rem;
+}
+.step-t h6 { color:white; font-weight:600; margin-bottom:3px; }
+.step-t p { color:rgba(255,255,255,0.5); font-size:0.83rem; line-height:1.5; }
+
+/* ─── TESTIMONIALS ─── */
+.testimonials { background:var(--off-white); }
+.testi-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:26px; margin-top:56px; }
+.testi {
+  background:white; border-radius:18px; padding:30px;
+  border:1px solid rgba(0,0,0,0.05); position:relative;
+}
+.testi::before {
+  content:'\201C';
+  font-family:'Cormorant Garamond',serif;
+  font-size:6rem; line-height:1;
+  color:var(--gold); opacity:0.25;
+  position:absolute; top:12px; left:24px;
+}
+.testi-text {
+  color:var(--text-muted); font-size:0.9rem; line-height:1.82;
+  margin-bottom:24px; padding-top:30px;
+}
+.testi-author { display:flex; gap:12px; align-items:center; }
+.t-avatar {
+  width:42px; height:42px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-weight:700; font-size:0.95rem; color:white; flex-shrink:0;
+}
+.t-name { font-weight:600; font-size:0.88rem; }
+.t-role { color:var(--text-muted); font-size:0.78rem; }
+
+/* ─── CTA STRIP ─── */
+.cta-strip {
+  position:relative; overflow:hidden;
+  background:var(--brown);
+  padding:80px 5%; text-align:center;
+}
+.cta-strip::before {
+  content:''; position:absolute; inset:0; opacity:0.07;
+  background-image:radial-gradient(circle, white 1px, transparent 1px);
+  background-size:28px 28px;
+}
+/* Logo watermark */
+.cta-strip .watermark {
+  position:absolute; right:-40px; top:50%; transform:translateY(-50%);
+  opacity:0.06;
+}
+.cta-strip h2 {
+  font-family:'Cormorant Garamond',serif; color:white;
+  font-size:clamp(2rem,3vw,3rem); margin-bottom:14px; position:relative;
+}
+.cta-strip p { color:rgba(255,255,255,0.75); font-size:1.05rem; margin-bottom:36px; position:relative; }
+.cta-strip .btn-gold { font-size:1rem; padding:16px 44px; }
+
+/* ─── FOOTER ─── */
+footer {
+  background:#0D0A05;
+  color:rgba(255,255,255,0.55);
+  padding:64px 5% 28px;
+}
+.footer-top { display:grid; grid-template-columns:2fr 1fr 1fr 1.3fr; gap:44px; margin-bottom:48px; }
+.footer-brand p { font-size:0.87rem; line-height:1.8; margin:14px 0 22px; max-width:280px; }
+.footer-col h6 { color:white; font-weight:600; margin-bottom:18px; letter-spacing:0.3px; }
+.footer-col a {
+  display:block; color:rgba(255,255,255,0.5); text-decoration:none;
+  font-size:0.85rem; margin-bottom:9px; transition:color 0.2s;
+}
+.footer-col a:hover { color:var(--gold); }
+.foot-contact p { display:flex; align-items:flex-start; gap:9px; font-size:0.85rem; margin-bottom:11px; }
+.foot-contact i { color:var(--gold); margin-top:2px; flex-shrink:0; }
+.foot-contact a { color:rgba(255,255,255,0.5); text-decoration:none; }
+.foot-contact a:hover { color:var(--gold); }
+.social { display:flex; gap:10px; margin-top:4px; }
+.social a {
+  width:34px; height:34px; border-radius:50%;
+  border:1px solid rgba(255,255,255,0.12);
+  display:flex; align-items:center; justify-content:center;
+  color:rgba(255,255,255,0.5); font-size:0.82rem; text-decoration:none;
+  transition:all 0.2s;
+}
+.social a:hover { border-color:var(--gold); color:var(--gold); }
+.footer-bottom {
+  border-top:1px solid rgba(255,255,255,0.07);
+  padding-top:26px;
+  display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;
+}
+.footer-bottom p { font-size:0.8rem; }
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:1100px){
+  .hero-logo-float { display:none; }
+  .svc-grid,.plans,.testi-grid { grid-template-columns:1fr 1fr; }
+  .footer-top { grid-template-columns:1fr 1fr; }
+}
+@media(max-width:768px){
+  .nav-links { display:none; }
+  .about-grid,.events-layout,.pay-inner,.jobs-grid { grid-template-columns:1fr; }
+  .svc-grid,.plans,.testi-grid,.res-grid { grid-template-columns:1fr; }
+  .footer-top { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════ NAVBAR ═══════ -->
+<nav id="topnav">
+  <a href="#" class="nav-brand">
+    <!-- Inline SVG Logo — exact KAPM diamond tile -->
+    <svg class="kapm-logo-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="44" height="44">
+      <!-- Top diamond (brown) — A -->
+      <rect x="32" y="2" width="36" height="36" rx="6" fill="#7B3F10" transform="rotate(45 50 20)"/>
+      <!-- Left diamond (blue) — K -->
+      <rect x="2" y="32" width="36" height="36" rx="6" fill="#5B9AC4" transform="rotate(45 20 50)"/>
+      <!-- Right diamond (blue) — P -->
+      <rect x="62" y="32" width="36" height="36" rx="6" fill="#5B9AC4" transform="rotate(45 80 50)"/>
+      <!-- Bottom diamond (brown) — m -->
+      <rect x="32" y="62" width="36" height="36" rx="6" fill="#7B3F10" transform="rotate(45 50 80)"/>
+      <!-- Letters -->
+      <text x="50" y="16" text-anchor="middle" dominant-baseline="middle" fill="white" font-family="Georgia,serif" font-weight="700" font-size="13">A</text>
+      <text x="20" y="50" text-anchor="middle" dominant-baseline="middle" fill="white" font-family="Georgia,serif" font-weight="700" font-size="13">K</text>
+      <text x="80" y="50" text-anchor="middle" dominant-baseline="middle" fill="white" font-family="Georgia,serif" font-weight="700" font-size="13">P</text>
+      <text x="50" y="84" text-anchor="middle" dominant-baseline="middle" fill="white" font-family="Georgia,serif" font-weight="700" font-size="12">m</text>
+    </svg>
+    <div class="nav-brand-text">
+      <span class="nav-brand-name">KAPM</span>
+      <span class="nav-brand-sub">Est. 2011</span>
+    </div>
+  </a>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#membership">Membership</a>
+    <a href="#events">Events</a>
+    <a href="#resources">Resources</a>
+    <a href="#careers">Careers</a>
+    <a href="#payment">Contact</a>
+    <a href="#membership" class="nav-join">Join KAPM</a>
+  </div>
+</nav>
+
+<!-- ═══════ HERO ═══════ -->
+<section class="hero" id="top">
+  <!-- Gears background image -->
+  <img class="hero-bg-img" src="/mnt/user-data/uploads/Fotos_de_Conceito_-_Baixe_fotos_grátis_de_alta_qualidade___Freepik.jpg" alt="">
+  <div class="hero-bg-overlay"></div>
+  <div class="hero-diamond-pattern"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <i class="fas fa-chart-line"></i>
+      Kenya's Premier Project Management Association
+    </div>
+    <h1>
+      Empowering <span class="accent">Project Leaders</span><br>
+      Across <span class="blue-accent">East Africa</span>
+    </h1>
+    <p class="hero-desc">
+      Founded in 2011, KAPM connects, trains, and elevates project management professionals through world-class certification, research, and a thriving national network.
+    </p>
+    <div class="hero-ctas">
+      <a href="#membership" class="btn-gold"><i class="fas fa-id-card"></i> Join KAPM Today</a>
+      <a href="#services" class="btn-ghost"><i class="fas fa-play-circle"></i> Explore Services</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><span class="n">2011</span><span class="l">Founded</span></div>
+      <div class="hstat"><span class="n">3</span><span class="l">Membership Tiers</span></div>
+      <div class="hstat"><span class="n">PMP</span><span class="l">Certified Training</span></div>
+    </div>
+  </div>
+
+  <!-- Floating logo card -->
+  <div class="hero-logo-float">
+    <div class="hero-logo-card">
+      <!-- Large logo -->
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="140" height="140">
+        <rect x="32" y="2" width="36" height="36" rx="6" fill="#7B3F10" transform="rotate(45 50 20)"/>
+        <rect x="2" y="32" width="36" height="36" rx="6" fill="#5B9AC4" transform="rotate(45 20 50)"/>
+        <rect x="62" y="32" width="36" height="36" rx="6" fill="#5B9AC4" transform="rotate(45 80 50)"/>
+        <rect x="32" y="62" width="36" height="36" rx="6" fill="#7B3F10" transform="rotate(45 50 80)"/>
+        <text x="50" y="16" text-anchor="middle" dominant-baseline="middle" fill="white" font-family="Georgia,serif" font-weight="700" font-size="13">A</text>
+        <text x="20" y="50" text-anchor="middle" dominant-baseline="middle" fill="white" font-family="Georgia,serif" font-weight="700" font-size="13">K</text>
+        <text x="80" y="50" text-anchor="middle" dominant-baseline="middle" fill="white" font-family="Georgia,serif" font-weight="700" font-size="13">P</text>
+        <text x="50" y="84" text-anchor="middle" dominant-baseline="middle" fill="white" font-family="Georgia,serif" font-weight="700" font-size="12">m</text>
+      </svg>
+      <p>Kenya Association of</p>
+      <h4>Project Managers</h4>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ ABOUT ═══════ -->
+<section class="about" id="about">
+  <div class="about-grid">
+    <div class="about-visual rv">
+      <!-- Gears image as the visual -->
+      <img src="/mnt/user-data/uploads/Fotos_de_Conceito_-_Baixe_fotos_grátis_de_alta_qualidade___Freepik.jpg" alt="KAPM Innovation">
+      <div class="about-visual-badge">
+        <span class="bn">2011</span>
+        <span class="bl">Established in Kenya</span>
+      </div>
+      <div class="about-visual-logo">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="56" height="56">
+          <rect x="32" y="2" width="36" height="36" rx="6" fill="#7B3F10" transform="rotate(45 50 20)"/>
+          <rect x="2" y="32" width="36" height="36" rx="6" fill="#5B9AC4" transform="rotate(45 20 50)"/>
+          <rect x="62" y="32" width="36" height="36" rx="6" fill="#5B9AC4" transform="rotate(45 80 50)"/>
+          <rect x="32" y="62" width="36" height="36" rx="6" fill="#7B3F10" transform="rotate(45 50 80)"/>
+          <text x="50" y="16" text-anchor="middle" dominant-baseline="middle" fill="white" font-family="Georgia,serif" font-weight="700" font-size="13">A</text>
+          <text x="20" y="50" text-anchor="middle" dominant-baseline="middle" fill="white" font-family="Georgia,serif" font-weight="700" font-size="13">K</text>
+          <text x="80" y="50" text-anchor="middle" dominant-baseline="middle" fill="white" font-family="Georgia,serif" font-weight="700" font-size="13">P</text>
+          <text x="50" y="84" text-anchor="middle" dominant-baseline="middle" fill="white" font-family="Georgia,serif" font-weight="700" font-size="12">m</text>
+        </svg>
+      </div>
+    </div>
+    <div>
+      <p class="stag rv">Who We Are</p>
+      <h2 class="stitle rv d1">Building Kenya's Project Management Profession</h2>
+      <p class="sdesc rv d2">Founded in 2011, KAPM is a membership-driven association dedicated to advancing project management standards, connecting practitioners, and driving excellence across public and private sectors in Kenya and East Africa.</p>
+      <div class="values-grid rv d3">
+        <div class="vitem">
+          <div class="vicon br"><i class="fas fa-handshake"></i></div>
+          <div><h5>Professionalism</h5><p>Upholding the highest standards of practice across all sectors.</p></div>
+        </div>
+        <div class="vitem">
+          <div class="vicon bl"><i class="fas fa-balance-scale"></i></div>
+          <div><h5>Integrity</h5><p>Transparent, ethical conduct in all we do.</p></div>
+        </div>
+        <div class="vitem">
+          <div class="vicon br"><i class="fas fa-chart-line"></i></div>
+          <div><h5>Continual Growth</h5><p>Learning, improving, and adapting continuously.</p></div>
+        </div>
+        <div class="vitem">
+          <div class="vicon bl"><i class="fas fa-heart"></i></div>
+          <div><h5>Passion & Service</h5><p>Driven by genuine passion for service excellence.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ SERVICES (gears bg) ═══════ -->
+<section class="services" id="services">
+  <img class="services-bg-img" src="/mnt/user-data/uploads/Fotos_de_Conceito_-_Baixe_fotos_grátis_de_alta_qualidade___Freepik.jpg" alt="">
+  <div class="services-inner">
+    <div class="services-head">
+      <p class="stag rv">What We Offer</p>
+      <h2 class="stitle rv d1">Core Services</h2>
+      <p class="sdesc rv d2">From PM training and certification to research, networking, and career support — KAPM is your professional home in Kenya.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc-card rv">
+        <div class="svc-icon ic-br"><i class="fas fa-graduation-cap"></i></div>
+        <h4>PM Training & Certification</h4>
+        <p>PMP prep, PMBOK guides, M&E webinar series, and specialised masterclasses — online and in-person — delivered by industry practitioners.</p>
+        <a href="#events" class="svc-link">View Programmes <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="svc-card rv d1">
+        <div class="svc-icon ic-bl"><i class="fas fa-microscope"></i></div>
+        <h4>Research & Publication</h4>
+        <p>Whether you are a Ph.D. student or senior researcher, KAPM supports original research and disseminates knowledge to advance the profession.</p>
+        <a href="#resources" class="svc-link">Explore Resources <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="svc-card rv d2">
+        <div class="svc-icon ic-gd"><i class="fas fa-users"></i></div>
+        <h4>Networking & Community</h4>
+        <p>Connect with a diverse network of project professionals via the knowledge forum, regional events, and KAPM's growing partner ecosystem.</p>
+        <a href="#events" class="svc-link">Join Events <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="svc-card rv d1">
+        <div class="svc-icon ic-br"><i class="fas fa-briefcase"></i></div>
+        <h4>Career Opportunities</h4>
+        <p>Curated PM job listings from top Kenyan and international organisations, plus career guidance from KAPM's employer network.</p>
+        <a href="#careers" class="svc-link">Browse Jobs <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="svc-card rv d2">
+        <div class="svc-icon ic-bl"><i class="fas fa-book-open"></i></div>
+        <h4>Resource Library</h4>
+        <p>Download PM templates, annual research reports, PMBOK summaries, and a growing library of professional toolkits for members.</p>
+        <a href="#resources" class="svc-link">Access Library <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="svc-card rv d3">
+        <div class="svc-icon ic-gd"><i class="fas fa-user-plus"></i></div>
+        <h4>Referral & Rewards</h4>
+        <p>Grow the KAPM community by referring colleagues, earn reward points, and unlock exclusive benefits through your unique referral code.</p>
+        <a href="#membership" class="svc-link">Learn More <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ MEMBERSHIP ═══════ -->
+<section class="membership" id="membership">
+  <img class="memb-bg-img" src="/mnt/user-data/uploads/Fotos_de_Conceito_-_Baixe_fotos_grátis_de_alta_qualidade___Freepik.jpg" alt="">
+  <div class="memb-inner">
+    <div class="memb-head">
+      <p class="stag light rv">Membership Plans</p>
+      <h2 class="stitle on-dark rv d1">Find Your Membership Tier</h2>
+      <p class="sdesc on-dark rv d2">Three tiers to match where you are in your career. All include access to Kenya's most active project management network.</p>
+    </div>
+    <div class="plans">
+      <div class="plan rv">
+        <div class="plan-tier">Associate Member</div>
+        <div class="plan-price"><sup>KES</sup> 3,000</div>
+        <div class="plan-freq">per year</div>
+        <div class="plan-appfee">+ KES 1,000 application fee · Students & new entrants</div>
+        <ul class="plan-list">
+          <li><i class="fas fa-check"></i> Member newsletter & updates</li>
+          <li><i class="fas fa-check"></i> Free webinar access</li>
+          <li><i class="fas fa-check"></i> Online member directory</li>
+          <li><i class="fas fa-check"></i> Knowledge forum participation</li>
+          <li><i class="fas fa-check"></i> Referral rewards programme</li>
+        </ul>
+        <a href="#payment" class="plan-btn">Get Started</a>
+      </div>
+      <div class="plan hot rv d1">
+        <div class="plan-badge">Most Popular</div>
+        <div class="plan-tier">Full Member</div>
+        <div class="plan-price"><sup>KES</sup> 5,000</div>
+        <div class="plan-freq">per year</div>
+        <div class="plan-appfee">+ KES 2,000 application fee · Qualified professionals</div>
+        <ul class="plan-list">
+          <li><i class="fas fa-check"></i> All Associate benefits</li>
+          <li><i class="fas fa-check"></i> Discounted training events</li>
+          <li><i class="fas fa-check"></i> KAPM digital certificate</li>
+          <li><i class="fas fa-check"></i> Research & publication access</li>
+          <li><i class="fas fa-check"></i> Career opportunities board</li>
+          <li><i class="fas fa-check"></i> PM template library</li>
+        </ul>
+        <a href="#payment" class="plan-btn gold">Join as Full Member</a>
+      </div>
+      <div class="plan rv d2">
+        <div class="plan-tier">Corporate Member</div>
+        <div class="plan-price"><sup>KES</sup> 30,000</div>
+        <div class="plan-freq">per year</div>
+        <div class="plan-appfee">+ KES 5,000 application fee · Organisations & firms</div>
+        <ul class="plan-list">
+          <li><i class="fas fa-check"></i> All Full Member benefits</li>
+          <li><i class="fas fa-check"></i> Up to 5 staff nominations</li>
+          <li><i class="fas fa-check"></i> Brand visibility at events</li>
+          <li><i class="fas fa-check"></i> Partner listing on website</li>
+          <li><i class="fas fa-check"></i> Priority speaking slots</li>
+          <li><i class="fas fa-check"></i> Custom training packages</li>
+        </ul>
+        <a href="#payment" class="plan-btn">Contact Us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ EVENTS ═══════ -->
+<section class="events" id="events">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;">
+    <div>
+      <p class="stag rv">Events & Training</p>
+      <h2 class="stitle rv d1">Upcoming Programmes</h2>
+    </div>
+    <a href="#" class="btn-gold rv" style="margin-bottom:4px;font-size:0.88rem;padding:11px 24px;">View All <i class="fas fa-arrow-right"></i></a>
+  </div>
+  <div class="events-layout">
+    <div>
+      <div class="ev-card rv">
+        <div class="ev-date"><span class="d">10</span><span class="m">Dec</span></div>
+        <div class="ev-info">
+          <h5>Project Finance Masterclass</h5>
+          <p><i class="fas fa-map-marker-alt" style="color:var(--brown);margin-right:4px"></i>Nairobi CBD · Full Day</p>
+          <span class="ev-pill ep-paid">KES 3,000</span>
+        </div>
+      </div>
+      <div class="ev-card rv d1">
+        <div class="ev-date"><span class="d">18</span><span class="m">Dec</span></div>
+        <div class="ev-info">
+          <h5>M&E Webinar Series</h5>
+          <p><i class="fas fa-video" style="color:var(--blue-dark);margin-right:4px"></i>Online · 2 Hours</p>
+          <span class="ev-pill ep-free">Free</span>
+        </div>
+      </div>
+      <div class="ev-card rv d2">
+        <div class="ev-date"><span class="d">25</span><span class="m">Jan</span></div>
+        <div class="ev-info">
+          <h5>Annual PM Conference 2025</h5>
+          <p><i class="fas fa-map-marker-alt" style="color:var(--brown);margin-right:4px"></i>Nairobi · 2 Full Days</p>
+          <span class="ev-pill ep-paid">KES 5,000</span>
+        </div>
+      </div>
+    </div>
+    <div class="ev-feature rv d1">
+      <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?ixlib=rb-1.2.1&auto=format&fit=crop&w=900&q=80" alt="KAPM Annual Conference">
+      <div class="ev-feature-over"></div>
+      <div class="ev-feature-text">
+        <h3>Annual PM Conference 2025</h3>
+        <p>Kenya's largest gathering of project management professionals. Two days of keynotes, workshops, and networking.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ RESOURCES ═══════ -->
+<section class="resources" id="resources">
+  <img class="resources-bg-img" src="/mnt/user-data/uploads/Fotos_de_Conceito_-_Baixe_fotos_grátis_de_alta_qualidade___Freepik.jpg" alt="">
+  <div class="res-inner">
+    <div style="text-align:center;max-width:560px;margin:0 auto;">
+      <p class="stag rv">Resource Centre</p>
+      <h2 class="stitle rv d1">Tools for PM Excellence</h2>
+      <p class="sdesc rv d2" style="margin:0 auto;">Members gain access to a curated library of templates, reports, and professional guides.</p>
+    </div>
+    <div class="res-grid">
+      <div class="res-card rv">
+        <div class="res-icon" style="background:rgba(123,63,16,0.1);color:var(--brown);"><i class="fas fa-file-alt"></i></div>
+        <h5>PM Templates Collection</h5>
+        <p>Ready-to-use project charters, risk registers, RACI matrices, and schedules for your projects.</p>
+        <span class="res-chip">Document</span>
+      </div>
+      <div class="res-card rv d1">
+        <div class="res-icon" style="background:rgba(91,154,196,0.1);color:var(--blue-dark);"><i class="fas fa-chart-line"></i></div>
+        <h5>KAPM Research Report 2024</h5>
+        <p>Annual study on the state of project management in Kenya — trends, challenges, and best practices.</p>
+        <span class="res-chip">Report</span>
+      </div>
+      <div class="res-card rv d2">
+        <div class="res-icon" style="background:rgba(212,175,55,0.1);color:#8A6A00;"><i class="fas fa-book"></i></div>
+        <h5>PMBOK Guide Summary</h5>
+        <p>Condensed reference covering all PMBOK knowledge areas and process groups for exam prep and practice.</p>
+        <span class="res-chip">Guide</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ CAREERS ═══════ -->
+<section class="jobs" id="careers">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;">
+    <div>
+      <p class="stag rv">Career Opportunities</p>
+      <h2 class="stitle rv d1">PM Jobs in Kenya</h2>
+    </div>
+    <a href="#" class="btn-gold rv" style="margin-bottom:4px;font-size:0.88rem;padding:11px 24px;">All Listings <i class="fas fa-arrow-right"></i></a>
+  </div>
+  <div class="jobs-grid">
+    <div class="job rv">
+      <div class="job-head">
+        <div><div class="job-title">Senior Project Manager</div><div class="job-co">Infrastructure Kenya</div></div>
+        <div class="job-sal">Competitive</div>
+      </div>
+      <div class="job-meta">
+        <span><i class="fas fa-map-marker-alt"></i> Nairobi</span>
+        <span><i class="fas fa-briefcase"></i> Full Time</span>
+      </div>
+      <a href="#" class="job-apply">Apply Now</a>
+    </div>
+    <div class="job rv d1">
+      <div class="job-head">
+        <div><div class="job-title">M&E Specialist</div><div class="job-co">Development Partners</div></div>
+        <div class="job-sal">KES 150k</div>
+      </div>
+      <div class="job-meta">
+        <span><i class="fas fa-wifi"></i> Remote</span>
+        <span><i class="fas fa-briefcase"></i> Full Time</span>
+      </div>
+      <a href="#" class="job-apply">Apply Now</a>
+    </div>
+    <div class="job rv d2">
+      <div class="job-head">
+        <div><div class="job-title">Project Coordinator</div><div class="job-co">KAPM Partner Firm</div></div>
+        <div class="job-sal">KES 80k</div>
+      </div>
+      <div class="job-meta">
+        <span><i class="fas fa-map-marker-alt"></i> Mombasa</span>
+        <span><i class="fas fa-briefcase"></i> Full Time</span>
+      </div>
+      <a href="#" class="job-apply">Apply Now</a>
+    </div>
+    <div class="job rv d3">
+      <div class="job-head">
+        <div><div class="job-title">Programme Manager</div><div class="job-co">County Government</div></div>
+        <div class="job-sal">KES 200k</div>
+      </div>
+      <div class="job-meta">
+        <span><i class="fas fa-map-marker-alt"></i> Nairobi</span>
+        <span><i class="fas fa-file-contract"></i> Contract</span>
+      </div>
+      <a href="#" class="job-apply">Apply Now</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ PAYMENT ═══════ -->
+<section class="payment" id="payment">
+  <img class="pay-bg-img" src="/mnt/user-data/uploads/Fotos_de_Conceito_-_Baixe_fotos_grátis_de_alta_qualidade___Freepik.jpg" alt="">
+  <div style="position:relative;z-index:1;">
+    <p class="stag light rv">Easy Payment</p>
+    <h2 class="stitle on-dark rv d1">How to Pay Your Membership</h2>
+    <p class="sdesc on-dark rv d2">Activate your KAPM membership in minutes via KCB bank transfer or M-PESA Paybill — fast, secure, and straightforward.</p>
+  </div>
+  <div class="pay-inner">
+    <div class="rv">
+      <div class="pay-method">
+        <div class="pay-icon"><i class="fas fa-university"></i></div>
+        <div>
+          <h5>KCB Bank Transfer</h5>
+          <p>Account Name: Kenya Association of Project Managers</p>
+          <div class="acc">1132809266</div>
+        </div>
+      </div>
+      <div class="pay-method">
+        <div class="pay-icon"><i class="fas fa-mobile-alt"></i></div>
+        <div>
+          <h5>M-PESA Paybill</h5>
+          <p>Business Number: <strong style="color:white">522522</strong></p>
+          <div class="acc">Account: 1132809266</div>
+        </div>
+      </div>
+      <div class="pay-note">
+        <p><i class="fas fa-envelope" style="color:var(--gold);margin-right:8px"></i>After payment, email proof to <a href="mailto:info@kapm.or.ke">info@kapm.or.ke</a> for activation.</p>
+      </div>
+    </div>
+    <div class="steps-card rv d2">
+      <h3>3 Simple Steps to Join</h3>
+      <p>Get your KAPM membership active and start enjoying benefits today.</p>
+      <div class="step"><div class="step-n">1</div><div class="step-t"><h6>Register Online</h6><p>Create your member account on the KAPM member portal with your professional details.</p></div></div>
+      <div class="step"><div class="step-n">2</div><div class="step-t"><h6>Make Payment</h6><p>Pay your membership fee via KCB bank transfer or M-PESA Paybill 522522, Account 1132809266.</p></div></div>
+      <div class="step"><div class="step-n">3</div><div class="step-t"><h6>Confirm & Access</h6><p>Email your proof of payment and get instant access to all member benefits and resources.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ TESTIMONIALS ═══════ -->
+<section class="testimonials">
+  <div style="text-align:center;max-width:560px;margin:0 auto;">
+    <p class="stag rv">Member Voices</p>
+    <h2 class="stitle rv d1">What Our Members Say</h2>
+  </div>
+  <div class="testi-grid">
+    <div class="testi rv">
+      <p class="testi-text">KAPM's training programmes gave me the practical foundation I needed to pass my PMP certification and advance into a senior role. The network is truly invaluable.</p>
+      <div class="testi-author">
+        <div class="t-avatar" style="background:linear-gradient(135deg,var(--brown),var(--brown-light))">JM</div>
+        <div><div class="t-name">James Mwangi</div><div class="t-role">PMP Certified · Senior PM, Infrastructure Kenya</div></div>
+      </div>
+    </div>
+    <div class="testi rv d1">
+      <p class="testi-text">The M&E webinar series is world-class — free, accessible, and delivered by real practitioners. KAPM has democratised PM knowledge across Kenya.</p>
+      <div class="testi-author">
+        <div class="t-avatar" style="background:linear-gradient(135deg,var(--blue-dark),var(--blue))">FA</div>
+        <div><div class="t-name">Faith Achieng</div><div class="t-role">M&E Specialist · Development Partners</div></div>
+      </div>
+    </div>
+    <div class="testi rv d2">
+      <p class="testi-text">Joining as a corporate member opened doors to partnerships and visibility that would have taken years to build independently. Best decision we made for our team.</p>
+      <div class="testi-author">
+        <div class="t-avatar" style="background:linear-gradient(135deg,var(--brown-mid),var(--gold))">RK</div>
+        <div><div class="t-name">Robert Kariuki</div><div class="t-role">CEO · KAPM Partner Firm</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ CTA STRIP ═══════ -->
+<section class="cta-strip">
+  <!-- Logo watermark -->
+  <div class="watermark">
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="320" height="320">
+      <rect x="32" y="2" width="36" height="36" rx="6" fill="white" transform="rotate(45 50 20)"/>
+      <rect x="2" y="32" width="36" height="36" rx="6" fill="white" transform="rotate(45 20 50)"/>
+      <rect x="62" y="32" width="36" height="36" rx="6" fill="white" transform="rotate(45 80 50)"/>
+      <rect x="32" y="62" width="36" height="36" rx="6" fill="white" transform="rotate(45 50 80)"/>
+    </svg>
+  </div>
+  <h2>Ready to Elevate Your PM Career?</h2>
+  <p>Join thousands of project professionals who have chosen KAPM as their professional home since 2011.</p>
+  <a href="#membership" class="btn-gold"><i class="fas fa-id-card"></i> Join KAPM Today</a>
+</section>
+
+<!-- ═══════ FOOTER ═══════ -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#top" style="display:inline-flex;align-items:center;gap:12px;text-decoration:none;">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="40" height="40">
+          <rect x="32" y="2" width="36" height="36" rx="6" fill="#7B3F10" transform="rotate(45 50 20)"/>
+          <rect x="2" y="32" width="36" height="36" rx="6" fill="#5B9AC4" transform="rotate(45 20 50)"/>
+          <rect x="62" y="32" width="36" height="36" rx="6" fill="#5B9AC4" transform="rotate(45 80 50)"/>
+          <rect x="32" y="62" width="36" height="36" rx="6" fill="#7B3F10" transform="rotate(45 50 80)"/>
+          <text x="50" y="16" text-anchor="middle" dominant-baseline="middle" fill="white" font-family="Georgia,serif" font-weight="700" font-size="13">A</text>
+          <text x="20" y="50" text-anchor="middle" dominant-baseline="middle" fill="white" font-family="Georgia,serif" font-weight="700" font-size="13">K</text>
+          <text x="80" y="50" text-anchor="middle" dominant-baseline="middle" fill="white" font-family="Georgia,serif" font-weight="700" font-size="13">P</text>
+          <text x="50" y="84" text-anchor="middle" dominant-baseline="middle" fill="white" font-family="Georgia,serif" font-weight="700" font-size="12">m</text>
+        </svg>
+        <div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:700;color:white;">KAPM</div>
+          <div style="font-size:0.6rem;color:var(--gold);letter-spacing:2.5px;text-transform:uppercase;">Est. 2011</div>
+        </div>
+      </a>
+      <p>Kenya Association of Project Managers — advancing PM standards, connecting professionals, and driving excellence across East Africa.</p>
+      <div class="social">
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h6>Quick Links</h6>
+      <a href="#about">About KAPM</a>
+      <a href="#services">Our Services</a>
+      <a href="#membership">Membership</a>
+      <a href="#events">Events & Training</a>
+      <a href="#resources">Resource Centre</a>
+      <a href="#careers">Career Board</a>
+    </div>
+    <div class="footer-col">
+      <h6>Membership</h6>
+      <a href="#">Associate Member</a>
+      <a href="#">Full Member</a>
+      <a href="#">Corporate Member</a>
+      <a href="#">Board of Trustees</a>
+      <a href="#">Our Partners</a>
+      <a href="#">FAQ</a>
+    </div>
+    <div class="footer-col foot-contact">
+      <h6>Contact</h6>
+      <p><i class="fas fa-envelope"></i><a href="mailto:info@kapm.or.ke">info@kapm.or.ke</a></p>
+      <p><i class="fas fa-globe"></i><a href="https://www.kapm.or.ke">www.kapm.or.ke</a></p>
+      <p><i class="fas fa-map-marker-alt"></i> Nairobi, Kenya</p>
+      <p><i class="fas fa-university"></i> KCB: 1132809266</p>
+      <p><i class="fas fa-mobile-alt"></i> M-PESA Paybill: 522522</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Kenya Association of Project Managers. All rights reserved.</p>
+    <p style="color:rgba(255,255,255,0.3)">Empowering Project Managers to the Next Level</p>
+  </div>
+</footer>
+
+<script>
+// ─── Scroll reveal
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('vis'); obs.unobserve(e.target); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.rv').forEach(el => obs.observe(el));
+
+// ─── Nav scroll
+window.addEventListener('scroll', () => {
+  document.getElementById('topnav').style.background =
+    window.scrollY > 60 ? 'rgba(10,8,4,0.99)' : 'rgba(18,16,10,0.96)';
+});
+
+// ─── Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', function(e){
+    const t = document.querySelector(this.getAttribute('href'));
+    if(t){ e.preventDefault(); t.scrollIntoView({ behavior:'smooth', block:'start' }); }
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Our Story — Amazani</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root{
+      --teal:#1F4045;--teal-mid:#2a5560;--sage:#7F9492;
+      --cream:#EDE5D3;--cream-light:#FAF7F2;
+      --sand:#D0AE8A;--sand-dark:#b8946c;
+      --text:#1a1a18;--text-mid:#3d3d39;--text-muted:#888880;
+      --border:rgba(31,64,69,0.1);
+      --fd:'Cormorant Garamond',Georgia,serif;
+      --fb:'Poppins',sans-serif;
+      --pad:1.4rem;--max-w:780px;
+      --ease:cubic-bezier(0.25,0.46,0.45,0.94);
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+    body{background:var(--cream-light);color:var(--text);font-family:var(--fb);font-weight:300;line-height:1.65;overflow-x:hidden}
+    img{display:block;max-width:100%}
+    a{text-decoration:none;color:inherit}
+    ul{list-style:none}
+    button{cursor:pointer;font-family:inherit}
+
+    /* ── ANN BAR ── */
+    .ann-bar{background:var(--teal);color:var(--cream);text-align:center;padding:.6rem var(--pad);font-size:.72rem;font-weight:300;letter-spacing:.04em;position:relative;display:flex;align-items:center;justify-content:center;gap:.5rem}
+    .ann-bar strong{font-weight:600}
+    .ann-close{position:absolute;right:1rem;background:none;border:none;color:rgba(237,229,211,.5);font-size:1rem;line-height:1}
+    .ann-close:hover{color:var(--cream)}
+
+    /* ── NAV ── */
+    .nav-wrap{position:sticky;top:0;z-index:90;background:rgba(250,247,242,.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+    nav{max-width:1200px;margin:0 auto;padding:0 var(--pad);height:60px;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+    .nav-ham{background:none;border:none;display:flex;flex-direction:column;gap:5px;padding:4px}
+    .nav-ham span{display:block;width:22px;height:1.5px;background:var(--teal)}
+    .nav-logo{font-family:var(--fd);font-size:1.55rem;font-weight:400;letter-spacing:.22em;text-transform:uppercase;color:var(--teal);display:flex;align-items:center;gap:.55rem}
+    .nav-logo svg{width:28px;height:28px;flex-shrink:0}
+    .nav-icons{display:flex;align-items:center;gap:.9rem}
+    .nav-icons button{background:none;border:none;color:var(--teal);padding:4px;display:flex;align-items:center;justify-content:center;position:relative;transition:opacity .2s}
+    .nav-icons button:hover{opacity:.65}
+    .cart-badge{position:absolute;top:-2px;right:-4px;background:var(--sand-dark);color:white;font-size:.5rem;font-weight:600;width:14px;height:14px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+    .nav-desktop{display:none;align-items:center;gap:2rem}
+    .nav-desktop a{font-size:.72rem;font-weight:400;letter-spacing:.12em;text-transform:uppercase;color:var(--text-mid);transition:color .2s}
+    .nav-desktop a:hover,.nav-desktop a.active{color:var(--teal)}
+    .nav-desktop a.active{border-bottom:1px solid var(--sand);padding-bottom:1px}
+
+    /* ── DRAWER ── */
+    .drawer-overlay{position:fixed;inset:0;background:rgba(20,33,36,.5);z-index:100;opacity:0;pointer-events:none;transition:opacity .35s}
+    .drawer-overlay.open{opacity:1;pointer-events:all}
+    .drawer{position:fixed;top:0;left:0;width:min(300px,85vw);height:100%;background:var(--cream-light);z-index:101;transform:translateX(-100%);transition:transform .38s var(--ease);display:flex;flex-direction:column;overflow-y:auto}
+    .drawer.open{transform:translateX(0)}
+    .drawer-head{display:flex;align-items:center;justify-content:space-between;padding:1.2rem var(--pad);border-bottom:1px solid var(--border)}
+    .drawer-head span{font-family:var(--fd);font-size:1.2rem;font-weight:400;letter-spacing:.15em;text-transform:uppercase;color:var(--teal)}
+    .drawer-close{background:none;border:none;font-size:1.3rem;color:var(--text-muted);line-height:1}
+    .drawer-links{padding:1.5rem var(--pad);display:flex;flex-direction:column;gap:0}
+    .drawer-links a{font-family:var(--fd);font-size:1.5rem;font-weight:300;color:var(--teal);letter-spacing:.04em;padding:.75rem 0;border-bottom:1px solid var(--border);transition:color .2s,padding-left .2s}
+    .drawer-links a:hover{color:var(--sand-dark);padding-left:.5rem}
+    .drawer-footer{margin-top:auto;padding:1.5rem var(--pad);font-size:.7rem;color:var(--text-muted);letter-spacing:.1em}
+
+    /* ── HERO ── */
+    .page-hero{background:var(--teal);padding:4rem var(--pad) 3rem;position:relative;overflow:hidden}
+    .page-hero::after{content:'AMAZANI';position:absolute;right:-1rem;bottom:-1rem;font-family:var(--fd);font-size:clamp(6rem,22vw,12rem);font-weight:300;letter-spacing:.05em;color:rgba(237,229,211,.03);line-height:1;pointer-events:none;white-space:nowrap}
+    .page-hero-inner{max-width:var(--max-w);margin:0 auto;position:relative;z-index:1}
+    .breadcrumb{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(237,229,211,.4);margin-bottom:1rem}
+    .breadcrumb a{color:var(--sand)}
+    .breadcrumb span{margin:0 .4rem}
+    .hero-year{font-family:var(--fd);font-size:.72rem;letter-spacing:.3em;color:var(--sand);margin-bottom:.8rem;display:block}
+    .page-hero h1{font-family:var(--fd);font-size:clamp(2.4rem,8vw,4rem);font-weight:300;color:var(--cream-light);line-height:1.05;margin-bottom:1rem}
+    .page-hero h1 em{font-style:italic;color:var(--sand)}
+    .page-hero p{font-size:.82rem;color:rgba(237,229,211,.6);max-width:480px;line-height:1.85}
+
+    /* ── ORIGIN STORY ── */
+    .origin{max-width:var(--max-w);margin:0 auto;padding:3.5rem var(--pad)}
+
+    /* pull quote — editorial feel */
+    .pull-quote{border-left:2px solid var(--sand);padding:1.2rem 0 1.2rem 1.5rem;margin:2.5rem 0}
+    .pull-quote p{font-family:var(--fd);font-size:clamp(1.3rem,4vw,1.7rem);font-weight:300;font-style:italic;color:var(--teal);line-height:1.4}
+    .pull-quote cite{display:block;font-family:var(--fb);font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--sage);margin-top:.6rem;font-style:normal}
+
+    .origin-body p{font-size:.85rem;color:var(--text-mid);line-height:1.95;margin-bottom:1.4rem}
+    .origin-body p strong{color:var(--teal);font-weight:500}
+
+    /* ── ORIGIN IMAGE STRIP ── */
+    .img-strip{display:flex;gap:.8rem;overflow-x:auto;scrollbar-width:none;padding:0 var(--pad) .5rem;margin-bottom:3rem}
+    .img-strip::-webkit-scrollbar{display:none}
+    .strip-img{flex:0 0 220px;aspect-ratio:2/3;background:var(--cream);border:1px solid var(--border);overflow:hidden;position:relative;flex-shrink:0}
+    .strip-img img{width:100%;height:100%;object-fit:cover}
+    .strip-img .sph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4rem;background:linear-gradient(145deg,var(--cream) 0%,#ddd3bc 100%)}
+    .strip-img .sph svg{opacity:.15}
+    .strip-img .sph small{font-size:.52rem;letter-spacing:.12em;text-transform:uppercase;color:var(--sage);opacity:.6}
+
+    /* ── VALUES SECTION ── */
+    .values{background:var(--cream);padding:3.5rem var(--pad)}
+    .values-inner{max-width:var(--max-w);margin:0 auto}
+    .sec-label{font-size:.58rem;letter-spacing:.3em;text-transform:uppercase;color:var(--sage);margin-bottom:.5rem}
+    .sec-title{font-family:var(--fd);font-size:clamp(1.9rem,5vw,2.6rem);font-weight:400;color:var(--teal);line-height:1.1;margin-bottom:2rem}
+    .sec-title em{font-style:italic;font-weight:300;color:var(--sand-dark)}
+    .values-grid{display:grid;grid-template-columns:1fr;gap:1.2rem}
+    .value-card{background:var(--cream-light);padding:1.5rem;border-top:2px solid var(--sand)}
+    .value-card h3{font-family:var(--fd);font-size:1.2rem;font-weight:400;color:var(--teal);margin-bottom:.5rem}
+    .value-card p{font-size:.78rem;color:var(--text-muted);line-height:1.8}
+
+    /* ── TIMELINE ── */
+    .timeline-wrap{max-width:var(--max-w);margin:0 auto;padding:3.5rem var(--pad)}
+    .timeline{display:flex;flex-direction:column;gap:0;position:relative}
+    .timeline::before{content:'';position:absolute;left:11px;top:8px;bottom:8px;width:1px;background:var(--border)}
+    .tl-item{display:flex;gap:1.5rem;padding-bottom:2.5rem;position:relative}
+    .tl-item:last-child{padding-bottom:0}
+    .tl-dot{width:23px;height:23px;border-radius:50%;background:var(--cream-light);border:1px solid var(--sand);flex-shrink:0;display:flex;align-items:center;justify-content:center;margin-top:3px;z-index:1}
+    .tl-dot span{width:7px;height:7px;border-radius:50%;background:var(--teal)}
+    .tl-body{}
+    .tl-date{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--sage);margin-bottom:.3rem}
+    .tl-title{font-family:var(--fd);font-size:1.1rem;font-weight:400;color:var(--teal);margin-bottom:.3rem}
+    .tl-desc{font-size:.78rem;color:var(--text-muted);line-height:1.75}
+
+    /* ── DARK MANIFESTO BAND ── */
+    .manifesto{background:var(--teal);padding:4rem var(--pad);text-align:center;position:relative;overflow:hidden}
+    .manifesto::before{content:'"';position:absolute;top:-2rem;left:50%;transform:translateX(-50%);font-family:var(--fd);font-size:20rem;color:rgba(237,229,211,.03);line-height:1;pointer-events:none}
+    .manifesto-inner{max-width:600px;margin:0 auto;position:relative;z-index:1}
+    .manifesto h2{font-family:var(--fd);font-size:clamp(2rem,7vw,3.2rem);font-weight:300;color:var(--cream-light);line-height:1.15;margin-bottom:1.5rem}
+    .manifesto h2 em{font-style:italic;color:var(--sand)}
+    .manifesto p{font-size:.82rem;color:rgba(237,229,211,.6);line-height:1.9;margin-bottom:.8rem}
+    .manifesto p:last-of-type{margin-bottom:2rem}
+
+    /* ── SUSTAINABILITY ── */
+    .sustain{max-width:var(--max-w);margin:0 auto;padding:3.5rem var(--pad)}
+    .sustain-grid{display:grid;grid-template-columns:1fr;gap:1.5rem;margin-top:2rem}
+    .sustain-item{display:flex;gap:1rem;align-items:flex-start}
+    .sustain-icon{width:36px;height:36px;background:var(--teal);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+    .sustain-text h4{font-family:var(--fd);font-size:1rem;font-weight:400;color:var(--teal);margin-bottom:.3rem}
+    .sustain-text p{font-size:.78rem;color:var(--text-muted);line-height:1.75}
+
+    /* ── FINAL CTA ── */
+    .about-cta{background:var(--cream);padding:3rem var(--pad);text-align:center}
+    .about-cta-inner{max-width:460px;margin:0 auto}
+    .about-cta h2{font-family:var(--fd);font-size:clamp(1.8rem,5vw,2.4rem);font-weight:300;color:var(--teal);margin-bottom:.8rem;line-height:1.1}
+    .about-cta h2 em{font-style:italic;color:var(--sand-dark)}
+    .about-cta p{font-size:.8rem;color:var(--text-muted);line-height:1.8;margin-bottom:2rem}
+    .cta-btns{display:flex;flex-direction:column;gap:.75rem}
+    .btn-teal{display:flex;align-items:center;justify-content:center;gap:.5rem;padding:.9rem 2rem;background:var(--teal);color:var(--cream);font-family:var(--fb);font-size:.72rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;border:none;border-radius:2px;transition:background .2s;width:100%}
+    .btn-teal:hover{background:var(--teal-mid)}
+    .btn-outline{display:flex;align-items:center;justify-content:center;width:100%;padding:.9rem 2rem;background:transparent;color:var(--teal);font-family:var(--fb);font-size:.72rem;font-weight:400;letter-spacing:.1em;text-transform:uppercase;border:1.5px solid rgba(31,64,69,.25);border-radius:2px;transition:all .2s}
+    .btn-outline:hover{border-color:var(--teal)}
+
+    /* ── ANIMATIONS ── */
+    .reveal{opacity:0;transform:translateY(20px);transition:opacity .65s ease,transform .65s ease}
+    .reveal.on{opacity:1;transform:translateY(0)}
+    .rd1{transition-delay:.1s}.rd2{transition-delay:.2s}.rd3{transition-delay:.3s}
+
+    /* ── DESKTOP ── */
+    @media(min-width:768px){
+      .nav-ham{display:none}
+      .nav-desktop{display:flex}
+      .values-grid{grid-template-columns:repeat(3,1fr)}
+      .sustain-grid{grid-template-columns:repeat(2,1fr)}
+      .cta-btns{flex-direction:row;justify-content:center}
+      .btn-teal,.btn-outline{width:auto}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- DRAWER -->
+  <div class="drawer-overlay" id="overlay" onclick="closeDrawer()"></div>
+  <div class="drawer" id="drawer">
+    <div class="drawer-head">
+      <span>Amazani</span>
+      <button class="drawer-close" onclick="closeDrawer()">✕</button>
+    </div>
+    <div class="drawer-links">
+      <a href="index.html" onclick="closeDrawer()">Home</a>
+      <a href="shop.html" onclick="closeDrawer()">Shop</a>
+      <a href="services.html" onclick="closeDrawer()">Services</a>
+      <a href="about.html" onclick="closeDrawer()">Our Story</a>
+      <a href="contact.html" onclick="closeDrawer()">Visit Us</a>
+      <a href="contact.html" onclick="closeDrawer()">Contact</a>
+    </div>
+    <div class="drawer-footer">Nyeri, Kenya · Est. 2024</div>
+  </div>
+
+  <!-- ANN BAR -->
+  <div class="ann-bar" id="annBar">
+    <span>🪡 New drops every Friday — <strong>Come visit us in Nyeri</strong> | Open 9AM – 7PM Daily</span>
+    <button class="ann-close" onclick="document.getElementById('annBar').remove()">×</button>
+  </div>
+
+  <!-- NAV -->
+  <div class="nav-wrap">
+    <nav>
+      <button class="nav-ham" onclick="openDrawer()" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <a href="index.html" class="nav-logo">
+        <svg viewBox="0 0 28 28" fill="none">
+          <circle cx="14" cy="14" r="13" stroke="#1F4045" stroke-width="0.8" opacity="0.4"/>
+          <path d="M8 20 L14 8 L20 20" stroke="#1F4045" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M10.5 16 H17.5" stroke="#D0AE8A" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+        Amazani
+      </a>
+      <ul class="nav-desktop">
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="about.html" class="active">About</a></li>
+        <li><a href="contact.html">Visit Us</a></li>
+      </ul>
+      <div class="nav-icons">
+        <button aria-label="Search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></button>
+        <button aria-label="Wishlist"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+        <button aria-label="Cart" style="position:relative"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span class="cart-badge">0</span></button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- PAGE HERO -->
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <p class="breadcrumb"><a href="index.html">Home</a><span>›</span>Our Story</p>
+      <span class="hero-year reveal">Est. 2024 · Nyeri, Kenya</span>
+      <h1 class="reveal rd1">Born from<br>a <em>slow moment.</em></h1>
+      <p class="reveal rd2">Amazani didn't start with a business plan. It started with time, a laptop, and the decision to build something instead of wait for something.</p>
+    </div>
+  </div>
+
+  <!-- ORIGIN STORY -->
+  <div class="origin">
+
+    <div class="origin-body reveal">
+      <p>In 2024, during his third year of university, the person behind Amazani hit a wall. Financial pressure meant going back home — not by choice, but by circumstance. What came next wasn't a pivot or a strategy. It was simply a person with time on their hands, a curiosity about design, and Canva open on a screen.</p>
+      <p>That's where <strong>Amazani the brand was born</strong>. Not in a studio. Not with capital. In a quiet moment at home, learning design from scratch, building a brand identity piece by piece — the logo, the palette, the name, the feeling of it. All self-taught. All deliberate.</p>
+    </div>
+
+    <div class="pull-quote reveal">
+      <p>"I didn't start Amazani because I had resources. I started it because I had an eye — and I figured out the rest as I went."</p>
+      <cite>Amazani, 2024</cite>
+    </div>
+
+    <div class="origin-body reveal">
+      <p>The idea was simple but specific: <strong>thrift fashion done with intention</strong>. Not a pile of second-hand clothes on a table. A curated closet where every piece has been seen, assessed, washed, pressed, and selected by someone who actually cares about fashion. Where the person buying knows they're getting something nobody else has.</p>
+      <p>From the beginning, Amazani was built as both a person and a brand — one entity, one vision, one eye. Today that same person is still every role: the buyer who walks markets looking for the right piece, the designer who reimagines what a garment could be, the consultant who sits with customers until they leave satisfied, and the tailor's collaborator who turns ideas into finished work.</p>
+      <p><strong>Amazani is still one person.</strong> And that's exactly why every piece feels personal — because it is.</p>
+    </div>
+
+  </div>
+
+  <!-- IMAGE STRIP -->
+  <div class="img-strip">
+    <div class="strip-img">
+      <!-- <img src="images/about-1.jpg" alt="Amazani store"> -->
+      <div class="sph"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#7F9492" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="m3 16 5-5 4 4 3-3 6 6"/></svg><small>about-1.jpg</small></div>
+    </div>
+    <div class="strip-img">
+      <!-- <img src="images/about-2.jpg" alt="The closet"> -->
+      <div class="sph"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#7F9492" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="m3 16 5-5 4 4 3-3 6 6"/></svg><small>about-2.jpg</small></div>
+    </div>
+    <div class="strip-img">
+      <!-- <img src="images/about-3.jpg" alt="Tailoring"> -->
+      <div class="sph"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#7F9492" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="m3 16 5-5 4 4 3-3 6 6"/></svg><small>about-3.jpg</small></div>
+    </div>
+    <div class="strip-img">
+      <!-- <img src="images/about-4.jpg" alt="Pieces"> -->
+      <div class="sph"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#7F9492" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="m3 16 5-5 4 4 3-3 6 6"/></svg><small>about-4.jpg</small></div>
+    </div>
+  </div>
+
+  <!-- VALUES -->
+  <div class="values">
+    <div class="values-inner">
+      <p class="sec-label reveal">What We Stand For</p>
+      <h2 class="sec-title reveal rd1">The things we<br><em>won't compromise on.</em></h2>
+      <div class="values-grid">
+        <div class="value-card reveal">
+          <h3>Curation over quantity</h3>
+          <p>We'd rather have ten pieces worth buying than a hundred that aren't. Every item earns its place in the closet. If we wouldn't wear it, it doesn't go out.</p>
+        </div>
+        <div class="value-card reveal rd1">
+          <h3>Honesty about condition</h3>
+          <p>Every piece is labelled honestly — Mint, Excellent, or Good. We don't hide wear. Sometimes the wear is the point. But you always know what you're getting.</p>
+        </div>
+        <div class="value-card reveal rd2">
+          <h3>Identity over trend</h3>
+          <p>Trends pass. An aesthetic stays. We don't chase what's popular this week — we help you figure out who you are when you get dressed, and build from there.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIMELINE -->
+  <div class="timeline-wrap">
+    <p class="sec-label reveal">The Journey</p>
+    <h2 class="reveal rd1" style="font-family:var(--fd);font-size:clamp(1.9rem,5vw,2.6rem);font-weight:400;color:var(--teal);line-height:1.1;margin-bottom:2rem">How we got <em style="font-style:italic;font-weight:300;color:var(--sand-dark)">here.</em></h2>
+    <div class="timeline">
+      <div class="tl-item reveal">
+        <div class="tl-dot"><span></span></div>
+        <div class="tl-body">
+          <p class="tl-date">Early 2024</p>
+          <p class="tl-title">The idea takes shape</p>
+          <p class="tl-desc">Back home, time on hands, Canva on screen. The brand identity — name, palette, mark — built from nothing, self-taught, piece by piece.</p>
+        </div>
+      </div>
+      <div class="tl-item reveal rd1">
+        <div class="tl-dot"><span></span></div>
+        <div class="tl-body">
+          <p class="tl-date">2024</p>
+          <p class="tl-title">First pieces, first customers</p>
+          <p class="tl-desc">Hand-picked thrift pieces, washed and pressed, offered to the first customers. The curation-first philosophy established from day one.</p>
+        </div>
+      </div>
+      <div class="tl-item reveal rd2">
+        <div class="tl-dot"><span></span></div>
+        <div class="tl-body">
+          <p class="tl-date">2024</p>
+          <p class="tl-title">Physical store opens in Nyeri</p>
+          <p class="tl-desc">Amazani finds a home in Nyeri Town. A real closet, real tailoring, real consultations. The walk-in experience becomes central to the brand.</p>
+        </div>
+      </div>
+      <div class="tl-item reveal rd3">
+        <div class="tl-dot"><span></span></div>
+        <div class="tl-body">
+          <p class="tl-date">Now</p>
+          <p class="tl-title">Still building</p>
+          <p class="tl-desc">Four services, a full collection, and the same single eye behind every decision. Amazani is still becoming what it's meant to be — and that's exactly how it should feel.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MANIFESTO BAND -->
+  <div class="manifesto">
+    <div class="manifesto-inner">
+      <h2 class="reveal">We believe the best fashion<br>doesn't <em>cost the most.</em><br>It just takes <em>the best eye.</em></h2>
+      <p class="reveal rd1">The fashion industry wants you to believe that style is expensive. That newness equals quality. That if it wasn't made this season, it doesn't count.</p>
+      <p class="reveal rd2">Amazani was built on the opposite belief. That a piece with history has character. That fitting properly matters more than the label. That your wardrobe should say something about you — not about what everyone else is wearing this month.</p>
+      <a href="shop.html" class="btn-teal reveal rd3" style="display:inline-flex;width:auto;margin:0 auto">Shop the Collection →</a>
+    </div>
+  </div>
+
+  <!-- SUSTAINABILITY -->
+  <div class="sustain">
+    <p class="sec-label reveal">Why Thrift</p>
+    <h2 class="reveal rd1" style="font-family:var(--fd);font-size:clamp(1.9rem,5vw,2.6rem);font-weight:400;color:var(--teal);line-height:1.1;margin-bottom:.5rem">The honest case for <em style="font-style:italic;font-weight:300;color:var(--sand-dark)">second-hand.</em></h2>
+    <p class="reveal rd1" style="font-size:.82rem;color:var(--text-muted);line-height:1.8;margin-bottom:2rem;max-width:520px">We're not going to lecture you about sustainability. But here's what buying thrift actually means in plain terms.</p>
+    <div class="sustain-grid">
+      <div class="sustain-item reveal">
+        <div class="sustain-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#EDE5D3" stroke-width="1.6"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div class="sustain-text">
+          <h4>One piece, two lives</h4>
+          <p>Every item we sell extends the life of a garment that already exists. No new water used, no new emissions from production — just a piece finding its next owner.</p>
+        </div>
+      </div>
+      <div class="sustain-item reveal rd1">
+        <div class="sustain-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#EDE5D3" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div>
+        <div class="sustain-text">
+          <h4>Slow fashion by design</h4>
+          <p>We don't drop collections every week. Our pieces come in when we find something worth buying — not because a trend says so. Intentional, not reactive.</p>
+        </div>
+      </div>
+      <div class="sustain-item reveal rd2">
+        <div class="sustain-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#EDE5D3" stroke-width="1.6"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+        <div class="sustain-text">
+          <h4>Worn, not wasted</h4>
+          <p>Pieces that come in damaged don't get discarded — they get redesigned. Our tailors turn wear into character. What looks broken to most is raw material to us.</p>
+        </div>
+      </div>
+      <div class="sustain-item reveal rd3">
+        <div class="sustain-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#EDE5D3" stroke-width="1.6"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <div class="sustain-text">
+          <h4>Local, not global</h4>
+          <p>Amazani is rooted in Nyeri. The money you spend here stays here. The fashion you buy here was found here, fixed here, and sold to you by someone who lives here.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FINAL CTA -->
+  <div class="about-cta">
+    <div class="about-cta-inner">
+      <h2 class="reveal">Now you know us.<br><em>Come find us.</em></h2>
+      <p class="reveal rd1">Nyeri Town. Every day, 9AM to 7PM. No appointment, no pressure — just a closet full of pieces that are waiting for the right person.</p>
+      <div class="cta-btns reveal rd2">
+        <a href="shop.html" class="btn-teal">Shop the Collection</a>
+        <a href="contact.html" class="btn-outline">Get Directions</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function openDrawer(){document.getElementById('drawer').classList.add('open');document.getElementById('overlay').classList.add('open');document.body.style.overflow='hidden'}
+    function closeDrawer(){document.getElementById('drawer').classList.remove('open');document.getElementById('overlay').classList.remove('open');document.body.style.overflow=''}
+    const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');obs.unobserve(e.target)}})},{threshold:0.08});
+    document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+  </script>
+</body>
+</html>

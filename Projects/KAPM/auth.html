@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authentication</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --panel:   #111D32;
+            --card:    #0D1E38;
+            --cyan:    #1CC8E0;
+            --cyan2:   #4de0f0;
+            --coffee:  #604228;
+            --cream:   #EBCC8E;
+            --text:    #ddeaf0;
+            --text1:   #B4B5C3;
+            --muted:   #6E8EA8;
+            --green: #1a5d2e;
+            --gold: #d4af37;
+            --dark: #0a2a1a;
+            --light: #faf9f2;
+            --gray-bg: #f8f9fa;
+            --earth-green: #2C5F2D;
+            --ginger-orange: #FFB347;
+            --basil-light: #97BC62;
+            --cream-bg: #FEFAE0;
+            --warm-sand: #FAF3E0;
+            --tan: #d6c1a2;
+            --wood: #fbddb1;
+            --deep-earth: #6B4E3A;
+            --navy:    #0B1628;
+            --navy2:   #0F2040;
+            --border:  rgba(28, 200, 224, 0.12);
+            --glow:    rgba(28, 200, 224, 0.15);
+            --ff-h:    'Syne', sans-serif;
+            --ff-b:    'Epilogue', sans-serif;
+            --ff-m: 'roboto'
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'roboto';
+            background: var(--earth-green);
+            overflow-x: hidden;
+        }
+        
+        .btn {
+            padding: .7rem 1.2rem;
+            border: 2px solid var(--warm-sand);
+            outline: none;
+            background: var(--navy);
+            color: var(--warm-sand);
+            border-radius: .7rem;
+            word-wrap: wrap;
+            text-align: center;
+        }
+        /* Landing Page */
+        .landing-container {
+            min-height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 2rem 3rem;
+            position: relative;
+        }
+        .landing-left {
+            flex: 1;
+            color: var(--warm-sand);
+            max-width: 600px;
+        }
+        .landing-left h1 {
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+        .landing-left h1 span {
+            color: var(--wood);
+            font-family: cursive;
+            font-size: 4rem;
+            
+        }
+        
+        .landing-left p {
+            font-size: 1rem;
+            line-height: 1.7;
+            margin-bottom: 2rem;
+            color: var(--deep-earth);
+            opacity: 0.8;
+            font-style: italic;
+        }
+        .landing-right {
+            width: 400px;
+            background: var(--tan);
+            backdrop-filter: blur(10px);
+            border-radius: 1.2rem;
+            padding: 3rem;
+            box-shadow: 0 25px 45px rgba(0,0,0,0.2);
+        }
+        .auth-tabs {
+            display: flex;
+            gap: 1rem;
+            border-bottom: 2px solid #eee;
+            margin-bottom: 1.5rem;
+        }
+        .auth-tab {
+            flex: 1;
+            text-align: center;
+            padding: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            color: #666;
+            transition: all 0.2s;
+        }
+        .auth-tab.active {
+            color: var(--deep-earth);
+            border-bottom: 2px solid var(--kapm-green);
+            margin-bottom: -2px;
+        }
+        .auth-form {
+            display: none;
+        }
+        .auth-form.active-form {
+            display: block;
+        }
+        .input-group {
+            margin-bottom: 1rem;
+        }
+        .input-group label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-bottom: 0.3rem;
+            color: #333;
+        }
+        .input-group input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            outline: none;
+            border-radius: .7rem;
+            font-size: 0.9rem;
+        }
+        /*auth-btn {
+            background: var(--dark);
+            color: white;
+            border: none;
+            padding: 0.7rem;
+            border-radius: .7rem;
+            font-weight: 600;
+            margin-top: 1rem;
+            transition: 0.2s;
+            align-items: left;*/
+        }
+        .auth-btn:hover {
+            background: var(--dark);
+        }
+        .social-login {
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 0.8rem;
+        }
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .social-icon:hover {
+            background: var(--kapm-gold);
+            color: white;
+        }
+        .payment-note {
+            font-size: 0.7rem;
+            text-align: center;
+            color: #888;
+            margin-top: 1rem;
+        }
+
+        /* Dashboard styles (same as previous but enhanced) */
+        .dashboard-container {
+            display: none;
+            background: var(--kapm-light);
+        }
+        .sidebar {
+            background: var(--kapm-dark);
+            min-height: 100vh;
+            color: white;
+            position: fixed;
+            width: 280px;
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+        .sidebar-header {
+            padding: 25px 20px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .sidebar-header h3 {
+            font-size: 1.4rem;
+            font-weight: bold;
+        }
+        .sidebar-header h3 i {
+            color: var(--kapm-gold);
+        }
+        .sidebar-menu .menu-item {
+            padding: 12px 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: rgba(255,255,255,0.85);
+        }
+        .sidebar-menu .menu-item:hover, .sidebar-menu .menu-item.active {
+            background: rgba(212,175,55,0.2);
+            color: var(--kapm-gold);
+            border-left: 4px solid var(--kapm-gold);
+        }
+        .main-content {
+            margin-left: 280px;
+            padding: 20px;
+        }
+        .top-bar {
+            background: white;
+            border-radius: 15px;
+            padding: 15px 25px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--kapm-green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+            overflow: hidden;
+        }
+        .stat-card, .membership-card, .event-card, .job-card, .forum-topic {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+        .stat-card:hover {
+            transform: translateY(-3px);
+        }
+        .profile-photo-preview {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            overflow: hidden;
+            border: 3px solid var(--kapm-gold);
+        }
+        .photo-upload-btn {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+        }
+        .photo-upload-btn input[type=file] {
+            position: absolute;
+            left: 0;
+            top: 0;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+        .referral-link-box {
+            background: #f0f0e8;
+            padding: 15px;
+            border-radius: 10px;
+            display: flex;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        .btn-kapm {
+            background-color: var(--kapm-green);
+            border-color: var(--kapm-green);
+            color: white;
+        }
+        .btn-kapm:hover {
+            background-color: var(--kapm-dark);
+            color: var(--kapm-gold);
+        }
+        .btn-outline-kapm {
+            border: 2px solid var(--kapm-green);
+            color: var(--kapm-green);
+        }
+        .btn-outline-kapm:hover {
+            background-color: var(--kapm-green);
+            color: white;
+        }
+        .content-section {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+        .content-section.active-section {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .hero-welcome {
+            background: linear-gradient(135deg, var(--kapm-green), var(--kapm-dark));
+            border-radius: 20px;
+            padding: 40px;
+            color: white;
+            margin-bottom: 30px;
+        }
+        .core-values {
+            background: var(--kapm-dark);
+            color: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 30px;
+        }
+        @media (max-width: 768px) {
+            .landing-container {
+                flex-direction: column;
+                justify-content: center;
+                padding: 2rem;
+            }
+            .landing-left {
+                text-align: center;
+                margin-bottom: 2rem;
+            }
+            .landing-stats {
+                justify-content: center;
+            }
+            .sidebar {
+                transform: translateX(-100%);
+            }
+            .sidebar.active {
+                transform: translateX(0);
+            }
+            .main-content {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- LANDING PAGE -->
+<div id="landingContainer" class="landing-container">
+    <div class="landing-left">
+        <h1>Welcome to <span>Amazani</span><br></h1>
+        <p> Step with comfidence, you look good! </p>
+    </div>
+    <div class="landing-right">
+        <div class="auth-tabs">
+            <div class="auth-tab active" data-tab="login">Login</div>
+            <div class="auth-tab" data-tab="register">Register</div>
+        </div>
+        <div id="loginForm" class="auth-form active-form">
+            <div class="input-group"><label>Email</label><input type="email" id="loginEmail" placeholder="member@amazani.or.ke"></div>
+            <div class="input-group"><label>Password</label><input type="password" id="loginPassword" placeholder="••••••••"></div>
+            <button class="auth-btn btn" id="doLogin">Login</button>
+            <div class="social-login">
+                <div class="social-text">Or continue with</div>
+                <div class="social-icons">
+                    <div class="social-icon" data-provider="google"><i class="fab fa-google"></i></div>
+                    <div class="social-icon" data-provider="facebook"><i class="fab fa-facebook-f"></i></div>
+                    <div class="social-icon" data-provider="linkedin"><i class="fab fa-linkedin-in"></i></div>
+                </div>
+            </div>
+            <div class="payment-note"> Come we speak fashion: Exclusivity in the art itself | It's a universal </div>
+        </div>
+        <div id="registerForm" class="auth-form">
+            <div class="input-group"><label>Full Name</label><input type="text" id="regName" placeholder="randere rowlins"></div>
+            <div class="input-group"><label>Email</label><input type="email" id="regEmail" placeholder="randere@example.com"></div>
+            <div class="input-group"><label>Phone</label><input type="tel" id="regPhone" placeholder="+254 700 000000"></div>
+            <div class="input-group"><label>Password</label><input type="password" id="regPassword" placeholder="Create password"></div>
+            <button class="auth-btn" id="doRegister">Sign Up</button>
+            <div class="social-login">
+                <div class="social-text">Or sign up with</div>
+                <div class="social-icons">
+                    <div class="social-icon" data-provider="google"><i class="fab fa-google"></i></div>
+                    <div class="social-icon" data-provider="facebook"><i class="fab fa-facebook-f"></i></div>
+                    <div class="social-icon" data-provider="linkedin"><i class="fab fa-linkedin-in"></i></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- DASHBOARD CONTAINER (initially empty, populated by JS) -->
+<div id="dashboardContainer" class="dashboard-container"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // ==================== DATA MODELS ====================
+    let users = JSON.parse(localStorage.getItem('amazani_users') || '[]');
+    let currentUser = null;
+    let projects = JSON.parse(localStorage.getItem('kapm_projects') || '[]');
+    let forumTopics = JSON.parse(localStorage.getItem('kapm_forum') || '[]');
+    let events = JSON.parse(localStorage.getItem('kapm_events') || '[]');
+    let jobs = [
+        { id: 1, title: "Senior Project Manager", company: "Infrastructure Kenya", location: "Nairobi", salary: "Competitive" },
+        { id: 2, title: "M&E Specialist", company: "Development Partners", location: "Remote", salary: "KES 150k" },
+        { id: 3, title: "Project Coordinator", company: "KAPM Partner Firm", location: "Mombasa", salary: "KES 80k" }
+    ];
+    let resources = [
+        { id: 1, title: "Project Management Templates", type: "Document", icon: "fa-file-alt" },
+        { id: 2, title: "KAPM Research 2024", type: "Report", icon: "fa-chart-line" },
+        { id: 3, title: "PMBOK Guide Summary", type: "Guide", icon: "fa-book" }
+    ];
+
+    // Initialize default events if empty
+    if (events.length === 0) {
+        events = [
+            { id: 1, title: "Project Finance Masterclass", date: "2024-12-10", type: "Training", price: 3000, attendees: [], trainer: "Dr. Jane Mwangi", virtualLink: "https://zoom.us/..." },
+            { id: 2, title: "M&E Webinar Series", date: "2024-12-18", type: "Webinar", price: 0, attendees: [], trainer: "Prof. Omondi", virtualLink: "https://meet.google.com/..." },
+            { id: 3, title: "Annual Project Managers Conference", date: "2025-01-25", type: "Conference", price: 5000, attendees: [], trainer: "Multiple", virtualLink: "" }
+        ];
+        localStorage.setItem('kapm_events', JSON.stringify(events));
+    }
+
+    // Initialize default admin
+    if (users.length === 0) {
+        users.push({ id: 1, name: "KAPM Admin", email: "admin@kapm.or.ke", password: "admin123", role: "admin", membership: "corporate", phone: "", company: "", bio: "", referralCode: "KAPM001", referredBy: null, referrals: [], rewards: 0, subscriptionExpiry: new Date(Date.now() + 365*24*60*60*1000).toISOString(), joinDate: "2011-10-14", profilePhoto: null, jobTitle: "", address1: "", city: "", county: "", country: "Kenya", linkedin: "" });
+        localStorage.setItem('kapm_users', JSON.stringify(users));
+    }
+
+    function generateReferralCode() { return "KAPM" + Math.random().toString(36).substring(2, 8).toUpperCase(); }
+
+    // ==================== DASHBOARD BUILD ====================
+    function buildDashboard() {
+        const container = document.getElementById('dashboardContainer');
+        container.innerHTML = `
+            <div class="sidebar" id="sidebar">
+                <div class="sidebar-header">
+                    <h3><i class="fas fa-chart-line"></i> KAPM</h3>
+                    <small id="userRoleBadge"></small>
+                    <div class="mt-2"><span id="membershipStatus" class="badge bg-warning text-dark"></span></div>
+                </div>
+                <div class="sidebar-menu">
+                    <div class="menu-item active" data-section="dashboard"><i class="fas fa-tachometer-alt"></i><span>Dashboard</span></div>
+                    <div class="menu-item" data-section="profile"><i class="fas fa-user-circle"></i><span>My Profile</span></div>
+                    <div class="menu-item" data-section="portfolio"><i class="fas fa-folder-open"></i><span>Project Portfolio</span></div>
+                    <div class="menu-item" data-section="forums"><i class="fas fa-comments"></i><span>Discussion Forums</span></div>
+                    <div class="menu-item" data-section="events"><i class="fas fa-calendar-alt"></i><span>Events & Training</span></div>
+                    <div class="menu-item" data-section="jobs"><i class="fas fa-briefcase"></i><span>Job Board</span></div>
+                    <div class="menu-item" data-section="resources"><i class="fas fa-book-open"></i><span>Resource Center</span></div>
+                    <div class="menu-item" data-section="referrals"><i class="fas fa-link"></i><span>Referral Program</span></div>
+                    <div class="menu-item" data-section="subscription"><i class="fas fa-credit-card"></i><span>Subscription</span></div>
+                    <div class="menu-item" id="adminPanelBtn" style="display:none;" data-section="admin"><i class="fas fa-shield-alt"></i><span>Admin Console</span></div>
+                    <div class="menu-item" id="logoutBtn"><i class="fas fa-sign-out-alt"></i><span>Logout</span></div>
+                </div>
+            </div>
+            <div class="main-content">
+                <div class="top-bar">
+                    <button id="toggleSidebar" class="btn btn-light d-md-none"><i class="fas fa-bars"></i></button>
+                    <div class="text-muted"><i class="fas fa-chart-line text-success"></i> Kenya Association of Project Managers</div>
+                    <div class="user-info">
+                        <div class="user-avatar" id="userAvatar"><span id="avatarInitials"></span><img id="avatarImage" style="display:none;"></div>
+                        <div><strong id="userNameDisplay"></strong><br><small id="memberSince" class="text-muted"></small></div>
+                    </div>
+                </div>
+                <div id="dashboardSection" class="content-section active-section">
+                    <div class="hero-welcome">
+                        <h2>Welcome back, <span id="welcomeName"></span>!</h2>
+                        <p class="lead">Your personalized dashboard. Track activities, upcoming events, and member progress.</p>
+                        <small><i class="fas fa-envelope"></i> New: Automated onboarding emails sent after registration</small>
+                    </div>
+                    <div class="row" id="dashboardStats"></div>
+                    <div class="row mt-3">
+                        <div class="col-md-6"><div class="stat-card"><h5><i class="fas fa-bullhorn"></i> Upcoming Events</h5><div id="upcomingEvents"></div></div></div>
+                        <div class="col-md-6"><div class="stat-card"><h5><i class="fas fa-chart-line"></i> Recent Activity</h5><div id="recentActivities"></div></div></div>
+                    </div>
+                    <div class="core-values">
+                        <h5><i class="fas fa-gem"></i> KAPM Core Values</h5>
+                        <div class="row mt-3">
+                            <div class="col-md-3"><i class="fas fa-handshake"></i> Professionalism</div>
+                            <div class="col-md-3"><i class="fas fa-balance-scale"></i> Integrity</div>
+                            <div class="col-md-3"><i class="fas fa-chart-line"></i> Continual Improvement</div>
+                            <div class="col-md-3"><i class="fas fa-heart"></i> Passion & Service</div>
+                        </div>
+                    </div>
+                </div>
+                <div id="profileSection" class="content-section">
+                    <h2 class="mb-4"><i class="fas fa-user-circle"></i> My Professional Profile</h2>
+                    <div class="stat-card">
+                        <div class="text-center mb-4">
+                            <div class="profile-photo-preview" id="profilePhotoPreview">
+                                <img id="previewImage" src="" style="width:100%; height:100%; object-fit:cover; display:none;">
+                                <div id="previewPlaceholder" style="width:100%; height:100%; background:#e9ecef; display:flex; align-items:center; justify-content:center;"><i class="fas fa-camera fa-2x"></i></div>
+                            </div>
+                            <div class="photo-upload-btn mt-2"><button class="btn btn-outline-kapm btn-sm"><i class="fas fa-upload"></i> Upload Photo</button><input type="file" id="profilePhotoUpload" accept="image/*"></div>
+                        </div>
+                        <form id="profileForm">
+                            <div class="row">
+                                <div class="col-md-6 mb-3"><label>Full Name</label><input type="text" class="form-control" id="profileName" required></div>
+                                <div class="col-md-6 mb-3"><label>Email</label><input type="email" class="form-control" id="profileEmail" readonly></div>
+                                <div class="col-md-6 mb-3"><label>Phone</label><input type="tel" class="form-control" id="profilePhone"></div>
+                                <div class="col-md-6 mb-3"><label>Job Title</label><input type="text" class="form-control" id="profileJobTitle"></div>
+                                <div class="col-md-6 mb-3"><label>Organization</label><input type="text" class="form-control" id="profileCompany"></div>
+                                <div class="col-md-6 mb-3"><label>LinkedIn</label><input type="url" class="form-control" id="profileLinkedin"></div>
+                                <div class="col-12 mb-3"><label>Address</label><input type="text" class="form-control" id="profileAddress1"></div>
+                                <div class="col-md-4 mb-3"><label>City</label><input type="text" class="form-control" id="profileCity"></div>
+                                <div class="col-md-4 mb-3"><label>County</label><input type="text" class="form-control" id="profileCounty"></div>
+                                <div class="col-md-4 mb-3"><label>Country</label><input type="text" class="form-control" id="profileCountry" value="Kenya"></div>
+                                <div class="col-12 mb-3"><label>Bio / Expertise</label><textarea class="form-control" id="profileBio" rows="3"></textarea></div>
+                                <div class="col-12"><button type="submit" class="btn btn-kapm">Save Profile</button></div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div id="portfolioSection" class="content-section">
+                    <h2 class="mb-4"><i class="fas fa-folder-open"></i> Project Portfolio</h2>
+                    <button class="btn btn-primary mb-3" onclick="addProject()"><i class="fas fa-plus"></i> Add Project</button>
+                    <div id="projectsList"></div>
+                </div>
+                <div id="forumsSection" class="content-section">
+                    <h2 class="mb-4"><i class="fas fa-comments"></i> Discussion Forums</h2>
+                    <div class="stat-card mb-3"><textarea class="form-control mb-2" id="newTopic" rows="2" placeholder="Start a new discussion..."></textarea><button class="btn btn-kapm" onclick="createTopic()">Post Topic</button></div>
+                    <div id="forumTopics"></div>
+                </div>
+                <div id="eventsSection" class="content-section">
+                    <h2 class="mb-4"><i class="fas fa-calendar-alt"></i> Events & Training</h2>
+                    ${currentUser?.role === 'admin' ? '<button class="btn btn-primary mb-3" onclick="createEvent()"><i class="fas fa-plus"></i> Create Event</button>' : ''}
+                    <div id="eventsList"></div>
+                </div>
+                <div id="jobsSection" class="content-section">
+                    <h2 class="mb-4"><i class="fas fa-briefcase"></i> Job Opportunities</h2>
+                    <div id="jobsList"></div>
+                </div>
+                <div id="resourcesSection" class="content-section">
+                    <h2 class="mb-4"><i class="fas fa-book-open"></i> Resource Center</h2>
+                    <div class="row" id="resourcesList"></div>
+                </div>
+                <div id="referralsSection" class="content-section">
+                    <h2 class="mb-4"><i class="fas fa-link"></i> Referral Program</h2>
+                    <div class="stat-card">
+                        <h5>Your Unique Referral Link</h5>
+                        <div class="referral-link-box"><input type="text" id="referralLinkDisplay" readonly><button class="btn btn-kapm" onclick="copyReferralLink()">Copy</button></div>
+                        <div class="row"><div class="col-md-6"><div class="alert alert-success">Total Referrals: <strong id="totalReferrals">0</strong></div></div><div class="col-md-6"><div class="alert alert-info">Reward Points: <strong id="earnedRewards">0</strong></div></div></div>
+                        <h6>Your Referrals</h6><div id="referralsList"></div>
+                    </div>
+                </div>
+                <div id="subscriptionSection" class="content-section">
+                    <h2 class="mb-4"><i class="fas fa-credit-card"></i> Subscription Management</h2>
+                    <div class="row" id="subscriptionPlans"></div>
+                </div>
+                <div id="adminSection" class="content-section">
+                    <h2 class="mb-4"><i class="fas fa-shield-alt"></i> Admin Console</h2>
+                    <div class="stat-card"><canvas id="adminChart" width="400" height="200"></canvas></div>
+                    <div class="stat-card"><h5>Manage Members</h5><div id="usersList"></div></div>
+                </div>
+            </div>
+        `;
+        attachDashboardEvents();
+    }
+
+    function attachDashboardEvents() {
+        document.getElementById('profilePhotoUpload')?.addEventListener('change', handlePhotoUpload);
+        document.getElementById('profileForm')?.addEventListener('submit', handleProfileSave);
+        document.getElementById('logoutBtn')?.addEventListener('click', logout);
+        document.querySelectorAll('.menu-item[data-section]').forEach(item => {
+            item.addEventListener('click', () => {
+                const sec = item.dataset.section;
+                document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active-section'));
+                document.getElementById(`${sec}Section`).classList.add('active-section');
+                document.querySelectorAll('.menu-item').forEach(m => m.classList.remove('active'));
+                item.classList.add('active');
+            });
+        });
+        document.getElementById('toggleSidebar')?.addEventListener('click', () => document.getElementById('sidebar')?.classList.toggle('active'));
+        window.addProject = addProject;
+        window.createTopic = createTopic;
+        window.copyReferralLink = copyReferralLink;
+        window.createEvent = createEvent;
+        window.registerEvent = registerEvent;
+        window.applyJob = applyJob;
+        window.downloadResource = downloadResource;
+        window.selectMembership = selectMembership;
+    }
+
+    function updateDashboardUI() {
+        if (!currentUser) return;
+        document.getElementById('userNameDisplay').innerText = currentUser.name;
+        document.getElementById('welcomeName').innerText = currentUser.name;
+        document.getElementById('membershipStatus').innerHTML = currentUser.membership || 'associate';
+        updateAvatar();
+        if (currentUser.role === 'admin') document.getElementById('adminPanelBtn').style.display = 'flex';
+        loadDashboardStats();
+        loadProjects();
+        loadForums();
+        loadEventsList();
+        loadJobsList();
+        loadResourcesList();
+        loadReferrals();
+        loadSubscriptionPlans();
+        if (currentUser.role === 'admin') loadAdminData();
+        // fill profile form
+        document.getElementById('profileName').value = currentUser.name || '';
+        document.getElementById('profileEmail').value = currentUser.email || '';
+        document.getElementById('profilePhone').value = currentUser.phone || '';
+        document.getElementById('profileJobTitle').value = currentUser.jobTitle || '';
+        document.getElementById('profileCompany').value = currentUser.company || '';
+        document.getElementById('profileLinkedin').value = currentUser.linkedin || '';
+        document.getElementById('profileAddress1').value = currentUser.address1 || '';
+        document.getElementById('profileCity').value = currentUser.city || '';
+        document.getElementById('profileCounty').value = currentUser.county || '';
+        document.getElementById('profileCountry').value = currentUser.country || 'Kenya';
+        document.getElementById('profileBio').value = currentUser.bio || '';
+        const previewImg = document.getElementById('previewImage');
+        const previewPlaceholder = document.getElementById('previewPlaceholder');
+        if (currentUser.profilePhoto) {
+            previewImg.src = currentUser.profilePhoto;
+            previewImg.style.display = 'block';
+            previewPlaceholder.style.display = 'none';
+        } else {
+            previewImg.style.display = 'none';
+            previewPlaceholder.style.display = 'flex';
+        }
+    }
+
+    function updateAvatar() {
+        const avatarDiv = document.getElementById('userAvatar');
+        const initialsSpan = document.getElementById('avatarInitials');
+        const avatarImg = document.getElementById('avatarImage');
+        if (currentUser.profilePhoto) {
+            initialsSpan.style.display = 'none';
+            avatarImg.style.display = 'block';
+            avatarImg.src = currentUser.profilePhoto;
+        } else {
+            initialsSpan.style.display = 'flex';
+            avatarImg.style.display = 'none';
+            initialsSpan.innerText = currentUser.name.charAt(0).toUpperCase();
+        }
+    }
+
+    function loadDashboardStats() {
+        const stats = `<div class="col-md-3"><div class="stat-card text-center"><h3>${currentUser.membership || 'Associate'}</h3><small>Membership</small></div></div>
+                       <div class="col-md-3"><div class="stat-card text-center"><h3>${events.filter(e=>e.attendees.includes(currentUser.id)).length}</h3><small>Events Attended</small></div></div>
+                       <div class="col-md-3"><div class="stat-card text-center"><h3>${currentUser.rewards||0}</h3><small>Reward Points</small></div></div>
+                       <div class="col-md-3"><div class="stat-card text-center"><h3>${currentUser.referrals?.length||0}</h3><small>Referrals</small></div></div>`;
+        document.getElementById('dashboardStats').innerHTML = stats;
+        const upcoming = events.slice(0,2).map(e=>`<p><i class="fas fa-calendar text-success me-2"></i> ${e.title} - ${e.date}</p>`).join('');
+        document.getElementById('upcomingEvents').innerHTML = upcoming || '<p>No upcoming events</p>';
+        document.getElementById('recentActivities').innerHTML = `<p><i class="fas fa-check-circle"></i> Joined: ${new Date(currentUser.joinDate).toLocaleDateString()}</p><p><i class="fas fa-gift"></i> Referred ${currentUser.referrals?.length||0} members</p>`;
+    }
+
+    function loadProjects() {
+        const userProjects = projects.filter(p => p.userId === currentUser.id);
+        const html = userProjects.map(p => `<div class="stat-card"><h5>${p.title}</h5><p>${p.description}</p><small>${p.date}</small></div>`).join('');
+        document.getElementById('projectsList').innerHTML = html || '<p>No projects yet. Click "Add Project".</p>';
+    }
+    function addProject() {
+        const title = prompt("Project Title:");
+        if (title) {
+            const description = prompt("Description:");
+            projects.push({ id: Date.now(), userId: currentUser.id, title, description, date: new Date().toLocaleDateString() });
+            localStorage.setItem('kapm_projects', JSON.stringify(projects));
+            loadProjects();
+        }
+    }
+
+    function loadForums() {
+        const html = forumTopics.map(t => `<div class="forum-topic"><strong>${t.userName}</strong> <small>${t.date}</small><p>${t.content}</p><button class="btn btn-sm btn-outline-kapm" onclick="replyToTopic(${t.id})">Reply</button></div>`).join('');
+        document.getElementById('forumTopics').innerHTML = html || '<p>Start a discussion.</p>';
+    }
+    function createTopic() {
+        const content = document.getElementById('newTopic').value;
+        if (content) {
+            forumTopics.unshift({ id: Date.now(), userId: currentUser.id, userName: currentUser.name, content, date: new Date().toLocaleString(), replies: [] });
+            localStorage.setItem('kapm_forum', JSON.stringify(forumTopics));
+            document.getElementById('newTopic').value = '';
+            loadForums();
+        }
+    }
+    function replyToTopic(id) {
+        const reply = prompt("Your reply:");
+        if (reply) {
+            const topic = forumTopics.find(t => t.id === id);
+            if (topic) {
+                topic.replies = topic.replies || [];
+                topic.replies.push({ userName: currentUser.name, content: reply, date: new Date().toLocaleString() });
+                localStorage.setItem('kapm_forum', JSON.stringify(forumTopics));
+                loadForums();
+            }
+        }
+    }
+
+    function loadEventsList() {
+        const html = events.map(e => `<div class="event-card"><h5>${e.title}</h5><p><i class="fas fa-calendar"></i> ${e.date} | ${e.type} | ${e.price===0?'Free':'KES '+e.price}<br><i class="fas fa-chalkboard-user"></i> Trainer: ${e.trainer || 'TBD'}</p>${e.virtualLink ? `<p><i class="fas fa-video"></i> Virtual: <a href="${e.virtualLink}" target="_blank">Join</a></p>` : ''}<button class="btn btn-${e.attendees.includes(currentUser.id)?'secondary':'kapm'}" onclick="registerEvent(${e.id})" ${e.attendees.includes(currentUser.id)?'disabled':''}>${e.attendees.includes(currentUser.id)?'Registered':'Register'}</button></div>`).join('');
+        document.getElementById('eventsList').innerHTML = html;
+    }
+    function registerEvent(id) {
+        const ev = events.find(e=>e.id===id);
+        if (ev && !ev.attendees.includes(currentUser.id)) {
+            ev.attendees.push(currentUser.id);
+            localStorage.setItem('kapm_events', JSON.stringify(events));
+            alert(`Registered for ${ev.title}. Certificate will be generated after attendance.`);
+            loadEventsList();
+        }
+    }
+    function createEvent() {
+        const title = prompt("Event Title:");
+        if (title) {
+            const date = prompt("Date (YYYY-MM-DD):");
+            const type = prompt("Type (Training/Webinar/Conference):");
+            const price = parseInt(prompt("Price (KES):")) || 0;
+            const trainer = prompt("Trainer/Facilitator:");
+            const virtualLink = prompt("Virtual meeting link (optional):");
+            events.push({ id: Date.now(), title, date, type, price, attendees: [], trainer, virtualLink });
+            localStorage.setItem('kapm_events', JSON.stringify(events));
+            loadEventsList();
+        }
+    }
+
+    function loadJobsList() {
+        const html = jobs.map(j => `<div class="job-card"><h5>${j.title}</h5><p><i class="fas fa-building"></i> ${j.company} | ${j.location}<br><strong>${j.salary}</strong></p><button class="btn btn-kapm" onclick="applyJob(${j.id})">Apply Now</button></div>`).join('');
+        document.getElementById('jobsList').innerHTML = html;
+    }
+    function applyJob(id) { alert("Application submitted! Employer will contact you."); }
+
+    function loadResourcesList() {
+        const html = resources.map(r => `<div class="col-md-4"><div class="stat-card text-center"><i class="fas ${r.icon} fa-3x mb-3"></i><h6>${r.title}</h6><span class="badge bg-secondary">${r.type}</span><button class="btn btn-sm btn-link mt-2" onclick="downloadResource(${r.id})">Download</button></div></div>`).join('');
+        document.getElementById('resourcesList').innerHTML = html;
+    }
+    function downloadResource(id) { alert("Resource download started. Check your email for access link."); }
+
+    function loadReferrals() {
+        document.getElementById('referralLinkDisplay').value = `${window.location.origin}?ref=${currentUser.referralCode}`;
+        document.getElementById('totalReferrals').innerText = currentUser.referrals?.length || 0;
+        document.getElementById('earnedRewards').innerText = currentUser.rewards || 0;
+        const list = currentUser.referrals?.map(r => `<p>${r.name} - ${r.date}</p>`).join('') || '<p>No referrals yet.</p>';
+        document.getElementById('referralsList').innerHTML = list;
+    }
+    function copyReferralLink() {
+        const inp = document.getElementById('referralLinkDisplay');
+        inp.select();
+        document.execCommand('copy');
+        alert('Referral link copied!');
+    }
+
+    const membershipTiers = [
+        { name: "Associate", fee: "KES 2,500/year", appFee: "KES 1,000", benefits: ["Free Webinars", "Discounted Events", "Newsletter", "Networking"] },
+        { name: "Full", fee: "KES 5,000/year", appFee: "KES 1,000", benefits: ["All Associate benefits", "Research Discounts", "CPD Points"] },
+        { name: "Corporate", fee: "KES 30,000/year", appFee: "KES 20,000", benefits: ["All Full benefits", "Firm Listing", "Discounted Ads", "Staff Training"] }
+    ];
+    function loadSubscriptionPlans() {
+        const html = membershipTiers.map(tier => `
+            <div class="col-md-4 mb-4"><div class="membership-card"><h4>${tier.name}</h4><div class="membership-price">${tier.fee}<small> + ${tier.appFee} app fee</small></div><ul class="list-unstyled">${tier.benefits.map(b => `<li><i class="fas fa-check text-success"></i> ${b}</li>`).join('')}</ul>${currentUser.membership === tier.name.toLowerCase() ? '<button class="btn btn-secondary w-100" disabled>Current Plan</button>' : `<button class="btn btn-kapm w-100" onclick="selectMembership('${tier.name.toLowerCase()}')">Upgrade</button>`}</div></div>
+        `).join('');
+        document.getElementById('subscriptionPlans').innerHTML = html;
+    }
+    function selectMembership(plan) {
+        if (confirm(`Upgrade to ${plan} membership? Payment details will be sent.`)) {
+            currentUser.membership = plan;
+            currentUser.subscriptionExpiry = new Date(Date.now() + 365*24*60*60*1000).toISOString();
+            const idx = users.findIndex(u=>u.id===currentUser.id);
+            users[idx] = currentUser;
+            localStorage.setItem('kapm_users', JSON.stringify(users));
+            updateDashboardUI();
+            alert(`Upgraded to ${plan} membership! Welcome email sent.`);
+        }
+    }
+
+    function loadAdminData() {
+        new Chart(document.getElementById('adminChart'), {
+            type: 'bar',
+            data: { labels: ['Members', 'Events', 'Referrals'], datasets: [{ label: 'Statistics', data: [users.length, events.length, users.reduce((s,u)=>s+(u.referrals?.length||0),0)], backgroundColor: ['#1a5d2e', '#d4af37', '#0a2a1a'] }] }
+        });
+        const usersHtml = users.map(u => `<div class="p-2 border rounded mb-1"><strong>${u.name}</strong> (${u.role}) - ${u.membership} - ${u.referrals?.length||0} referrals</div>`).join('');
+        document.getElementById('usersList').innerHTML = usersHtml;
+    }
+
+    function handlePhotoUpload(e) {
+        const file = e.target.files[0];
+        if (file && (file.type === 'image/jpeg' || file.type === 'image/png')) {
+            const reader = new FileReader();
+            reader.onload = function(ev) {
+                const photoData = ev.target.result;
+                document.getElementById('previewImage').src = photoData;
+                document.getElementById('previewImage').style.display = 'block';
+                document.getElementById('previewPlaceholder').style.display = 'none';
+                currentUser.profilePhoto = photoData;
+                alert('Photo selected. Save profile to apply.');
+            };
+            reader.readAsDataURL(file);
+        } else alert('Please select JPG/PNG.');
+    }
+    function handleProfileSave(e) {
+        e.preventDefault();
+        currentUser.name = document.getElementById('profileName').value;
+        currentUser.phone = document.getElementById('profilePhone').value;
+        currentUser.jobTitle = document.getElementById('profileJobTitle').value;
+        currentUser.company = document.getElementById('profileCompany').value;
+        currentUser.linkedin = document.getElementById('profileLinkedin').value;
+        currentUser.address1 = document.getElementById('profileAddress1').value;
+        currentUser.city = document.getElementById('profileCity').value;
+        currentUser.county = document.getElementById('profileCounty').value;
+        currentUser.country = document.getElementById('profileCountry').value;
+        currentUser.bio = document.getElementById('profileBio').value;
+        const idx = users.findIndex(u=>u.id===currentUser.id);
+        users[idx] = currentUser;
+        localStorage.setItem('kapm_users', JSON.stringify(users));
+        updateDashboardUI();
+        alert('Profile updated successfully!');
+    }
+
+    function login(email, pass) {
+        const user = users.find(u => u.email === email && u.password === pass);
+        if (user) {
+            currentUser = user;
+            localStorage.setItem('kapm_current', JSON.stringify(currentUser));
+            document.getElementById('landingContainer').style.display = 'none';
+            document.getElementById('dashboardContainer').style.display = 'block';
+            buildDashboard();
+            updateDashboardUI();
+        } else alert('Invalid credentials. New member? Register.');
+    }
+    function register(name, email, phone, pass, refCode) {
+        if (users.find(u => u.email === email)) { alert('Email already registered.'); return; }
+        let referrer = null;
+        if (refCode) referrer = users.find(u => u.referralCode === refCode);
+        if (referrer) {
+            referrer.referrals = referrer.referrals || [];
+            referrer.referrals.push({ name, date: new Date().toLocaleDateString() });
+            referrer.rewards = (referrer.rewards || 0) + 100;
+            alert(`Referral reward! ${referrer.name} earned 100 points.`);
+        }
+        const newUser = {
+            id: Date.now(), name, email, password: pass, role: 'member', membership: 'associate',
+            phone, company: '', bio: '', referralCode: generateReferralCode(),
+            referredBy: referrer?.id || null, referrals: [], rewards: 0,
+            subscriptionExpiry: new Date(Date.now() + 30*24*60*60*1000).toISOString(),
+            joinDate: new Date().toISOString(), profilePhoto: null, jobTitle: '', address1: '', city: '', county: '', country: 'Kenya', linkedin: ''
+        };
+        users.push(newUser);
+        localStorage.setItem('kapm_users', JSON.stringify(users));
+        alert(`Welcome to KAPM, ${name}! Please complete payment to activate full benefits.`);
+        currentUser = newUser;
+        localStorage.setItem('kapm_current', JSON.stringify(currentUser));
+        document.getElementById('landingContainer').style.display = 'none';
+        document.getElementById('dashboardContainer').style.display = 'block';
+        buildDashboard();
+        updateDashboardUI();
+        // Simulate automated onboarding email
+        setTimeout(() => alert(`📧 Welcome email sent to ${email} with onboarding guide.`), 500);
+    }
+    function logout() {
+        currentUser = null;
+        localStorage.removeItem('kapm_current');
+        document.getElementById('dashboardContainer').style.display = 'none';
+        document.getElementById('landingContainer').style.display = 'flex';
+    }
+
+    // Event listeners for landing page
+    document.getElementById('doLogin').addEventListener('click', () => login(document.getElementById('loginEmail').value, document.getElementById('loginPassword').value));
+    document.getElementById('doRegister').addEventListener('click', () => register(document.getElementById('regName').value, document.getElementById('regEmail').value, document.getElementById('regPhone').value, document.getElementById('regPassword').value, document.getElementById('regReferral').value));
+    document.querySelectorAll('.auth-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+            const target = tab.dataset.tab;
+            document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            document.querySelectorAll('.auth-form').forEach(f => f.classList.remove('active-form'));
+            if (target === 'login') document.getElementById('loginForm').classList.add('active-form');
+            else document.getElementById('registerForm').classList.add('active-form');
+        });
+    });
+    document.querySelectorAll('.social-icon').forEach(icon => {
+        icon.addEventListener('click', () => alert('Demo: Social login would be integrated here.'));
+    });
+
+    // Check for existing session
+    const stored = localStorage.getItem('kapm_current');
+    if (stored) {
+        currentUser = JSON.parse(stored);
+        document.getElementById('landingContainer').style.display = 'none';
+        document.getElementById('dashboardContainer').style.display = 'block';
+        buildDashboard();
+        updateDashboardUI();
+    } else {
+        document.getElementById('landingContainer').style.display = 'flex';
+        document.getElementById('dashboardContainer').style.display = 'none';
+    }
+</script>
+</body>
+</html>

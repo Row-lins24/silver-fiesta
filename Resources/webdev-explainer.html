@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Web Dev — Finally Makes Sense</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;600;700;900&family=Fira+Code:wght@400;500&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #0e0c0a;
+  --paper: #f5f0e8;
+  --cream: #ede8db;
+  --rust: #c0392b;
+  --gold: #d4a017;
+  --forest: #1a6b3c;
+  --navy: #1a2e4a;
+  --sky: #2980b9;
+  --muted: #8a7f72;
+  --highlight: #fff3b0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Nunito', sans-serif;
+  font-size: 17px;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* ── HERO ── */
+.hero {
+  background: var(--navy);
+  color: var(--paper);
+  padding: 80px 40px 60px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(255,255,255,.04) 40px),
+    repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(255,255,255,.04) 40px);
+}
+.hero-eyebrow {
+  font-family: 'Fira Code', monospace;
+  font-size: .8rem;
+  color: var(--gold);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  position: relative;
+}
+.hero h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(3rem, 10vw, 7rem);
+  letter-spacing: .04em;
+  line-height: 1;
+  position: relative;
+}
+.hero h1 em { color: var(--gold); font-style: normal; }
+.hero-sub {
+  max-width: 560px; margin: 24px auto 0;
+  font-size: 1.05rem; color: rgba(245,240,232,.7);
+  position: relative;
+}
+
+/* ── NAV PILLS ── */
+.nav-pills {
+  display: flex; flex-wrap: wrap; justify-content: center;
+  gap: 10px; padding: 32px 24px;
+  background: var(--cream);
+  border-bottom: 2px solid var(--ink);
+  position: sticky; top: 0; z-index: 100;
+}
+.nav-pill {
+  font-family: 'Fira Code', monospace;
+  font-size: .78rem; font-weight: 500;
+  padding: 6px 16px;
+  border: 1.5px solid var(--ink);
+  border-radius: 20px;
+  text-decoration: none; color: var(--ink);
+  background: var(--paper);
+  transition: background .15s, color .15s;
+  white-space: nowrap;
+}
+.nav-pill:hover, .nav-pill.active { background: var(--ink); color: var(--paper); }
+
+/* ── SECTIONS ── */
+.section {
+  max-width: 900px; margin: 0 auto;
+  padding: 72px 32px;
+  border-bottom: 1px solid #d8d0c4;
+}
+.section:last-of-type { border-bottom: none; }
+
+.section-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 5rem; color: #e8e2d8;
+  line-height: 1; margin-bottom: -16px;
+}
+.section h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  letter-spacing: .03em;
+  line-height: 1.1;
+  margin-bottom: 8px;
+}
+.section h2 .tag {
+  font-family: 'Fira Code', monospace;
+  font-size: .65em;
+  background: var(--gold);
+  color: var(--ink);
+  padding: 2px 8px;
+  border-radius: 4px;
+  vertical-align: middle;
+  margin-left: 8px;
+  font-weight: 500;
+}
+.section .lead {
+  font-size: 1.1rem; font-weight: 700;
+  color: var(--rust);
+  margin-bottom: 16px;
+}
+.section p { margin-bottom: 14px; color: #3a3530; }
+
+/* ── ANALOGY BOX ── */
+.analogy {
+  background: var(--highlight);
+  border-left: 4px solid var(--gold);
+  border-radius: 0 10px 10px 0;
+  padding: 18px 22px;
+  margin: 24px 0;
+  font-weight: 600;
+}
+.analogy .analogy-label {
+  font-family: 'Fira Code', monospace;
+  font-size: .72rem; letter-spacing: .12em;
+  color: var(--muted); text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+/* ── VISUAL DEMO BOXES ── */
+.demo-box {
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 32px 0;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+.demo-box-header {
+  background: var(--ink); color: var(--paper);
+  font-family: 'Fira Code', monospace;
+  font-size: .8rem; padding: 10px 18px;
+  display: flex; align-items: center; gap: 8px;
+}
+.dot { width: 10px; height: 10px; border-radius: 50%; }
+.dot.r { background: #ff5f57; }
+.dot.y { background: #ffbd2e; }
+.dot.g { background: #28ca41; }
+.demo-box-body { padding: 24px; background: #fff; }
+
+/* HTML LAYERS VISUAL */
+.layer-stack { display: flex; flex-direction: column; gap: 0; }
+.layer {
+  padding: 18px 22px;
+  border: 2px solid transparent;
+  display: flex; align-items: flex-start; gap: 16px;
+  cursor: pointer;
+  transition: transform .15s;
+  position: relative;
+}
+.layer:hover { transform: translateX(6px); }
+.layer.html-l  { background: #fff3e0; border-color: #ff9800; }
+.layer.css-l   { background: #e3f2fd; border-color: #2196f3; }
+.layer.js-l    { background: #fffde7; border-color: #ffc107; }
+.layer-icon { font-size: 1.8rem; flex-shrink: 0; margin-top: 2px; }
+.layer-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.5rem; letter-spacing: .05em;
+  margin-bottom: 2px;
+}
+.layer.html-l .layer-name { color: #e65100; }
+.layer.css-l  .layer-name { color: #1565c0; }
+.layer.js-l   .layer-name { color: #f57f17; }
+.layer p { font-size: .9rem; color: #555; margin: 0; }
+
+/* LIVE HTML PREVIEW */
+.split-preview {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 28px 0;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+.split-left {
+  background: #1e1e1e;
+  padding: 20px;
+  border-right: 2px solid var(--ink);
+}
+.split-right {
+  background: #fff;
+  padding: 20px;
+}
+.split-label {
+  font-family: 'Fira Code', monospace;
+  font-size: .7rem; letter-spacing: .12em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  opacity: .6;
+}
+.split-left .split-label { color: #aaa; }
+.code-line { font-family: 'Fira Code', monospace; font-size: .82rem; line-height: 1.9; }
+.c-tag { color: #e06c75; }
+.c-attr { color: #d19a66; }
+.c-val { color: #98c379; }
+.c-text { color: #abb2bf; }
+
+/* REQUEST/RESPONSE FLOW */
+.flow-diagram {
+  display: flex; align-items: center;
+  gap: 0; overflow-x: auto;
+  padding: 24px 0; margin: 28px 0;
+}
+.flow-node {
+  flex-shrink: 0;
+  background: var(--ink); color: var(--paper);
+  border-radius: 10px;
+  padding: 14px 20px;
+  text-align: center;
+  min-width: 100px;
+}
+.flow-node .fn-icon { font-size: 1.5rem; margin-bottom: 4px; }
+.flow-node .fn-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1rem; letter-spacing: .05em;
+}
+.flow-node .fn-sub {
+  font-family: 'Fira Code', monospace;
+  font-size: .65rem; color: rgba(245,240,232,.5);
+  margin-top: 2px;
+}
+.flow-node.highlight-node { background: var(--forest); }
+.flow-node.alt-node { background: var(--rust); }
+.flow-arr {
+  flex-shrink: 0;
+  display: flex; flex-direction: column;
+  align-items: center; gap: 4px;
+  padding: 0 4px; min-width: 64px;
+}
+.arr-line {
+  width: 100%; height: 2px;
+  background: var(--muted);
+  position: relative;
+}
+.arr-line::after {
+  content: ''; position: absolute; right: 0; top: -4px;
+  border: 5px solid transparent;
+  border-left: 8px solid var(--muted);
+}
+.arr-label {
+  font-family: 'Fira Code', monospace;
+  font-size: .62rem; color: var(--muted); white-space: nowrap;
+}
+
+/* GLOSSARY GRID */
+.glossary {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+  margin: 28px 0;
+}
+.gloss-card {
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  padding: 18px;
+  box-shadow: 3px 3px 0 var(--ink);
+  transition: transform .15s, box-shadow .15s;
+}
+.gloss-card:hover { transform: translate(-2px,-2px); box-shadow: 5px 5px 0 var(--ink); }
+.gloss-term {
+  font-family: 'Fira Code', monospace;
+  font-size: .9rem; font-weight: 500;
+  color: var(--rust);
+  margin-bottom: 6px;
+}
+.gloss-def { font-size: .88rem; color: #444; line-height: 1.55; }
+
+/* INTERACTIVE JS DEMO */
+.js-demo-area {
+  background: #1e1e1e;
+  border-radius: 12px;
+  padding: 28px;
+  margin: 28px 0;
+  border: 2px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+.js-demo-area .demo-ui {
+  background: #fff;
+  border-radius: 8px;
+  padding: 20px;
+  margin-top: 20px;
+  text-align: center;
+}
+.js-demo-area .demo-ui button {
+  background: var(--rust); color: #fff;
+  border: none; border-radius: 8px;
+  padding: 12px 28px; font-size: 1rem;
+  font-family: 'Nunito', sans-serif; font-weight: 700;
+  cursor: pointer; margin: 6px;
+  transition: transform .1s, background .15s;
+}
+.js-demo-area .demo-ui button:hover { background: #a93226; transform: scale(1.04); }
+.js-demo-area .demo-ui button.forest { background: var(--forest); }
+.js-demo-area .demo-ui button.forest:hover { background: #145a32; }
+#js-output {
+  margin-top: 14px;
+  min-height: 40px;
+  font-weight: 700; font-size: 1.1rem;
+  color: var(--navy);
+  transition: all .2s;
+}
+#click-count { font-size: 2rem; font-family: 'Bebas Neue', sans-serif; }
+
+/* THE MAP */
+.big-map {
+  background: var(--navy);
+  color: var(--paper);
+  border-radius: 16px;
+  padding: 40px 36px;
+  margin: 40px 0;
+  position: relative;
+  overflow: hidden;
+}
+.big-map::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(45deg, transparent, transparent 20px, rgba(255,255,255,.02) 21px);
+}
+.map-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2rem; letter-spacing: .05em;
+  color: var(--gold); margin-bottom: 32px;
+  position: relative;
+}
+.map-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  position: relative;
+}
+.map-card {
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 10px;
+  padding: 18px;
+}
+.map-card-icon { font-size: 1.6rem; margin-bottom: 8px; }
+.map-card-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.2rem; letter-spacing: .05em;
+  color: var(--gold); margin-bottom: 4px;
+}
+.map-card p { font-size: .82rem; color: rgba(245,240,232,.65); line-height: 1.5; }
+.map-arrow {
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem; color: var(--gold);
+  padding: 8px 0;
+}
+
+/* FRAMEWORK SECTION */
+.framework-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px; margin: 24px 0;
+}
+.fw-card {
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  padding: 20px;
+  background: #fff;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.fw-icon { font-size: 2rem; margin-bottom: 8px; }
+.fw-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.4rem; letter-spacing: .03em;
+  margin-bottom: 4px;
+}
+.fw-tag {
+  display: inline-block;
+  font-family: 'Fira Code', monospace;
+  font-size: .68rem; padding: 2px 8px;
+  border-radius: 4px; margin-bottom: 8px;
+}
+.fw-tag.front { background: #e3f2fd; color: #1565c0; }
+.fw-tag.back  { background: #e8f5e9; color: #1b5e20; }
+.fw-tag.full  { background: #fce4ec; color: #880e4f; }
+.fw-card p { font-size: .85rem; color: #555; }
+
+/* STEP CALLOUT */
+.steps { counter-reset: step; display: flex; flex-direction: column; gap: 16px; margin: 24px 0; }
+.step {
+  display: flex; gap: 20px; align-items: flex-start;
+  background: #fff; border: 2px solid var(--ink);
+  border-radius: 10px; padding: 20px;
+  box-shadow: 3px 3px 0 var(--ink);
+  counter-increment: step;
+}
+.step-num {
+  flex-shrink: 0;
+  width: 40px; height: 40px;
+  background: var(--ink); color: var(--paper);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.3rem;
+}
+.step-content h4 { font-size: 1rem; font-weight: 900; margin-bottom: 4px; }
+.step-content p { font-size: .9rem; color: #555; margin: 0; }
+
+/* HIGHLIGHT INLINE */
+mark { background: var(--highlight); padding: 1px 4px; border-radius: 3px; }
+code {
+  font-family: 'Fira Code', monospace;
+  font-size: .85em;
+  background: #ede8db;
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: var(--rust);
+}
+
+/* FOOTER */
+.footer-section {
+  background: var(--ink); color: var(--paper);
+  padding: 48px 40px;
+  text-align: center;
+}
+.footer-section h3 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.2rem; letter-spacing: .05em;
+  color: var(--gold); margin-bottom: 12px;
+}
+.footer-section p { color: rgba(245,240,232,.6); max-width: 500px; margin: 0 auto; }
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.section { animation: fadeUp .5s ease both; }
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  .split-preview { grid-template-columns: 1fr; }
+  .split-left { border-right: none; border-bottom: 2px solid var(--ink); }
+  .flow-diagram { flex-direction: column; align-items: flex-start; }
+  .flow-arr { flex-direction: row; min-width: auto; padding: 4px 0; }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">// the no-BS guide</div>
+  <h1>Web Dev<br><em>Finally</em><br>Makes Sense</h1>
+  <p class="hero-sub">Every confusing word, decoded. Every invisible connection, made visible. No jargon walls.</p>
+</div>
+
+<!-- NAV -->
+<nav class="nav-pills">
+  <a href="#html-css-js" class="nav-pill">HTML / CSS / JS</a>
+  <a href="#frontend-backend" class="nav-pill">Frontend vs Backend</a>
+  <a href="#request-response" class="nav-pill">Request &amp; Response</a>
+  <a href="#the-stack" class="nav-pill">The Stack</a>
+  <a href="#frameworks" class="nav-pill">Frameworks</a>
+  <a href="#databases" class="nav-pill">Databases</a>
+  <a href="#glossary" class="nav-pill">Glossary</a>
+</nav>
+
+<!-- ─────────────────────────────────────── -->
+<!-- SECTION 1: HTML / CSS / JS -->
+<!-- ─────────────────────────────────────── -->
+<section class="section" id="html-css-js">
+  <div class="section-num">01</div>
+  <h2>HTML, CSS &amp; JavaScript <span class="tag">the holy trinity</span></h2>
+  <p class="lead">Every single thing you see in a browser is made of exactly three things.</p>
+  <p>Think of a webpage like a person standing in front of you:</p>
+
+  <div class="layer-stack">
+    <div class="layer html-l">
+      <div class="layer-icon">🦴</div>
+      <div>
+        <div class="layer-name">HTML — The Skeleton</div>
+        <p><strong>HyperText Markup Language.</strong> This is the structure. The bones. It says "there is a heading here, a paragraph here, an image here, a button here." It doesn't care what any of that looks like — it just says what EXISTS.</p>
+      </div>
+    </div>
+    <div class="layer css-l">
+      <div class="layer-icon">👗</div>
+      <div>
+        <div class="layer-name">CSS — The Clothes</div>
+        <p><strong>Cascading Style Sheets.</strong> This is the appearance. The style. It says "make that heading red, make that button rounded, put that image on the left." CSS takes the raw skeleton and makes it beautiful (or ugly — that's on you).</p>
+      </div>
+    </div>
+    <div class="layer js-l">
+      <div class="layer-icon">🧠</div>
+      <div>
+        <div class="layer-name">JavaScript — The Brain</div>
+        <p><strong>The programming language of the web.</strong> This is the behaviour. The intelligence. It says "when someone clicks this button, show a menu." It makes things <em>move, react, and change</em> without reloading the page.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="analogy">
+    <div class="analogy-label">🏠 Analogy</div>
+    HTML is the walls, floors, and rooms of a house. CSS is the paint, furniture, and decorations. JavaScript is the electricity — the lights that turn on, the doors that open automatically.
+  </div>
+
+  <p>Here's the same idea as live code. The left is what you write; the right is what appears in the browser:</p>
+
+  <div class="split-preview">
+    <div class="split-left">
+      <div class="split-label">📝 Your code</div>
+      <div class="code-line"><span class="c-tag">&lt;h1</span> <span class="c-attr">style</span>=<span class="c-val">"color:crimson"</span><span class="c-tag">&gt;</span><span class="c-text">Hello World</span><span class="c-tag">&lt;/h1&gt;</span></div>
+      <div class="code-line"><span class="c-tag">&lt;p&gt;</span><span class="c-text">This is a paragraph.</span><span class="c-tag">&lt;/p&gt;</span></div>
+      <div class="code-line"><span class="c-tag">&lt;button</span> <span class="c-attr">onclick</span>=<span class="c-val">"alert('hi!')"</span><span class="c-tag">&gt;</span></div>
+      <div class="code-line">&nbsp;&nbsp;<span class="c-text">Click me</span></div>
+      <div class="code-line"><span class="c-tag">&lt;/button&gt;</span></div>
+    </div>
+    <div class="split-right">
+      <div class="split-label" style="color:#999">👁️ What you see</div>
+      <h1 style="color:crimson;font-size:1.4rem;margin-bottom:8px">Hello World</h1>
+      <p style="font-size:.9rem;margin-bottom:12px;color:#333">This is a paragraph.</p>
+      <button onclick="alert('hi! This is JavaScript running in your browser right now! 🎉')" style="background:#c0392b;color:#fff;border:none;padding:9px 20px;border-radius:6px;cursor:pointer;font-size:.9rem">Click me</button>
+    </div>
+  </div>
+
+  <p>That button above? <mark>That is actually working JavaScript.</mark> Click it. This entire page is HTML + CSS + JS.</p>
+</section>
+
+<!-- ─────────────────────────────────────── -->
+<!-- SECTION 2: FRONTEND vs BACKEND -->
+<!-- ─────────────────────────────────────── -->
+<section class="section" id="frontend-backend">
+  <div class="section-num">02</div>
+  <h2>Frontend vs Backend <span class="tag">the invisible wall</span></h2>
+  <p class="lead">There are two completely separate worlds in every web app. Most confusion comes from not knowing which one you're looking at.</p>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:28px 0">
+    <div style="background:#e3f2fd;border:2px solid #1565c0;border-radius:12px;padding:24px">
+      <div style="font-size:2rem;margin-bottom:8px">🖥️</div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:#1565c0;margin-bottom:8px;letter-spacing:.03em">Frontend</div>
+      <p style="font-size:.9rem;color:#1a237e"><strong>What runs in YOUR browser.</strong> The code that lives on your computer after you visit a site. HTML, CSS, JavaScript. The user can see it, inspect it, even copy it. It handles what things look like and how you interact with them.</p>
+      <div style="margin-top:12px;font-family:'Fira Code',monospace;font-size:.75rem;color:#1565c0;background:rgba(21,101,192,.1);padding:10px;border-radius:6px">
+        React · Vue · HTML · CSS · JS<br>
+        "what the user sees"
+      </div>
+    </div>
+    <div style="background:#e8f5e9;border:2px solid #1b5e20;border-radius:12px;padding:24px">
+      <div style="font-size:2rem;margin-bottom:8px">🏭</div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:#1b5e20;margin-bottom:8px;letter-spacing:.03em">Backend</div>
+      <p style="font-size:.9rem;color:#1b5e20"><strong>What runs on a server, somewhere else.</strong> The user never sees this code. It handles the database, user logins, payments, secret logic. It's the factory behind the store — you only ever see the finished product.</p>
+      <div style="margin-top:12px;font-family:'Fira Code',monospace;font-size:.75rem;color:#1b5e20;background:rgba(27,94,32,.1);padding:10px;border-radius:6px">
+        Node.js · Python · PHP · Ruby<br>
+        "what keeps the lights on"
+      </div>
+    </div>
+  </div>
+
+  <div class="analogy">
+    <div class="analogy-label">🍔 Analogy</div>
+    A restaurant: the <strong>frontend</strong> is the dining room — the menus, the tables, the décor, everything you interact with. The <strong>backend</strong> is the kitchen — you never go there, but it's doing all the real work. You communicate through a waiter (the API).
+  </div>
+
+  <p>When you log into Instagram: your phone shows the login screen (<mark>frontend</mark>). When you hit "Log in", it sends your password to Instagram's computers (<mark>backend</mark>), which check it against their database and reply "yes" or "no".</p>
+</section>
+
+<!-- ─────────────────────────────────────── -->
+<!-- SECTION 3: REQUEST & RESPONSE -->
+<!-- ─────────────────────────────────────── -->
+<section class="section" id="request-response">
+  <div class="section-num">03</div>
+  <h2>Request &amp; Response <span class="tag">the conversation</span></h2>
+  <p class="lead">The internet is just computers talking to each other. Every single page load, every button click that fetches data — it's this same conversation.</p>
+
+  <p>Here's what happens the moment you type a URL and press Enter:</p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <h4>You make a REQUEST</h4>
+        <p>Your browser sends a message: <code>GET https://google.com</code> — "Hey Google, give me your homepage." Every request has a <strong>method</strong> (GET = fetch, POST = send data, DELETE = remove) and an <strong>address</strong> (the URL).</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <h4>The DNS looks up the address</h4>
+        <p>The URL <code>google.com</code> is human-friendly. Computers use numbers (IP addresses) like <code>142.250.80.46</code>. The Domain Name System (DNS) is the phone book that translates one to the other — this happens in milliseconds.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <h4>The server receives it and does work</h4>
+        <p>Google's server (one of thousands) receives your request, runs some code, figures out what to send you, and packages up a RESPONSE.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-content">
+        <h4>The RESPONSE comes back with a status code</h4>
+        <p><code>200 OK</code> = here's your page ✅ | <code>404 Not Found</code> = that page doesn't exist ❌ | <code>500 Server Error</code> = something broke on our end 🔥. The response contains the HTML, CSS, and JS files your browser then renders into what you see.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">5</div>
+      <div class="step-content">
+        <h4>Your browser paints the page</h4>
+        <p>The browser reads the HTML, applies the CSS, runs the JavaScript, and draws everything on screen. This whole process — steps 1 through 5 — takes under a second for most pages.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="flow-diagram">
+    <div class="flow-node">
+      <div class="fn-icon">🧑‍💻</div>
+      <div class="fn-name">Browser</div>
+      <div class="fn-sub">you</div>
+    </div>
+    <div class="flow-arr">
+      <div class="arr-label">GET /page</div>
+      <div class="arr-line"></div>
+      <div class="arr-label">HTTP request</div>
+    </div>
+    <div class="flow-node highlight-node">
+      <div class="fn-icon">🌐</div>
+      <div class="fn-name">DNS</div>
+      <div class="fn-sub">address book</div>
+    </div>
+    <div class="flow-arr">
+      <div class="arr-label">routes to</div>
+      <div class="arr-line"></div>
+      <div class="arr-label">IP address</div>
+    </div>
+    <div class="flow-node">
+      <div class="fn-icon">⚙️</div>
+      <div class="fn-name">Server</div>
+      <div class="fn-sub">backend</div>
+    </div>
+    <div class="flow-arr">
+      <div class="arr-label">200 OK</div>
+      <div class="arr-line"></div>
+      <div class="arr-label">HTML+CSS+JS</div>
+    </div>
+    <div class="flow-node alt-node">
+      <div class="fn-icon">🖼️</div>
+      <div class="fn-name">Page</div>
+      <div class="fn-sub">rendered</div>
+    </div>
+  </div>
+
+  <p><strong>What's an API?</strong> When the frontend needs data from the backend (without reloading the page), it makes the same kind of request — but instead of receiving a full webpage, it receives raw data (usually in <code>JSON</code> format). That contract — "here's how to ask for data, here's what you'll get back" — is the API.</p>
+</section>
+
+<!-- ─────────────────────────────────────── -->
+<!-- SECTION 4: THE STACK -->
+<!-- ─────────────────────────────────────── -->
+<section class="section" id="the-stack">
+  <div class="section-num">04</div>
+  <h2>The Stack <span class="tag">why it's called that</span></h2>
+  <p class="lead">"The stack" just means the combination of technologies used to build an app. It's called a stack because the layers sit on top of each other.</p>
+
+  <div class="big-map">
+    <div class="map-title">📚 A Complete Web App — Every Layer</div>
+    <div class="map-row">
+      <div class="map-card">
+        <div class="map-card-icon">🖥️</div>
+        <div class="map-card-name">Browser</div>
+        <p>Where the user lives. Runs HTML, CSS, JavaScript. Talks to the server via HTTP.</p>
+      </div>
+      <div class="map-card">
+        <div class="map-card-icon">⚛️</div>
+        <div class="map-card-name">Frontend Framework</div>
+        <p>React, Vue, Svelte. Makes building complex UIs easier by organising JS into reusable components.</p>
+      </div>
+      <div class="map-card">
+        <div class="map-card-icon">🔌</div>
+        <div class="map-card-name">API Layer</div>
+        <p>The bridge. REST or GraphQL. Defines exactly how frontend and backend talk to each other.</p>
+      </div>
+      <div class="map-card">
+        <div class="map-card-icon">⚙️</div>
+        <div class="map-card-name">Backend / Server</div>
+        <p>Node, Python, Ruby. Runs the business logic. Handles auth, payments, emails, heavy computation.</p>
+      </div>
+      <div class="map-card">
+        <div class="map-card-icon">🗄️</div>
+        <div class="map-card-name">Database</div>
+        <p>PostgreSQL, MongoDB, MySQL. Stores everything permanently: users, posts, orders, messages.</p>
+      </div>
+      <div class="map-card">
+        <div class="map-card-icon">☁️</div>
+        <div class="map-card-name">Hosting / Cloud</div>
+        <p>AWS, Vercel, Netlify. The computers that run your server code 24/7 so real users can access it.</p>
+      </div>
+    </div>
+    <div class="map-arrow">↑ All these layers working together = one web app ↑</div>
+  </div>
+
+  <p>Famous named stacks:</p>
+  <div class="glossary">
+    <div class="gloss-card">
+      <div class="gloss-term">MEAN Stack</div>
+      <div class="gloss-def">MongoDB + Express + Angular + Node.js. All JavaScript, front to back.</div>
+    </div>
+    <div class="gloss-card">
+      <div class="gloss-term">MERN Stack</div>
+      <div class="gloss-def">Same but React instead of Angular. Very popular right now.</div>
+    </div>
+    <div class="gloss-card">
+      <div class="gloss-term">LAMP Stack</div>
+      <div class="gloss-def">Linux + Apache + MySQL + PHP. The old reliable. Powers WordPress.</div>
+    </div>
+    <div class="gloss-card">
+      <div class="gloss-term">JAMstack</div>
+      <div class="gloss-def">JavaScript + APIs + Markup. Pre-built pages, no heavy server. Super fast.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────────────────────── -->
+<!-- SECTION 5: FRAMEWORKS -->
+<!-- ─────────────────────────────────────── -->
+<section class="section" id="frameworks">
+  <div class="section-num">05</div>
+  <h2>Frameworks &amp; Libraries <span class="tag">the power tools</span></h2>
+  <p class="lead">You could build a house with just a hammer and some wood. But a nail gun and pre-cut lumber gets you there 10× faster. That's what frameworks are.</p>
+
+  <p>A <strong>library</strong> is code someone else wrote that you can use. A <strong>framework</strong> is a library with opinions — it tells you HOW to structure your app too. The line is blurry; people use the words interchangeably.</p>
+
+  <div class="framework-grid">
+    <div class="fw-card">
+      <div class="fw-icon">⚛️</div>
+      <div class="fw-name">React</div>
+      <span class="fw-tag front">Frontend</span>
+      <p>Made by Meta. Build UIs as reusable "components." The most popular frontend library in the world.</p>
+    </div>
+    <div class="fw-card">
+      <div class="fw-icon">💚</div>
+      <div class="fw-name">Vue</div>
+      <span class="fw-tag front">Frontend</span>
+      <p>Gentler learning curve than React. Great for teams that want clarity and simplicity.</p>
+    </div>
+    <div class="fw-card">
+      <div class="fw-icon">🔥</div>
+      <div class="fw-name">Svelte</div>
+      <span class="fw-tag front">Frontend</span>
+      <p>Compiles your components to vanilla JS. No virtual DOM. Incredibly fast and satisfying to write.</p>
+    </div>
+    <div class="fw-card">
+      <div class="fw-icon">🟢</div>
+      <div class="fw-name">Express</div>
+      <span class="fw-tag back">Backend</span>
+      <p>Minimal Node.js framework. You write the server, the routes, the logic. Very popular for APIs.</p>
+    </div>
+    <div class="fw-card">
+      <div class="fw-icon">🐍</div>
+      <div class="fw-name">Django</div>
+      <span class="fw-tag back">Backend</span>
+      <p>Python. Batteries included — auth, admin panel, ORM all built in. Fast to ship real products.</p>
+    </div>
+    <div class="fw-card">
+      <div class="fw-icon">▲</div>
+      <div class="fw-name">Next.js</div>
+      <span class="fw-tag full">Full-stack</span>
+      <p>React + a Node backend in one framework. Handles routing, server-rendering, and APIs together.</p>
+    </div>
+  </div>
+
+  <div class="analogy">
+    <div class="analogy-label">🤔 When to use one</div>
+    Building a static website or tiny app? Plain HTML/CSS/JS is fine. Building something where users log in, have profiles, create content, see other people's content? You want a framework — otherwise you're reinventing the wheel on every project.
+  </div>
+</section>
+
+<!-- ─────────────────────────────────────── -->
+<!-- SECTION 6: DATABASES -->
+<!-- ─────────────────────────────────────── -->
+<section class="section" id="databases">
+  <div class="section-num">06</div>
+  <h2>Databases <span class="tag">where data lives forever</span></h2>
+  <p class="lead">Code runs, then forgets. A database remembers.</p>
+
+  <p>When you close your laptop, your JavaScript variables are gone. The database is what makes data survive — your tweets, your account, your order history. It's a highly organised, searchable, persistent storage system.</p>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:28px 0">
+    <div style="background:#fff3e0;border:2px solid #e65100;border-radius:12px;padding:24px;box-shadow:3px 3px 0 #e65100">
+      <div style="font-size:2rem;margin-bottom:8px">📊</div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:#e65100;letter-spacing:.03em;margin-bottom:8px">SQL (Relational)</div>
+      <p style="font-size:.88rem;color:#333">Data stored in <strong>tables</strong>, like spreadsheets, with rows and columns. Tables link to each other. Very structured. Great when your data has clear relationships.<br><br><em>Examples: PostgreSQL, MySQL, SQLite</em></p>
+    </div>
+    <div style="background:#e8f5e9;border:2px solid #2e7d32;border-radius:12px;padding:24px;box-shadow:3px 3px 0 #2e7d32">
+      <div style="font-size:2rem;margin-bottom:8px">📄</div>
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:#2e7d32;letter-spacing:.03em;margin-bottom:8px">NoSQL (Non-relational)</div>
+      <p style="font-size:.88rem;color:#333">Data stored as <strong>documents</strong> (like JSON objects), key-value pairs, or other flexible formats. Great when data varies a lot or needs to scale huge.<br><br><em>Examples: MongoDB, Firebase, Redis</em></p>
+    </div>
+  </div>
+
+  <div class="analogy">
+    <div class="analogy-label">📂 Analogy</div>
+    SQL is a filing cabinet — everything has a drawer, a folder, a specific slot. NoSQL is a pile of sticky notes — flexible, fast to add to, but you have to be disciplined or it gets chaotic.
+  </div>
+
+  <p>The backend talks to the database using a query language. For SQL it's literally called <strong>SQL</strong>: <code>SELECT * FROM users WHERE email = 'you@example.com'</code>. Your server runs that, gets back a result, and sends it to the frontend.</p>
+</section>
+
+<!-- ─────────────────────────────────────── -->
+<!-- SECTION 7: LIVE JS DEMO -->
+<!-- ─────────────────────────────────────── -->
+<section class="section">
+  <div class="section-num">🎮</div>
+  <h2>See JavaScript Live <span class="tag">for real</span></h2>
+  <p class="lead">Stop reading. Start clicking. This is JavaScript running right now, in your browser, with no server involved at all.</p>
+
+  <div class="js-demo-area">
+    <div style="font-family:'Fira Code',monospace;font-size:.82rem;color:#abb2bf;line-height:1.9">
+      <span style="color:#c678dd">let</span> <span style="color:#e06c75">count</span> = <span style="color:#d19a66">0</span>;<br>
+      <span style="color:#c678dd">function</span> <span style="color:#61afef">handleClick</span>() {<br>
+      &nbsp;&nbsp;<span style="color:#e06c75">count</span>++;<br>
+      &nbsp;&nbsp;<span style="color:#e5c07b">document</span>.<span style="color:#61afef">getElementById</span>(<span style="color:#98c379">'click-count'</span>).<span style="color:#e06c75">textContent</span> = <span style="color:#e06c75">count</span>;<br>
+      }
+    </div>
+    <div class="demo-ui">
+      <p style="margin-bottom:14px;font-weight:700">You've clicked:</p>
+      <div id="click-count" style="font-size:3.5rem;font-family:'Bebas Neue',sans-serif;color:#c0392b;line-height:1;margin-bottom:16px">0</div>
+      <p style="font-size:.85rem;color:#777;margin-bottom:16px">times</p>
+      <button onclick="jsClick()">Click Me!</button>
+      <button class="forest" onclick="jsReset()">Reset</button>
+      <div id="js-output"></div>
+    </div>
+  </div>
+
+  <p>No server. No database. No network request. Just JavaScript updating the DOM (the live HTML on screen) directly. This is the browser as a runtime environment.</p>
+</section>
+
+<!-- ─────────────────────────────────────── -->
+<!-- SECTION 8: GLOSSARY -->
+<!-- ─────────────────────────────────────── -->
+<section class="section" id="glossary">
+  <div class="section-num">08</div>
+  <h2>The Glossary <span class="tag">every word decoded</span></h2>
+  <p class="lead">Every term that gets thrown around decoded in one sentence or less.</p>
+
+  <div class="glossary">
+    <div class="gloss-card"><div class="gloss-term">DOM</div><div class="gloss-def">Document Object Model. The live, in-memory version of your HTML that JavaScript can read and change in real time.</div></div>
+    <div class="gloss-card"><div class="gloss-term">API</div><div class="gloss-def">Application Programming Interface. A set of rules for how two pieces of software talk to each other.</div></div>
+    <div class="gloss-card"><div class="gloss-term">REST</div><div class="gloss-def">A style of API design using standard HTTP methods (GET, POST, PUT, DELETE) and URLs as addresses.</div></div>
+    <div class="gloss-card"><div class="gloss-term">JSON</div><div class="gloss-def">JavaScript Object Notation. The most common format for sending data between server and client. Looks like: <code>{"name":"Sam"}</code></div></div>
+    <div class="gloss-card"><div class="gloss-term">HTTP / HTTPS</div><div class="gloss-def">The protocol (language) browsers and servers use to communicate. HTTPS is the encrypted, secure version.</div></div>
+    <div class="gloss-card"><div class="gloss-term">URL</div><div class="gloss-def">Uniform Resource Locator. A web address. Every URL points to a specific resource on a specific server.</div></div>
+    <div class="gloss-card"><div class="gloss-term">DNS</div><div class="gloss-def">Domain Name System. The internet's phone book — translates "google.com" into an IP address computers understand.</div></div>
+    <div class="gloss-card"><div class="gloss-term">Server</div><div class="gloss-def">A computer (or program) that listens for requests and sends back responses. It's on 24/7, waiting.</div></div>
+    <div class="gloss-card"><div class="gloss-term">Client</div><div class="gloss-def">Anything that makes a request. Usually your browser, but also mobile apps, other servers, CLI tools.</div></div>
+    <div class="gloss-card"><div class="gloss-term">Deployment</div><div class="gloss-def">Putting your code onto a real server so other people on the internet can access it.</div></div>
+    <div class="gloss-card"><div class="gloss-term">Repository / Repo</div><div class="gloss-def">A folder of code tracked by Git (version control). GitHub hosts these online.</div></div>
+    <div class="gloss-card"><div class="gloss-term">npm</div><div class="gloss-def">Node Package Manager. How you install JavaScript libraries into your project. <code>npm install react</code></div></div>
+    <div class="gloss-card"><div class="gloss-term">Component</div><div class="gloss-def">A self-contained, reusable piece of UI (in React/Vue etc). A button, a card, a nav bar — all components.</div></div>
+    <div class="gloss-card"><div class="gloss-term">State</div><div class="gloss-def">Data that can change over time inside a component or app. A counter value, a user's name, whether a menu is open.</div></div>
+    <div class="gloss-card"><div class="gloss-term">Routing</div><div class="gloss-def">The logic that shows different content for different URLs. <code>/home</code> → homepage, <code>/profile</code> → profile page.</div></div>
+    <div class="gloss-card"><div class="gloss-term">Authentication</div><div class="gloss-def">Proving who you are. Logging in with email/password. Often shortened to "auth".</div></div>
+    <div class="gloss-card"><div class="gloss-term">Authorization</div><div class="gloss-def">What you're allowed to do once logged in. Admins can delete; regular users can't.</div></div>
+    <div class="gloss-card"><div class="gloss-term">Environment Variables</div><div class="gloss-def">Secret config values (API keys, passwords) stored outside your code so they don't get leaked.</div></div>
+    <div class="gloss-card"><div class="gloss-term">Build / Bundle</div><div class="gloss-def">Compiling + optimising your code into files a browser can efficiently load. Webpack, Vite, etc. do this.</div></div>
+    <div class="gloss-card"><div class="gloss-term">Localhost</div><div class="gloss-def">Your own computer as a server. <code>http://localhost:3000</code> means "the app running on MY machine, port 3000".</div></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<div class="footer-section">
+  <h3>You now know more than you think.</h3>
+  <p>These concepts don't get more complicated than this — they just get more layers added on top. Come back to this page whenever a word confuses you.</p>
+</div>
+
+<script>
+  let count = 0;
+  const messages = [
+    "JavaScript is alive! 🎉",
+    "DOM updated! ✨",
+    "Event fired! ⚡",
+    "State changed! 🔄",
+    "Keep going! 🚀",
+    "You're a developer now! 🧑‍💻",
+    "Basically an expert. 😂",
+    "Okay you can stop. 😅",
+  ];
+
+  function jsClick() {
+    count++;
+    document.getElementById('click-count').textContent = count;
+    const msg = messages[Math.min(count - 1, messages.length - 1)];
+    const out = document.getElementById('js-output');
+    out.textContent = msg;
+    out.style.transform = 'scale(1.1)';
+    setTimeout(() => out.style.transform = 'scale(1)', 200);
+  }
+
+  function jsReset() {
+    count = 0;
+    document.getElementById('click-count').textContent = '0';
+    document.getElementById('js-output').textContent = 'Reset ✅';
+  }
+
+  // Highlight active nav pill on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const pills = document.querySelectorAll('.nav-pill');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) current = s.id;
+    });
+    pills.forEach(p => {
+      p.classList.toggle('active', p.getAttribute('href') === '#' + current);
+    });
+  });
+</script>
+</body>
+</html>
